@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBBS 2023 Batch · NMC CBME Competency Webs</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .unit-card { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .unit-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12); border-color: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">MBBS 2023 Competency Webs</h1>
+          <span class="font-mono-code text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">NMC CBME 2019 / 2023 Vol I–III</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Interactive 4-step maps: Pre-Clinical &rarr; Para-Clinical &rarr; Clinical &rarr; Optional Endpoints. No AETCOM &middot; Excludes Reproductive Systems.</p>
+      </div>
+
+      <div class="relative w-full sm:w-72">
+        <input id="unit-search" type="text" placeholder="Filter units (e.g. ENT, PA25, Eye)..."
+          class="w-full text-sm pl-3 pr-8 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        <button id="unit-search-clear" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-bold text-sm" aria-label="Clear filter">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="filter-chips" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+        <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm">All Units (12)</button>
+        <button type="button" data-cat="core" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Core Organ Systems</button>
+        <button type="button" data-cat="standalone" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Standalone Direct Units</button>
+        <button type="button" data-cat="special" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Sensory &amp; Integrated</button>
+      </div>
+      <span id="visible-count" class="text-xs font-medium text-slate-500">Showing 12 units</span>
+    </div>
+
+    <div id="unit-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <div id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
+      No matching units found. Try clearing your filter.
+    </div>
+
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-mono-code font-semibold text-slate-500 uppercase tracking-wider">Companion Reference</div>
+        <div class="text-sm font-bold text-slate-900 mt-0.5">CVS Reverse Integration Map (Static HTML Report)</div>
+        <p class="text-xs text-slate-500 mt-0.5">Full clinical-to-preclinical breakdown table for Cardiovascular System.</p>
+      </div>
+      <a href="./mbbs-2023-cvs-integration-map.html"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-colors">
+        Open CVS Report &rarr;
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>2023–24 MBBS Batch &middot; NMC CBME 2019 Vol I–III &middot; FALCON125LEgENd/MBBS-Integrated-Maps-NMC-2019-CBME</span>
+      <span>Tip: Upload this <code class="font-mono-code bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">index.html</code> alongside your unit files in your GitHub repo root to fix the 404 page.</span>
+    </div>
+  </footer>
+
+  <script>
+    const UNITS = [
+      {
+            "code": "Unit 0 · CVS",
+            "title": "Cardiovascular System",
+            "displayFile": "Unit 0_ CVS Competency Dependency Web.html",
+            "cat": "core",
+            "badge": "Core System",
+            "badgeClass": "bg-rose-50 text-rose-700 border-rose-200",
+            "desc": "Interactive 4-step dependency web covering all cardiovascular tracks across Pre-Clinical, Para-Clinical & Clinical subjects.",
+            "file": "./Unit%200_%20CVS%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 1",
+            "title": "Respiratory System",
+            "displayFile": "Unit 1_ Respiratory System Competency Dependency Web.html",
+            "cat": "core",
+            "badge": "6 Tracks",
+            "badgeClass": "bg-sky-50 text-sky-700 border-sky-200",
+            "desc": "Pneumonia, Tuberculosis, Asthma & COPD, Pleura & Chest Trauma, ILD/Cancer, and Respiratory Failure / ABG / Ventilation.",
+            "file": "./Unit%201_%20Respiratory%20System%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 2",
+            "title": "Eye (Ophthalmology)",
+            "displayFile": "Unit 2_ Eye (Ophthalmology) Competency Dependency Web.html",
+            "cat": "special",
+            "badge": "Standalone · 6 Tracks",
+            "badgeClass": "bg-indigo-50 text-indigo-700 border-indigo-200",
+            "desc": "Optics & Visual Pathway, Lids/Lacrimal/Conjunctiva, Cornea & Sclera, Uvea & Glaucoma, Lens/Cataract, and Retina/Trauma/RB.",
+            "file": "./Unit%202_%20Eye%20%28Ophthalmology%29%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 3",
+            "title": "Ear–Nose–Throat (ENT)",
+            "displayFile": "Unit 3_ Ear–Nose–Throat (ENT) Competency Dependency Web.html",
+            "cat": "special",
+            "badge": "3 Sub-Units · 6 Tracks",
+            "badgeClass": "bg-violet-50 text-violet-700 border-violet-200",
+            "desc": "Dedicated sub-units for 3A. Ear, 3B. Nose & PNS, and 3C. Throat (including Oral Cavity & Salivary Glands, PA24.1 & SU20–21).",
+            "file": "./Unit%203_%20Ear%E2%80%93Nose%E2%80%93Throat%20%28ENT%29%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 4",
+            "title": "Pancreas & Hepatobiliary",
+            "displayFile": "Unit 4_ Pancreas & Hepatobiliary System Dependency Web.html",
+            "cat": "standalone",
+            "badge": "3 Sub-Units · No GIT",
+            "badgeClass": "bg-amber-50 text-amber-800 border-amber-200",
+            "desc": "Standalone unit with 4A. Pancreas (SU24), 4B. Liver (PA25, IM5, SU28.10), and 4C. Biliary System (PA25.6, SU28.12).",
+            "file": "./Unit%204_%20Pancreas%20%26%20Hepatobiliary%20System%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 5",
+            "title": "GIT (Esophagus to Rectum)",
+            "displayFile": "Unit 5_ GIT (Esophagus to Rectum) Competency Dependency Web.html",
+            "cat": "standalone",
+            "badge": "Standalone · 3 Tracks",
+            "badgeClass": "bg-emerald-50 text-emerald-700 border-emerald-200",
+            "desc": "Strictly Esophagus to Rectum only: PUD/UGI Bleed, Diarrhea/Typhoid/IBD, and Bowel Obstruction/Colorectal CA/Anorectal.",
+            "file": "./Unit%205_%20GIT%20%28Esophagus%20to%20Rectum%29%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 6",
+            "title": "Breast",
+            "displayFile": "Unit 6_ Breast (Standalone) Competency Dependency Web.html",
+            "cat": "standalone",
+            "badge": "Standalone · PA31 · SU25",
+            "badgeClass": "bg-pink-50 text-pink-700 border-pink-200",
+            "desc": "Mammary anatomy & lactation, benign breast disease, carcinoma breast staging, triple assessment, and endocrine/targeted therapy.",
+            "file": "./Unit%206_%20Breast%20%28Standalone%29%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 7",
+            "title": "Hematology & Blood",
+            "displayFile": "Unit 7_ Hematology & Blood Competency Dependency Web.html",
+            "cat": "standalone",
+            "badge": "4 Essential Endpoints",
+            "badgeClass": "bg-red-50 text-red-700 border-red-200",
+            "desc": "Anemia & Smear Workup, Blood Banking & Transfusion Safety, Coagulopathy & Anticoagulants, and Leukemia/Lymphoma/Myeloma.",
+            "file": "./Unit%207_%20Hematology%20%26%20Blood%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 8",
+            "title": "CNS / PNS & Psychiatry",
+            "displayFile": "Unit 8_ CNS _ PNS & Psychiatry Competency Dependency Web.html",
+            "cat": "special",
+            "badge": "4 Tracks · Neuro + Psych",
+            "badgeClass": "bg-purple-50 text-purple-700 border-purple-200",
+            "desc": "Stroke & Head Injury (GCS), Meningitis & CSF, Epilepsy/Movement Disorders, and Psychiatry (PS1–19) + Forensic Psych (FM5).",
+            "file": "./Unit%208_%20CNS%20_%20PNS%20%26%20Psychiatry%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 9",
+            "title": "Renal & Urinary System",
+            "displayFile": "Unit 9_ Renal & Urinary System Competency Dependency Web.html",
+            "cat": "core",
+            "badge": "No Repro Tract",
+            "badgeClass": "bg-cyan-50 text-cyan-800 border-cyan-200",
+            "desc": "AKI/CKD & Dialysis (PA28, IM10), Glomerular & Nephrotic Syndrome, and UTI/Stones/Obstructive Uropathy/Tumors (SU29).",
+            "file": "./Unit%209_%20Renal%20%26%20Urinary%20System%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 10",
+            "title": "Endocrine & Metabolic",
+            "displayFile": "Unit 10_ Endocrine & Metabolic Competency Dependency Web.html",
+            "cat": "core",
+            "badge": "No Gonads · 3 Tracks",
+            "badgeClass": "bg-teal-50 text-teal-700 border-teal-200",
+            "desc": "Diabetes/DKA/Lipids (IM11, BI3–4), Thyroid/Parathyroid/Bone (PA32, IM12, SU22), and Adrenal/Pituitary/Nutrition (SU23, IM23).",
+            "file": "./Unit%2010_%20Endocrine%20%26%20Metabolic%20Competency%20Dependency%20Web.html"
+      },
+      {
+            "code": "Unit 11",
+            "title": "MSK & Dermatology",
+            "displayFile": "Unit 11_ Musculoskeletal & Dermatology Dependency Web.html",
+            "cat": "special",
+            "badge": "Ortho · Rheum · Derm",
+            "badgeClass": "bg-orange-50 text-orange-800 border-orange-200",
+            "desc": "Fractures/Trauma/Bone Tumors (OR1–12), Rheumatology/Infections/Pott's Spine (IM7), and Skin/Leprosy/NLEP (DR1–19, CM8.1).",
+            "file": "./Unit%2011_%20Musculoskeletal%20%26%20Dermatology%20Dependency%20Web.html"
+      }
+];
+
+    let activeCat = 'all';
+    const grid = document.getElementById('unit-grid');
+    const emptyState = document.getElementById('empty-state');
+    const visibleCount = document.getElementById('visible-count');
+    const searchInput = document.getElementById('unit-search');
+    const searchClear = document.getElementById('unit-search-clear');
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle('hidden', !q);
+
+      const filtered = UNITS.filter(u => {
+        const matchCat = activeCat === 'all' || u.cat === activeCat;
+        const matchQ = !q || `${u.code} ${u.title} ${u.badge} ${u.desc}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = '';
+      visibleCount.textContent = `Showing ${filtered.length} unit${filtered.length === 1 ? '' : 's'}`;
+      emptyState.classList.toggle('hidden', filtered.length > 0);
+
+      filtered.forEach(u => {
+        const card = document.createElement('a');
+        card.href = u.file;
+        card.className = 'unit-card group flex flex-col justify-between bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded-md bg-slate-900 text-white">${u.code}</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${u.badgeClass}">${u.badge}</span>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 mt-3 group-hover:text-blue-700 transition-colors">${u.title}</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${u.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-700">
+            <span class="font-mono-code text-[11px] text-slate-400 font-normal truncate">${u.displayFile || u.file.replace('./', '')}</span>
+            <span class="shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">Open &rarr;</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = b.dataset.cat === activeCat
+            ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-sm'
+            : 'cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        renderGrid();
+      });
+    });
+
+    searchInput.addEventListener('input', renderGrid);
+    searchClear.addEventListener('click', () => { searchInput.value = ''; renderGrid(); });
+    renderGrid();
+  </script>
+</body>
+</html>
