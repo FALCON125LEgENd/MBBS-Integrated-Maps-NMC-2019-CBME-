@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2: Eye (Ophthalmology) Competency Dependency Web</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .dot-grid { background-color: #ffffff; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; }
+    .node-card { position: relative; z-index: 10; transition: transform 0.16s ease, opacity 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease; cursor: pointer; user-select: none; }
+    .node-card:hover { transform: translateY(-1px); }
+    .node-card.is-dimmed { opacity: 0.15; }
+    .node-card.is-active { opacity: 1; border-color: #0f172a !important; box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.16), 0 8px 20px -4px rgba(15, 23, 42, 0.14); background-color: #ffffff !important; z-index: 20; }
+    .node-card.is-upstream { opacity: 1; border-color: #d97706 !important; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18); background-color: #fffbeb !important; z-index: 15; }
+    .node-card.is-downstream { opacity: 1; border-color: #2563eb !important; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); background-color: #eff6ff !important; z-index: 15; }
+    .edge-path { fill: none; stroke: #cbd5e1; stroke-width: 1.65; opacity: 0.72; transition: stroke 0.16s ease, stroke-width 0.16s ease, opacity 0.18s ease; }
+    .edge-path.is-dimmed { opacity: 0.08; }
+    .edge-path.is-upstream { stroke: #d97706; stroke-width: 2.6; opacity: 1; }
+    .edge-path.is-downstream { stroke: #2563eb; stroke-width: 2.6; opacity: 1; }
+    .edge-path.is-optional { stroke-dasharray: 5 4; }
+    .edge-path.is-optional.is-upstream, .edge-path.is-optional.is-downstream { stroke-dasharray: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 2: Eye (Ophthalmology) Competency Dependency Web</h1>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Standalone Unit · NMC CBME 2019/2023 · No AETCOM</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <div class="relative">
+            <input id="search-input" type="text" placeholder="Search code or topic (e.g. OP6.7, Glaucoma, Lens)..."
+              class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
+            <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+            <div class="text-xs font-medium text-slate-600">Studied: <span id="progress-text" class="font-mono-code font-semibold text-slate-900">0/0</span></div>
+            <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="reset-progress-btn" type="button" class="text-[11px] text-slate-500 hover:text-rose-600 font-medium underline underline-offset-2 ml-1">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+        <div id="track-tabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Eye Tracks"></div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs text-slate-500 font-medium hidden sm:inline">Trace:</span>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Path trace direction">
+            <button type="button" data-dir="both" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm">Both Ways</button>
+            <button type="button" data-dir="upstream" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900">Previous Only</button>
+            <button type="button" data-dir="downstream" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900">Next Only</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="track-title" class="font-bold text-slate-900 text-sm"></span>
+        <span id="track-desc" class="text-slate-500"></span>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap text-slate-600">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-600 inline-block"></span> Previous Steps</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-blue-600 inline-block"></span> Next Steps</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-2 border-dashed border-slate-400 inline-block"></span> Optional Endpoint Link</span>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto">
+      <div id="graph-stage" class="dot-grid relative min-w-[960px] p-5 sm:p-6">
+        <svg id="edge-svg" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+            </marker>
+            <marker id="arrow-upstream" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+            </marker>
+            <marker id="arrow-downstream" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <g id="edge-layer"></g>
+        </svg>
+
+        <div class="grid grid-cols-4 gap-12 relative z-10 items-start">
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-teal-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-teal-700 uppercase tracking-wider">Step 1 · Base</div>
+                <div class="text-sm font-bold text-slate-900">Pre-Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">AN · PY · BI</span>
+            </div>
+            <div id="col-pre" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-rose-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-rose-700 uppercase tracking-wider">Step 2 · Middle</div>
+                <div class="text-sm font-bold text-slate-900">Para-Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">PA · PH · MI · CM · FM</span>
+            </div>
+            <div id="col-para" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-blue-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
+                <div class="text-sm font-bold text-slate-900">Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">OP · PE</span>
+            </div>
+            <div id="col-clin" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-dashed border-violet-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-violet-700 uppercase tracking-wider">Optional Endpoint</div>
+                <div class="text-sm font-bold text-slate-900">Mastery Outcomes</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">Direct Links Only</span>
+            </div>
+            <div id="col-end" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="inspector" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div id="inspector-empty" class="text-sm text-slate-500">
+        Hover over any Eye competency node above to inspect its full description, high-yield exam anchor, and connected previous/next steps. Click any node to pin it.
+      </div>
+      <div id="inspector-content" class="hidden flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="ins-code" class="font-mono-code text-sm font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-white"></span>
+              <span id="ins-phase" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+              <span id="ins-subj" class="text-xs font-medium text-slate-500"></span>
+              <span id="ins-pinned-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">Pinned</span>
+            </div>
+            <h2 id="ins-title" class="text-base font-bold text-slate-900 mt-1.5"></h2>
+            <p id="ins-detail" class="text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="ins-toggle-done" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"></button>
+            <button id="ins-unpin" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Unpin</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <div class="text-xs font-semibold text-amber-800 mb-1.5">Previous Steps / Prerequisites (<span id="ins-up-count">0</span>)</div>
+            <div id="ins-up-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-blue-800 mb-1.5">Next Steps / Unlocks (<span id="ins-down-count">0</span>)</div>
+            <div id="ins-down-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Reset Eye progress?</h3>
+      <p class="text-sm text-slate-600 mt-1">This clears all checked competencies across all 6 Eye tracks.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button id="reset-cancel" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Cancel</button>
+        <button id="reset-confirm" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TRACKS = [
+      {
+        id: 'optics',
+        shortLabel: '1. Optics & Visual Pathway',
+        title: 'Track 1: Optics, Refraction, EOM & Visual Pathway',
+        desc: 'Extraocular muscles, cranial nerves III/IV/VI & Wald visual cycle → cycloplegics → refraction, pinhole, squint & field defects.',
+        nodes: [
+          { id: 'an_eom', phase: 'pre', subj: 'Anatomy', code: 'AN31.1–31.5', title: 'Extraocular Muscles & CN III/IV/VI', detail: 'LR6 SO4 R3 innervation, primary/secondary/tertiary actions, CN III/IV/VI palsy & Horner syndrome.' },
+          { id: 'an_eye', phase: 'pre', subj: 'Anatomy', code: 'AN41.1–41.3', title: 'Eyeball Coats & Optic Pathway', detail: 'Sclera/uvea/retina layers, fovea centralis, optic chiasm, LGN & Meyer loop.' },
+          { id: 'py_vis', phase: 'pre', subj: 'Physiology', code: 'PY10.17, PY10.19', title: 'Image Formation, Accommodation & Color', detail: 'Refractive power (~60 D), near reflex triad, rods vs cones, trichromatic color vision & dark adaptation.' },
+          { id: 'py_les', phase: 'pre', subj: 'Physiology', code: 'PY10.18, PY10.20', title: 'Visual Pathway Lesions & Perimetry', detail: 'Bitemporal hemianopia (chiasm), homonymous hemianopia, macular sparing & pupillary light reflex (RAPD).' },
+          { id: 'bi_vita', phase: 'pre', subj: 'Biochemistry', code: 'BI6.5', title: 'Vitamin A & Wald Visual Cycle', detail: '11-cis-retinal → all-trans-retinal rhodopsin bleaching; nyctalopia (night blindness).' },
+          { id: 'ph_cyc', phase: 'para', subj: 'Pharmacology', code: 'PH1.14, PH1.58', title: 'Cycloplegics & Mydriatics', detail: 'Atropine (children), cyclopentolate, homatropine & tropicamide for retinoscopy & fundus exam.' },
+          { id: 'op_ref', phase: 'clin', subj: 'Ophthalmology', code: 'OP1.1–1.2, OP1.4–1.5', title: 'Refractive Errors & Correction', detail: 'Myopia, hypermetropia, astigmatism, presbyopia, spectacle lenses, contact lenses & LASIK/PRK.' },
+          { id: 'op_va', phase: 'clin', subj: 'Ophthalmology', code: 'OP1.3', title: 'Visual Acuity, Pinhole & Color Vision', detail: 'Snellen/Jaeger charts, pinhole improvement (refractive vs organic), Ishihara plates & blink reflex.' },
+          { id: 'op_sq', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.1–9.2', title: 'EOM Examination & Strabismus (Squint)', detail: 'Hirschberg, cover-uncover tests, paralytic vs concomitant squint & amblyopia prevention.' },
+          { id: 'ep_opt', phase: 'end', subj: 'Endpoint', code: 'EP-E1', title: 'Bedside Visual Acuity, Refraction & Field Localization', detail: 'Distinguishing refractive error from organic lesions via pinhole, RAPD & visual field mapping.' }
+        ],
+        edges: [
+          ['an_eom', 'op_sq'], ['an_eye', 'py_vis'], ['an_eye', 'py_les'],
+          ['py_vis', 'ph_cyc'], ['py_vis', 'op_ref'], ['py_vis', 'op_va'],
+          ['py_les', 'op_va'], ['bi_vita', 'py_vis'],
+          ['ph_cyc', 'op_ref'],
+          ['op_ref', 'ep_opt'], ['op_va', 'ep_opt'], ['op_sq', 'ep_opt']
+        ]
+      },
+      {
+        id: 'adnexa',
+        shortLabel: '2. Lids, Lacrimal & Conjunctiva',
+        title: 'Track 2: Lids, Adnexa, Lacrimal System & Conjunctiva',
+        desc: 'Eyelid/lacrimal anatomy → ocular microbes & topical drugs → red eye triage, dacryocystitis & trachoma.',
+        nodes: [
+          { id: 'an_lid', phase: 'pre', subj: 'Anatomy', code: 'AN31.2, AN41.1', title: 'Eyelids, Tarsal Glands & Lacrimal Apparatus', detail: 'Meibomian/Zeis/Moll glands, orbicularis (CN VII), LPS (CN III), puncta & nasolacrimal duct.' },
+          { id: 'mi_conj', phase: 'para', subj: 'Microbiology', code: 'MI8.x', title: 'Conjunctivitis & Trachoma Pathogens', detail: 'Chlamydia trachomatis (A–C, SAFE strategy), N. gonorrhoeae (ophthalmia neonatorum), Adenovirus, S. aureus.' },
+          { id: 'ph_top', phase: 'para', subj: 'Pharmacology', code: 'PH1.58', title: 'Topical Ocular Antibiotics & Anti-allergics', detail: 'Fluoroquinolone/azithromycin drops, mast-cell stabilizers (olopatadine) & steroid precautions.' },
+          { id: 'op_lid', phase: 'clin', subj: 'Ophthalmology', code: 'OP2.1–2.8', title: 'Lid, Ptosis, Lacrimal & Orbital Disorders', detail: 'Hordeolum, chalazion, blepharitis, entropion/ectropion, ptosis, regurgitation test (dacryocystitis) & proptosis.' },
+          { id: 'op_red', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.1–3.2', title: 'Red Eye History & Systematic Exam', detail: 'Distinguishing conjunctival vs circumcorneal ciliary congestion, discharge, pupil & corneal lustre.' },
+          { id: 'op_conj', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.3–3.7', title: 'Infective/Vernal Conjunctivitis & Pterygium', detail: 'Trachoma (WHO FISTO), vernal catarrh (Trantas dots, cobblestone papillae), pterygium & symblepharon.' },
+          { id: 'op_fb', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.8–3.9', title: 'Conjunctival Foreign Body & Drop Instillation', detail: 'Eversion of upper lid, safe foreign body removal & aseptic eye drop instillation.' },
+          { id: 'ep_red', phase: 'end', subj: 'Endpoint', code: 'EP-E2', title: 'Red Eye Triage & Safe Topical Management', detail: 'Separating benign conjunctivitis from sight-threatening keratitis, uveitis or acute glaucoma.' }
+        ],
+        edges: [
+          ['an_lid', 'op_lid'], ['an_lid', 'op_fb'],
+          ['mi_conj', 'ph_top'], ['mi_conj', 'op_conj'],
+          ['ph_top', 'op_conj'], ['ph_top', 'op_fb'],
+          ['op_lid', 'ep_red'], ['op_red', 'ep_red'], ['op_conj', 'ep_red'], ['op_fb', 'ep_red']
+        ]
+      },
+      {
+        id: 'cornea',
+        shortLabel: '3. Cornea & Sclera',
+        title: 'Track 3: Cornea, Keratitis, Xerophthalmia & Sclera',
+        desc: 'Corneal avascular layers & Vitamin A → bacterial/fungal/HSV keratitis → ulcer triage, keratoplasty & scleritis.',
+        nodes: [
+          { id: 'an_cor', phase: 'pre', subj: 'Anatomy', code: 'AN41.1', title: 'Corneal 5 Layers & Transparency', detail: 'Epithelium, Bowman, stroma, Descemet, endothelium (Na+/K+ pump); avascular & CN V1 innervation.' },
+          { id: 'bi_xer', phase: 'pre', subj: 'Biochemistry', code: 'BI6.5', title: 'Vitamin A & Epithelial Keratinization', detail: 'WHO Xerophthalmia stages (XN → X1B Bitot spots → X2 → X3A/B keratomalacia → XS).' },
+          { id: 'mi_ker', phase: 'para', subj: 'Microbiology', code: 'MI8.x', title: 'Keratitis Pathogens & Corneal Scraping', detail: 'Pseudomonas, S. pneumoniae, Aspergillus/Fusarium (feathery edges), HSV dendritic ulcer, Acanthamoeba.' },
+          { id: 'ph_ker', phase: 'para', subj: 'Pharmacology', code: 'PH1.58', title: 'Fortified Drops, Antifungals & Antivirals', detail: 'Natamycin 5% (fungal), fortified cefazolin/tobramycin, topical acyclovir (steroids contraindicated in epithelial HSV!).' },
+          { id: 'op_ulc', phase: 'clin', subj: 'Ophthalmology', code: 'OP4.1–4.3', title: 'Corneal Ulcer, Infective Keratitis & Edema', detail: 'Fluorescein staining, hypopyon ulcer, differentiating bacterial vs fungal vs viral keratitis.' },
+          { id: 'op_vit', phase: 'clin', subj: 'Ophthalmology', code: 'OP4.4–4.7', title: 'Vitamin A Deficiency, Corneal Opacity & Tarsorrhaphy', detail: 'High-dose Vitamin A regimen (2 lakh IU), corneal scarring & exposure keratopathy management.' },
+          { id: 'op_don', phase: 'clin', subj: 'Ophthalmology', code: 'OP4.8–4.10', title: 'Corneal FB Removal, Eye Banking & Keratoplasty', detail: 'Corneal foreign body removal, eye donation counseling & penetrating/lamellar keratoplasty.' },
+          { id: 'op_scl', phase: 'clin', subj: 'Ophthalmology', code: 'OP5.1–5.2', title: 'Episcleritis vs Scleritis', detail: 'Phenylephrine blanching test; deep boring pain & rheumatoid/vasculitic association in scleritis.' },
+          { id: 'ep_ker', phase: 'end', subj: 'Endpoint', code: 'EP-E3', title: 'Infective Keratitis & Corneal Blindness Prevention', detail: 'Staining/scraping before empiric fortified drops, avoiding steroid disaster in fungal/HSV ulcers.' }
+        ],
+        edges: [
+          ['an_cor', 'op_ulc'], ['an_cor', 'op_don'],
+          ['bi_xer', 'op_vit'],
+          ['mi_ker', 'ph_ker'], ['mi_ker', 'op_ulc'],
+          ['ph_ker', 'op_ulc'],
+          ['op_ulc', 'ep_ker'], ['op_vit', 'ep_ker'], ['op_don', 'ep_ker']
+        ]
+      },
+      {
+        id: 'glaucoma',
+        shortLabel: '4. Uvea & Glaucoma',
+        title: 'Track 4: Iris, Uveitis, Anterior Chamber & Glaucoma',
+        desc: 'Aqueous humor dynamics & AC angle → autonomic ocular pharmacology → acute iridocyclitis & glaucoma control.',
+        nodes: [
+          { id: 'an_aq', phase: 'pre', subj: 'Anatomy', code: 'AN41.1–41.2', title: 'Uveal Tract & Anterior Chamber Angle', detail: 'Ciliary processes (aqueous production), trabecular meshwork, Canal of Schlemm & uveoscleral outflow.' },
+          { id: 'py_iop', phase: 'pre', subj: 'Physiology', code: 'PY10.17', title: 'Intraocular Pressure (IOP) Dynamics', detail: 'Normal IOP 10–21 mmHg; inflow vs outflow resistance causing optic nerve head cupping.' },
+          { id: 'ph_glc', phase: 'para', subj: 'Pharmacology', code: 'PH1.13–1.14, PH1.58', title: 'Antiglaucoma & Uveitis Drugs', detail: 'PGF2α analogues (latanoprost 1st-line POAG), timolol, brimonidine, dorzolamide, pilocarpine, IV mannitol/acetazolamide & cycloplegics.' },
+          { id: 'op_uv', phase: 'clin', subj: 'Ophthalmology', code: 'OP6.1–6.3, OP6.8', title: 'Anterior Uveitis (Iridocyclitis)', detail: 'Granulomatous (mutton-fat KPs) vs non-granulomatous, aqueous flare/cells, festooned pupil & HLA-B27/TB/sarcoid workup.' },
+          { id: 'op_ac', phase: 'clin', subj: 'Ophthalmology', code: 'OP6.4–6.6', title: 'Anterior Chamber Angle & Hyphema/Hypopyon', detail: 'Van Herick grading, gonioscopy, shallow vs deep AC signs & traumatic hyphema.' },
+          { id: 'op_glc', phase: 'clin', subj: 'Ophthalmology', code: 'OP6.7, OP6.9–6.10', title: 'POAG vs Acute Angle-Closure Glaucoma', detail: 'Painless cupping & arcuate scotoma (POAG) vs stony-hard red eye/colored halos/mid-dilated pupil (PACG) + YAG laser PI.' },
+          { id: 'ep_glc', phase: 'end', subj: 'Endpoint', code: 'EP-E4', title: 'Acute Glaucoma Rescue & IOP Preservation', detail: 'Emergency IOP lowering in PACG, differentiating uveitis vs glaucoma & preventing irreversible optic atrophy.' }
+        ],
+        edges: [
+          ['an_aq', 'py_iop'], ['an_aq', 'op_ac'], ['an_aq', 'op_uv'],
+          ['py_iop', 'ph_glc'], ['py_iop', 'op_glc'],
+          ['ph_glc', 'op_uv'], ['ph_glc', 'op_glc'],
+          ['op_ac', 'op_glc'],
+          ['op_uv', 'ep_glc'], ['op_glc', 'ep_glc']
+        ]
+      },
+      {
+        id: 'lens',
+        shortLabel: '5. Lens & Cataract',
+        title: 'Track 5: Crystalline Lens, Cataract & NPCB Blindness Control',
+        desc: 'Lens transparency & polyol/sorbitol pathway → community blindness programs → SICS/phacoemulsification & IOL.',
+        nodes: [
+          { id: 'an_lens', phase: 'pre', subj: 'Anatomy', code: 'AN41.1', title: 'Lens Capsule, Cortex, Nucleus & Zonules', detail: 'Avascular biconvex crystallin lens suspended by ciliary zonules (ectopia lentis in Marfan/homocystinuria).' },
+          { id: 'bi_cat', phase: 'pre', subj: 'Biochemistry', code: 'BI6.5', title: 'Lens Metabolism & Polyol Pathway', detail: 'Anaerobic glycolysis; aldose reductase sorbitol accumulation causing osmotic diabetic/galactosemic cataract.' },
+          { id: 'cm_npcb', phase: 'para', subj: 'Community Med', code: 'CM8.3', title: 'NPCB & Vision 2020 Program', detail: 'National Programme for Control of Blindness & Visual Impairment; cataract as #1 cause of avoidable blindness in India.' },
+          { id: 'op_cat', phase: 'clin', subj: 'Ophthalmology', code: 'OP7.1–7.3', title: 'Cataract Etiology, Maturation & Exam', detail: 'Nuclear vs cortical vs PSC, iris shadow test, white pupillary reflex (leukocoria) & biometry (A-scan/keratometry).' },
+          { id: 'op_surg', phase: 'clin', subj: 'Ophthalmology', code: 'OP7.4–7.6', title: 'SICS, Phacoemulsification & IOL Complications', detail: 'Surgical steps, informed consent, posterior capsular opacification (Nd:YAG laser) & endophthalmitis.' },
+          { id: 'op_blnd', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.4', title: 'Avoidable Blindness & School Eye Screening', detail: 'WHO blindness definitions (<3/60), cataract surgical rate & refractive screening.' },
+          { id: 'ep_cat', phase: 'end', subj: 'Endpoint', code: 'EP-E5', title: 'Cataract Surgical Readiness & NPCB Impact', detail: 'Recognizing mature/complicated cataract, pre-op biometry/consent & managing post-op complications.' }
+        ],
+        edges: [
+          ['an_lens', 'op_cat'], ['an_lens', 'op_surg'],
+          ['bi_cat', 'op_cat'],
+          ['cm_npcb', 'op_blnd'],
+          ['op_cat', 'op_surg'],
+          ['op_cat', 'ep_cat'], ['op_surg', 'ep_cat'], ['op_blnd', 'ep_cat']
+        ]
+      },
+      {
+        id: 'retina',
+        shortLabel: '6. Retina, Trauma & Tumors',
+        title: 'Track 6: Retina, Optic Nerve, Ocular Trauma & Retinoblastoma',
+        desc: 'Retinal blood supply & optic disc → retinoblastoma pathology & trauma → fundoscopy, laser/anti-VEGF & chemical burn wash.',
+        nodes: [
+          { id: 'an_ret', phase: 'pre', subj: 'Anatomy', code: 'AN41.2–41.3', title: 'Retina 10 Layers & Central Retinal Artery', detail: 'Central retinal artery (anatomical end-artery → CRAO cherry-red spot) & optic disc/macula.' },
+          { id: 'py_ret', phase: 'pre', subj: 'Physiology', code: 'PY10.17–10.18', title: 'Photoreceptors & Optic Nerve Conduction', detail: 'Macular high acuity, optic disc blind spot & afferent pupillary pathway.' },
+          { id: 'pa_rb', phase: 'para', subj: 'Pathology', code: 'PA36.1', title: 'Retinoblastoma (RB1 Two-Hit)', detail: '13q14 tumor suppressor loss, Flexner-Wintersteiner rosettes, leukocoria & osteosarcoma risk.' },
+          { id: 'fm_eye', phase: 'para', subj: 'Forensic Med', code: 'FM3.11', title: 'Ocular Trauma & Grievous Hurt', detail: 'Permanent privation of sight of either eye (grievous hurt); blunt vs penetrating globe injuries.' },
+          { id: 'op_vasc', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.1–8.2', title: 'Retinal Vascular Occlusions, DR, HTN & Laser', detail: 'CRAO (cherry-red spot), CRVO (blood-and-thunder), diabetic/hypertensive retinopathy, RD & panretinal photocoagulation/anti-VEGF.' },
+          { id: 'op_fund', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.3–8.5', title: 'Fundoscopy, Papilledema & Optic Neuritis', detail: 'Direct ophthalmoscopy, papilledema (preserved early VA) vs papillitis (RAPD + color loss) & optic atrophy.' },
+          { id: 'op_trm', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.3, OP9.5', title: 'Ocular Trauma, Alkali Burns & Systemic Eye Signs', detail: 'Immediate copious saline irrigation in alkali/acid burns, blowout fracture & open-globe shield/referral.' },
+          { id: 'ep_ret', phase: 'end', subj: 'Endpoint', code: 'EP-E6', title: 'Sight-Threatening Retinal & Burn Rescue', detail: 'Immediate alkali wash, CRAO/RD/papilledema recognition & urgent leukocoria (RB) referral.' }
+        ],
+        edges: [
+          ['an_ret', 'op_vasc'], ['an_ret', 'op_fund'],
+          ['py_ret', 'op_fund'],
+          ['pa_rb', 'op_fund'],
+          ['fm_eye', 'op_trm'],
+          ['op_vasc', 'ep_ret'], ['op_fund', 'ep_ret'], ['op_trm', 'ep_ret']
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'mbbs_2023_eye_web_completed_v1';
+    const state = { activeTrackId: 'optics', hoveredNodeId: null, pinnedNodeId: null, directionMode: 'both', completedIds: new Set() };
+    try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (Array.isArray(s)) s.forEach(id => state.completedIds.add(id)); } catch (e) {}
+    function saveCompleted() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.completedIds])); } catch (e) {} }
+    function getTrack(id) { return TRACKS.find(t => t.id === id) || TRACKS[0]; }
+
+    function buildGraph(track) {
+      const outMap = new Map(), inMap = new Map();
+      track.nodes.forEach(n => { outMap.set(n.id, []); inMap.set(n.id, []); });
+      track.edges.forEach(([u, v]) => { if (outMap.has(u) && inMap.has(v)) { outMap.get(u).push(v); inMap.get(v).push(u); } });
+      return { outMap, inMap };
+    }
+
+    function tracePaths(track, startId) {
+      const { outMap, inMap } = buildGraph(track);
+      const upstreamNodes = new Set(), downstreamNodes = new Set(), upstreamEdges = new Set(), downstreamEdges = new Set();
+      if (state.directionMode === 'both' || state.directionMode === 'upstream') {
+        const q = [startId], seen = new Set([startId]);
+        while (q.length) { const cur = q.shift(); for (const prev of (inMap.get(cur) || [])) { upstreamEdges.add(`${prev}->${cur}`); if (!seen.has(prev)) { seen.add(prev); upstreamNodes.add(prev); q.push(prev); } } }
+      }
+      if (state.directionMode === 'both' || state.directionMode === 'downstream') {
+        const q = [startId], seen = new Set([startId]);
+        while (q.length) { const cur = q.shift(); for (const next of (outMap.get(cur) || [])) { downstreamEdges.add(`${cur}->${next}`); if (!seen.has(next)) { seen.add(next); downstreamNodes.add(next); q.push(next); } } }
+      }
+      return { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges };
+    }
+
+    function phaseBadgeStyle(p) { return p === 'pre' ? 'bg-teal-50 text-teal-800 border border-teal-200' : p === 'para' ? 'bg-rose-50 text-rose-800 border border-rose-200' : p === 'clin' ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-violet-50 text-violet-800 border border-violet-200'; }
+    function phaseLabel(p) { return p === 'pre' ? 'Step 1 · Pre-Clinical' : p === 'para' ? 'Step 2 · Para-Clinical' : p === 'clin' ? 'Step 3 · Clinical' : 'Optional Endpoint'; }
+
+    function updateProgressUI() {
+      const all = TRACKS.flatMap(t => t.nodes), done = all.filter(n => state.completedIds.has(n.id)).length;
+      document.getElementById('progress-text').textContent = `${done}/${all.length}`;
+      document.getElementById('progress-bar').style.width = `${all.length ? Math.round((done / all.length) * 100) : 0}%`;
+    }
+
+    function renderTrackTabs() {
+      const c = document.getElementById('track-tabs'); c.innerHTML = '';
+      TRACKS.forEach(t => {
+        const a = t.id === state.activeTrackId, btn = document.createElement('button');
+        btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', a ? 'true' : 'false');
+        btn.className = a ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition-colors' : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+        btn.textContent = t.shortLabel;
+        btn.addEventListener('click', () => { state.activeTrackId = t.id; state.hoveredNodeId = null; state.pinnedNodeId = null; renderAll(); });
+        c.appendChild(btn);
+      });
+    }
+
+    function renderNodes() {
+      const track = getTrack(state.activeTrackId);
+      document.getElementById('track-title').textContent = track.title;
+      document.getElementById('track-desc').textContent = track.desc;
+      const cols = { pre: document.getElementById('col-pre'), para: document.getElementById('col-para'), clin: document.getElementById('col-clin'), end: document.getElementById('col-end') };
+      Object.values(cols).forEach(el => { el.innerHTML = ''; });
+      track.nodes.forEach(node => {
+        const isDone = state.completedIds.has(node.id), card = document.createElement('div');
+        card.id = `node-${node.id}`; card.dataset.nodeId = node.id;
+        card.className = `node-card rounded-xl border ${node.phase === 'end' ? 'border-dashed border-violet-300 bg-violet-50/40' : 'border-slate-200 bg-white'} px-3 py-2.5 shadow-sm`;
+        card.innerHTML = `<div class="flex items-center justify-between gap-1.5"><span class="font-mono-code text-[11px] font-semibold px-1.5 py-0.5 rounded ${phaseBadgeStyle(node.phase)}">${node.code}</span><span class="text-[10px] font-medium ${isDone ? 'text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full' : 'text-slate-400'}">${isDone ? 'Studied' : node.subj}</span></div><div class="text-xs font-semibold text-slate-900 mt-1.5 leading-snug">${node.title}</div>`;
+        card.addEventListener('mouseenter', () => { state.hoveredNodeId = node.id; applyHighlight(); renderInspector(); });
+        card.addEventListener('mouseleave', () => { state.hoveredNodeId = null; applyHighlight(); renderInspector(); });
+        card.addEventListener('click', (e) => { e.stopPropagation(); state.pinnedNodeId = (state.pinnedNodeId === node.id) ? null : node.id; applyHighlight(); renderInspector(); });
+        cols[node.phase].appendChild(card);
+      });
+    }
+
+    function drawEdges() {
+      const track = getTrack(state.activeTrackId), stage = document.getElementById('graph-stage'), svg = document.getElementById('edge-svg'), layer = document.getElementById('edge-layer');
+      layer.innerHTML = '';
+      const stageRect = stage.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${stage.scrollWidth} ${stage.scrollHeight}`);
+      const nodeMap = new Map(track.nodes.map(n => [n.id, n]));
+      track.edges.forEach(([uId, vId]) => {
+        const uEl = document.getElementById(`node-${uId}`), vEl = document.getElementById(`node-${vId}`);
+        if (!uEl || !vEl) return;
+        const uR = uEl.getBoundingClientRect(), vR = vEl.getBoundingClientRect();
+        const x1 = uR.right - stageRect.left, y1 = uR.top + uR.height / 2 - stageRect.top, x2 = vR.left - stageRect.left - 3, y2 = vR.top + vR.height / 2 - stageRect.top;
+        let d;
+        const dx = x2 - x1;
+        if (dx > 12) { const c = Math.min(Math.max(dx * 0.48, 36), 140); d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + c).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - c).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`; }
+        else { const sx = uR.left + uR.width / 2 - stageRect.left, sy = uR.bottom - stageRect.top, tx = vR.left + vR.width / 2 - stageRect.left, ty = vR.top - stageRect.top - 3; d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`; }
+        const isOpt = nodeMap.get(vId) && nodeMap.get(vId).phase === 'end';
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', d); p.setAttribute('class', `edge-path${isOpt ? ' is-optional' : ''}`); p.setAttribute('marker-end', 'url(#arrow-default)'); p.dataset.edgeKey = `${uId}->${vId}`;
+        layer.appendChild(p);
+      });
+      applyHighlight();
+    }
+
+    function applyHighlight() {
+      const track = getTrack(state.activeTrackId), focusId = state.hoveredNodeId || state.pinnedNodeId;
+      const cards = document.querySelectorAll('.node-card'), paths = document.querySelectorAll('.edge-path');
+      if (!focusId) { cards.forEach(c => c.classList.remove('is-active', 'is-upstream', 'is-downstream', 'is-dimmed')); paths.forEach(p => { p.classList.remove('is-upstream', 'is-downstream', 'is-dimmed'); p.setAttribute('marker-end', 'url(#arrow-default)'); }); return; }
+      const { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges } = tracePaths(track, focusId);
+      cards.forEach(c => { const id = c.dataset.nodeId; c.classList.remove('is-active', 'is-upstream', 'is-downstream', 'is-dimmed'); if (id === focusId) c.classList.add('is-active'); else if (upstreamNodes.has(id)) c.classList.add('is-upstream'); else if (downstreamNodes.has(id)) c.classList.add('is-downstream'); else c.classList.add('is-dimmed'); });
+      const layer = document.getElementById('edge-layer'), hi = [];
+      paths.forEach(p => { const k = p.dataset.edgeKey; p.classList.remove('is-upstream', 'is-downstream', 'is-dimmed'); if (upstreamEdges.has(k)) { p.classList.add('is-upstream'); p.setAttribute('marker-end', 'url(#arrow-upstream)'); hi.push(p); } else if (downstreamEdges.has(k)) { p.classList.add('is-downstream'); p.setAttribute('marker-end', 'url(#arrow-downstream)'); hi.push(p); } else { p.classList.add('is-dimmed'); p.setAttribute('marker-end', 'url(#arrow-default)'); } });
+      hi.forEach(p => layer.appendChild(p));
+    }
+
+    function renderInspector() {
+      const track = getTrack(state.activeTrackId), focusId = state.hoveredNodeId || state.pinnedNodeId;
+      const e = document.getElementById('inspector-empty'), c = document.getElementById('inspector-content');
+      if (!focusId) { e.classList.remove('hidden'); c.classList.add('hidden'); return; }
+      const node = track.nodes.find(n => n.id === focusId); if (!node) return;
+      e.classList.add('hidden'); c.classList.remove('hidden');
+      document.getElementById('ins-code').textContent = node.code;
+      const pe = document.getElementById('ins-phase'); pe.textContent = phaseLabel(node.phase); pe.className = `text-xs font-semibold px-2 py-0.5 rounded-full ${phaseBadgeStyle(node.phase)}`;
+      document.getElementById('ins-subj').textContent = node.subj; document.getElementById('ins-title').textContent = node.title; document.getElementById('ins-detail').textContent = node.detail;
+      document.getElementById('ins-pinned-badge').classList.toggle('hidden', state.pinnedNodeId !== node.id);
+      document.getElementById('ins-unpin').classList.toggle('hidden', !state.pinnedNodeId);
+      const isDone = state.completedIds.has(node.id), btn = document.getElementById('ins-toggle-done');
+      btn.textContent = isDone ? '✓ Studied' : 'Mark Studied';
+      btn.className = isDone ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors' : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors';
+      btn.onclick = () => { if (state.completedIds.has(node.id)) state.completedIds.delete(node.id); else state.completedIds.add(node.id); saveCompleted(); state.pinnedNodeId = node.id; renderNodes(); drawEdges(); updateProgressUI(); renderInspector(); };
+
+      const sm = state.directionMode; state.directionMode = 'both'; const { upstreamNodes, downstreamNodes } = tracePaths(track, node.id); state.directionMode = sm;
+      const ul = document.getElementById('ins-up-list'), dl = document.getElementById('ins-down-list'); ul.innerHTML = ''; dl.innerHTML = '';
+      const ua = track.nodes.filter(n => upstreamNodes.has(n.id)), da = track.nodes.filter(n => downstreamNodes.has(n.id));
+      document.getElementById('ins-up-count').textContent = String(ua.length); document.getElementById('ins-down-count').textContent = String(da.length);
+      if (!ua.length) ul.innerHTML = '<span class="text-xs text-slate-400">Starting foundational step (no upstream prerequisites).</span>';
+      else ua.forEach(n => { const ch = document.createElement('button'); ch.type = 'button'; ch.className = 'text-xs px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-medium transition-colors'; ch.textContent = `${n.code} · ${n.title}`; ch.addEventListener('click', () => { state.pinnedNodeId = n.id; state.hoveredNodeId = null; applyHighlight(); renderInspector(); }); ul.appendChild(ch); });
+      if (!da.length) dl.innerHTML = '<span class="text-xs text-slate-400">Terminal node (no further downstream links in this track).</span>';
+      else da.forEach(n => { const ch = document.createElement('button'); ch.type = 'button'; ch.className = 'text-xs px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-medium transition-colors'; ch.textContent = `${n.code} · ${n.title}`; ch.addEventListener('click', () => { state.pinnedNodeId = n.id; state.hoveredNodeId = null; applyHighlight(); renderInspector(); }); dl.appendChild(ch); });
+    }
+
+    function renderAll() { renderTrackTabs(); renderNodes(); requestAnimationFrame(() => { drawEdges(); renderInspector(); }); updateProgressUI(); }
+
+    document.querySelectorAll('.dir-btn').forEach(btn => btn.addEventListener('click', () => { state.directionMode = btn.dataset.dir; document.querySelectorAll('.dir-btn').forEach(b => { b.className = b.dataset.dir === state.directionMode ? 'dir-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm' : 'dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900'; }); applyHighlight(); }));
+    document.getElementById('ins-unpin').addEventListener('click', () => { state.pinnedNodeId = null; applyHighlight(); renderInspector(); });
+    document.getElementById('graph-stage').addEventListener('click', () => { if (state.pinnedNodeId) { state.pinnedNodeId = null; applyHighlight(); renderInspector(); } });
+
+    const si = document.getElementById('search-input'), sc = document.getElementById('search-clear'), sr = document.getElementById('search-results');
+    function runSearch() {
+      const q = si.value.trim().toLowerCase(); sc.classList.toggle('hidden', !q);
+      if (!q) { sr.classList.add('hidden'); sr.innerHTML = ''; return; }
+      const m = []; TRACKS.forEach(t => t.nodes.forEach(n => { if (`${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) m.push({ track: t, node: n }); }));
+      sr.classList.remove('hidden');
+      if (!m.length) { sr.innerHTML = '<div class="px-3 py-3 text-xs text-slate-500">No matching Eye competencies found.</div>'; return; }
+      sr.innerHTML = '';
+      m.slice(0, 12).forEach(({ track, node }) => {
+        const it = document.createElement('button'); it.type = 'button'; it.className = 'w-full text-left px-3 py-2 hover:bg-slate-50 transition-colors flex flex-col gap-0.5';
+        it.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-mono-code text-xs font-semibold text-slate-900">${node.code}</span><span class="text-[10px] font-medium text-slate-500">${track.shortLabel}</span></div><div class="text-xs text-slate-700 font-medium">${node.title}</div>`;
+        it.addEventListener('click', () => { state.activeTrackId = track.id; state.pinnedNodeId = node.id; state.hoveredNodeId = null; sr.classList.add('hidden'); renderAll(); });
+        sr.appendChild(it);
+      });
+    }
+    si.addEventListener('input', runSearch);
+    sc.addEventListener('click', () => { si.value = ''; runSearch(); });
+    document.addEventListener('click', (e) => { if (!si.contains(e.target) && !sr.contains(e.target)) sr.classList.add('hidden'); });
+
+    const rm = document.getElementById('reset-modal');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => rm.classList.remove('hidden'));
+    document.getElementById('reset-cancel').addEventListener('click', () => rm.classList.add('hidden'));
+    document.getElementById('reset-confirm').addEventListener('click', () => { state.completedIds.clear(); saveCompleted(); rm.classList.add('hidden'); renderAll(); });
+    window.addEventListener('resize', () => requestAnimationFrame(drawEdges));
+    renderAll();
+  </script>
+</body>
+</html>

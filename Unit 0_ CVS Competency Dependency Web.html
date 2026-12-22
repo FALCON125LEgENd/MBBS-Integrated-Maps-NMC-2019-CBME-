@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBBS 2023 CVS Competency Dependency Web</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    .dot-grid {
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .node-card {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.16s ease, opacity 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .node-card:hover {
+      transform: translateY(-1px);
+    }
+    .node-card.is-dimmed {
+      opacity: 0.15;
+    }
+    .node-card.is-active {
+      opacity: 1;
+      border-color: #0f172a !important;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.16), 0 8px 20px -4px rgba(15, 23, 42, 0.14);
+      background-color: #ffffff !important;
+      z-index: 20;
+    }
+    .node-card.is-upstream {
+      opacity: 1;
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+      background-color: #fffbeb !important;
+      z-index: 15;
+    }
+    .node-card.is-downstream {
+      opacity: 1;
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      background-color: #eff6ff !important;
+      z-index: 15;
+    }
+    .edge-path {
+      fill: none;
+      stroke: #cbd5e1;
+      stroke-width: 1.65;
+      opacity: 0.72;
+      transition: stroke 0.16s ease, stroke-width 0.16s ease, opacity 0.18s ease;
+    }
+    .edge-path.is-dimmed {
+      opacity: 0.08;
+    }
+    .edge-path.is-upstream {
+      stroke: #d97706;
+      stroke-width: 2.6;
+      opacity: 1;
+    }
+    .edge-path.is-downstream {
+      stroke: #2563eb;
+      stroke-width: 2.6;
+      opacity: 1;
+    }
+    .edge-path.is-optional {
+      stroke-dasharray: 5 4;
+    }
+    .edge-path.is-optional.is-upstream,
+    .edge-path.is-optional.is-downstream {
+      stroke-dasharray: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Controls -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">MBBS 2023 CVS Competency Dependency Web</h1>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">NMC CBME 2019/2023 · No AETCOM</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and mark studied.</p>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <!-- Search Box -->
+          <div class="relative">
+            <input id="search-input" type="text" placeholder="Search code or topic (e.g. IM2.10, Jones)..."
+              class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
+            <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
+          </div>
+
+          <!-- Progress Badge -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+            <div class="text-xs font-medium text-slate-600">Studied: <span id="progress-text" class="font-mono-code font-semibold text-slate-900">0/0</span></div>
+            <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="reset-progress-btn" type="button" class="text-[11px] text-slate-500 hover:text-rose-600 font-medium underline underline-offset-2 ml-1">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Tabs + Path Direction Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+        <div id="track-tabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="CVS Tracks"></div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs text-slate-500 font-medium hidden sm:inline">Trace:</span>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Path trace direction">
+            <button type="button" data-dir="both" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm">Both Ways</button>
+            <button type="button" data-dir="upstream" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900">Previous Only</button>
+            <button type="button" data-dir="downstream" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900">Next Only</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+
+    <!-- Legend & Track Context Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="track-title" class="font-bold text-slate-900 text-sm"></span>
+        <span id="track-desc" class="text-slate-500"></span>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap text-slate-600">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-600 inline-block"></span> Previous Steps</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-blue-600 inline-block"></span> Next Steps</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-2 border-dashed border-slate-400 inline-block"></span> Optional Endpoint Link</span>
+      </div>
+    </div>
+
+    <!-- Interactive Graph Stage -->
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto">
+      <div id="graph-stage" class="dot-grid relative min-w-[960px] p-5 sm:p-6">
+        <!-- SVG Arrows Overlay -->
+        <svg id="edge-svg" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+            </marker>
+            <marker id="arrow-upstream" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+            </marker>
+            <marker id="arrow-downstream" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <g id="edge-layer"></g>
+        </svg>
+
+        <!-- 4-Column Phase Grid -->
+        <div class="grid grid-cols-4 gap-12 relative z-10 items-start">
+          <!-- Column 1: Pre-Clinical -->
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-teal-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-teal-700 uppercase tracking-wider">Step 1 · Base</div>
+                <div class="text-sm font-bold text-slate-900">Pre-Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">AN · PY · BI</span>
+            </div>
+            <div id="col-pre" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <!-- Column 2: Para-Clinical -->
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-rose-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-rose-700 uppercase tracking-wider">Step 2 · Middle</div>
+                <div class="text-sm font-bold text-slate-900">Para-Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">PA · PH · MI · CM · FM</span>
+            </div>
+            <div id="col-para" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <!-- Column 3: Clinical -->
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-blue-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
+                <div class="text-sm font-bold text-slate-900">Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">IM · PE · SU · AS · OG · OP</span>
+            </div>
+            <div id="col-clin" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <!-- Column 4: Optional Clinical Endpoints -->
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-dashed border-violet-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-violet-700 uppercase tracking-wider">Optional Endpoint</div>
+                <div class="text-sm font-bold text-slate-900">Mastery Outcomes</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">Direct Links Only</span>
+            </div>
+            <div id="col-end" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Inspector Bar -->
+    <section id="inspector" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div id="inspector-empty" class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
+        <span>Hover over any competency node above to inspect its full description, high-yield exam anchor, and connected previous/next steps. Click any node to pin it.</span>
+      </div>
+      <div id="inspector-content" class="hidden flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="ins-code" class="font-mono-code text-sm font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-white"></span>
+              <span id="ins-phase" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+              <span id="ins-subj" class="text-xs font-medium text-slate-500"></span>
+              <span id="ins-pinned-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">Pinned</span>
+            </div>
+            <h2 id="ins-title" class="text-base font-bold text-slate-900 mt-1.5"></h2>
+            <p id="ins-detail" class="text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="ins-toggle-done" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"></button>
+            <button id="ins-unpin" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Unpin</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <div class="text-xs font-semibold text-amber-800 mb-1.5">Previous Steps / Prerequisites (<span id="ins-up-count">0</span>)</div>
+            <div id="ins-up-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-blue-800 mb-1.5">Next Steps / Unlocks (<span id="ins-down-count">0</span>)</div>
+            <div id="ins-down-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Confirmation Toast/Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Reset studied progress?</h3>
+      <p class="text-sm text-slate-600 mt-1">This clears all checked competencies across all 7 CVS tracks.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button id="reset-cancel" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Cancel</button>
+        <button id="reset-confirm" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TRACKS = [
+      {
+        id: 'ihd',
+        shortLabel: '1. IHD & ACS',
+        title: 'Track 1: IHD, Dyslipidemia & Acute Coronary Syndrome',
+        desc: 'Coronary anatomy & lipid biochemistry → plaque rupture & antithrombotics → STEMI/NSTEMI reperfusion.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_cor', phase: 'pre', subj: 'Anatomy', code: 'AN22.3–22.5', title: 'Coronary Arteries & Sinus', detail: 'RCA/LCA origin, LAD/LCx/PDA myocardial territories, cardiac dominance, coronary sinus drainage.' },
+          { id: 'an_end', phase: 'pre', subj: 'Anatomy', code: 'AN5.6, AN5.8', title: 'End-Arteries & Infarction', detail: 'Functional end-arteries of the heart; anatomical definitions of thrombosis, infarction & aneurysm.' },
+          { id: 'an_pain', phase: 'pre', subj: 'Anatomy', code: 'AN23.5', title: 'Thoracic Sympathetic Chain', detail: 'T1–T5 sympathetic cardiac pain referral to left arm, jaw, and epigastrium.' },
+          { id: 'py_ecg', phase: 'pre', subj: 'Physiology', code: 'PY5.5–5.6, PY5.13', title: 'Normal & Ischemic ECG', detail: '12-lead ECG calibration, cardiac axis, ST elevation/depression, pathological Q waves.' },
+          { id: 'py_cor', phase: 'pre', subj: 'Physiology', code: 'PY5.10', title: 'Coronary Circulation', detail: 'Diastolic coronary filling, high O2 extraction, metabolic vasodilation (adenosine/NO).' },
+          { id: 'bi_lip', phase: 'pre', subj: 'Biochemistry', code: 'BI4.1–4.7, BI7.6–7.7', title: 'Lipoproteins & Oxidative Stress', detail: 'LDL/HDL/ApoB, HMG-CoA reductase, oxidized LDL foam cells, PGI2 vs TXA2 eicosanoids.' },
+          { id: 'bi_enz', phase: 'pre', subj: 'Biochemistry', code: 'BI2.1–2.7, BI11.17', title: 'Cardiac Isoenzymes & Markers', detail: 'CK-MB, Troponin I/T, LDH flip, myoglobin kinetics, enzyme inhibition (statins/fibrinolytics).' },
+          { id: 'bi_diet', phase: 'pre', subj: 'Biochemistry', code: 'BI8.3–8.4, BI11.24', title: 'CAD Nutrition & Dietary Fats', detail: 'Saturated, trans vs MUFA/PUFA fats, obesity/metabolic syndrome & CAD dietary counseling.' },
+          // Para-Clinical
+          { id: 'pa_ath', phase: 'para', subj: 'Pathology', code: 'PA27.1', title: 'Atherosclerosis', detail: 'Response-to-injury hypothesis, fatty streak, fibrous cap, vulnerable plaque rupture.' },
+          { id: 'pa_thr', phase: 'para', subj: 'Pathology', code: 'PA6.4, PA6.6–6.7', title: 'Thrombosis & Infarction', detail: 'Virchow triad, arterial lines of Zahn, white coagulative infarct gross & microscopy.' },
+          { id: 'pa_mi', phase: 'para', subj: 'Pathology', code: 'PA27.5', title: 'IHD & Acute MI Timeline', detail: 'Angina, sequential MI histology (neutrophils → macrophages → scar), reperfusion injury, rupture.' },
+          { id: 'pa_mark', phase: 'para', subj: 'Pathology', code: 'PA27.8', title: 'ACS Cardiac Function Tests', detail: 'Interpreting Troponin rise/peak/fall, CK-MB for reinfarction.' },
+          { id: 'ph_anti', phase: 'para', subj: 'Pharmacology', code: 'PH1.25', title: 'Antiplatelets, Anticoagulants & Lytics', detail: 'Aspirin, clopidogrel/ticagrelor, GP IIb/IIIa, heparin/LMWH, streptokinase/alteplase/tenecteplase.' },
+          { id: 'ph_ihd', phase: 'para', subj: 'Pharmacology', code: 'PH1.28', title: 'Antianginal & Acute MI Drugs', detail: 'Nitrates (tolerance), β-blockers, CCBs, ranolazine, trimetazidine, ivabradine.' },
+          { id: 'ph_stat', phase: 'para', subj: 'Pharmacology', code: 'PH1.31', title: 'Dyslipidemia Drugs', detail: 'High-intensity statins, ezetimibe, fibrates, PCSK9 inhibitors.' },
+          { id: 'cm_cad', phase: 'para', subj: 'Community Med', code: 'CM8.2–8.3', title: 'CAD Epidemiology & NP-NCD', detail: 'Modifiable risk factors, primordial/primary/secondary prevention, NP-NCD clinics.' },
+          { id: 'fm_scd', phase: 'para', subj: 'Forensic Med', code: 'FM2.3, FM14.19', title: 'Sudden Cardiac Death & MI Dating', detail: 'CAD as #1 cause of sudden natural death; histopathological dating of MI.' },
+          // Clinical
+          { id: 'im_acs_def', phase: 'clin', subj: 'Medicine', code: 'IM2.1–2.5', title: 'ACS Risk & Definitions', detail: 'Epidemiology, lipid cycle, differentiating UA vs NSTEMI vs STEMI.' },
+          { id: 'im_acs_hx', phase: 'clin', subj: 'Medicine', code: 'IM2.6–2.9', title: 'Chest Pain Hx, Killip & DDx', detail: 'Typical/atypical angina, Killip class, cannot-miss DDx (dissection, PE, pneumothorax).' },
+          { id: 'im_ecg', phase: 'clin', subj: 'Medicine', code: 'IM2.10', title: 'Certifiable 12-Lead STEMI ECG', detail: 'Wall localization (anterior/inferior/lateral), reciprocal ST depression, new LBBB.' },
+          { id: 'im_inv', phase: 'clin', subj: 'Medicine', code: 'IM2.11–2.13', title: 'Markers, CXR, Lipids & Cath', detail: 'Troponin/CK-MB, pulmonary edema on CXR, RWMA on echo, TMT & coronary angiography.' },
+          { id: 'im_reperf', phase: 'clin', subj: 'Medicine', code: 'IM2.14–2.16, IM2.23', title: 'CCU, DAPT & Reperfusion', detail: 'DAPT, anticoagulation, door-to-balloon PTCA vs door-to-needle lysis, nitrate caveats in RVMI.' },
+          { id: 'im_comp', phase: 'clin', subj: 'Medicine', code: 'IM2.19', title: 'Post-MI Complications', detail: 'VF/VT, cardiogenic shock, papillary muscle rupture, VSR, free-wall rupture, Dressler syndrome.' },
+          { id: 'im_rehab', phase: 'clin', subj: 'Medicine', code: 'IM2.17–2.18, IM2.24', title: 'Lipid Rx, Rehab & Lifestyle', detail: 'Statin monitoring, cardiac rehab phases I–III, smoking cessation & adherence.' },
+          { id: 'im_dm', phase: 'clin', subj: 'Medicine', code: 'IM11.5, IM11.11, IM24.4', title: 'Silent MI in DM & Elderly', detail: 'Diabetic macrovascular CAD, painless/atypical ACS in elderly (supportive clinical link).' },
+          { id: 'su_cabg', phase: 'clin', subj: 'Surgery', code: 'SU26.1', title: 'Surgical Revascularization (CABG)', detail: 'Indications for CABG (left main, triple-vessel disease, diabetic multivessel CAD).' },
+          // Optional Endpoints
+          { id: 'ep_stemi', phase: 'end', subj: 'Endpoint', code: 'EP-1A', title: 'Acute STEMI Reperfusion & CCU', detail: 'End-to-end rapid recognition, ECG localization, DAPT/lysis/PCI, and complication rescue.' },
+          { id: 'ep_prev', phase: 'end', subj: 'Endpoint', code: 'EP-1B', title: 'Post-MI Secondary Prevention', detail: 'Long-term statin/lipid targets, cardiac rehab, and lifestyle modification.' }
+        ],
+        edges: [
+          ['an_cor', 'pa_mi'], ['an_cor', 'fm_scd'], ['an_end', 'pa_thr'], ['an_end', 'pa_mi'],
+          ['an_pain', 'im_acs_hx'],
+          ['py_ecg', 'im_ecg'], ['py_cor', 'pa_mi'], ['py_cor', 'ph_ihd'],
+          ['bi_lip', 'pa_ath'], ['bi_lip', 'ph_stat'], ['bi_lip', 'ph_anti'],
+          ['bi_enz', 'pa_mark'], ['bi_enz', 'ph_stat'], ['bi_enz', 'ph_anti'],
+          ['bi_diet', 'cm_cad'], ['bi_diet', 'pa_ath'],
+          ['pa_ath', 'im_acs_def'], ['pa_ath', 'im_dm'],
+          ['pa_thr', 'im_acs_def'], ['pa_thr', 'im_reperf'],
+          ['pa_mi', 'im_acs_hx'], ['pa_mi', 'im_ecg'], ['pa_mi', 'im_comp'], ['pa_mi', 'su_cabg'],
+          ['pa_mark', 'im_inv'],
+          ['ph_anti', 'im_reperf'], ['ph_ihd', 'im_reperf'], ['ph_stat', 'im_rehab'],
+          ['cm_cad', 'im_acs_def'], ['cm_cad', 'im_rehab'],
+          // Optional Endpoint links (note: im_dm and fm_scd intentionally don't force an endpoint link)
+          ['im_acs_hx', 'ep_stemi'], ['im_ecg', 'ep_stemi'], ['im_inv', 'ep_stemi'], ['im_reperf', 'ep_stemi'], ['im_comp', 'ep_stemi'], ['su_cabg', 'ep_stemi'],
+          ['im_rehab', 'ep_prev']
+        ]
+      },
+      {
+        id: 'htn',
+        shortLabel: '2. Hypertension',
+        title: 'Track 2: Hypertension & Target-Organ Damage',
+        desc: 'Arteriolar mechanics & RAAS → antihypertensives & arteriolosclerosis → emergency BP control, eye & pregnancy.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_art', phase: 'pre', subj: 'Anatomy', code: 'AN5.3–5.4, AN69.1–69.3', title: 'Arteries & Resistance Arterioles', detail: 'Elastic Windkessel arteries vs muscular arteries vs arterioles regulating SVR.' },
+          { id: 'py_hemo', phase: 'pre', subj: 'Physiology', code: 'PY5.7–5.9', title: 'Hemodynamics & BP Control', detail: 'BP = CO × TPR, Poiseuille law, baroreceptor & chemoreceptor reflexes.' },
+          { id: 'py_bp', phase: 'pre', subj: 'Physiology', code: 'PY5.12', title: 'BP & Pulse Measurement', detail: 'Certifiable Korotkoff sounds, orthostatic and exercise BP recording.' },
+          { id: 'py_raas', phase: 'pre', subj: 'Physiology', code: 'PY7.2, PY7.5', title: 'JGA, RAAS & Renal Volume', detail: 'Renin-angiotensin-aldosterone axis & long-term ECF/Na+ BP control.' },
+          { id: 'py_ans', phase: 'pre', subj: 'Physiology', code: 'PY10.5', title: 'Autonomic Vascular Tone', detail: 'Sympathetic α1 vasoconstriction, β1 cardiac output, β2 vasodilation.' },
+          { id: 'py_met', phase: 'pre', subj: 'Physiology', code: 'PY8.5, BI8.4', title: 'Obesity & Metabolic Syndrome', detail: 'Insulin resistance, sodium retention & sympathetic overdrive.' },
+          { id: 'bi_elec', phase: 'pre', subj: 'Biochemistry', code: 'BI6.7', title: 'Fluid & Electrolyte Balance', detail: 'Na+/K+ homeostasis relevant to diuretics, Conn syndrome & ACEi.' },
+          // Para-Clinical
+          { id: 'pa_htn', phase: 'para', subj: 'Pathology', code: 'PA27.1–27.2', title: 'Arteriolosclerosis & Aneurysms', detail: 'Hyaline vs hyperplastic (onion-skin) arteriolosclerosis, aortic aneurysms/dissection.' },
+          { id: 'ph_adr', phase: 'para', subj: 'Pharmacology', code: 'PH1.13, PH4.2', title: 'α/β-Blockers & BP CAL Curves', detail: 'Prazosin, propranolol, metoprolol, labetalol; Dale vasomotor reversal.' },
+          { id: 'ph_diu', phase: 'para', subj: 'Pharmacology', code: 'PH1.24', title: 'Diuretics', detail: 'Thiazides (1st-line HTN), loop diuretics, K+-sparing (spironolactone).' },
+          { id: 'ph_raas', phase: 'para', subj: 'Pharmacology', code: 'PH1.26', title: 'RAAS Modulators', detail: 'ACE inhibitors (cough, hyperkalemia, teratogenic), ARBs, MRAs.' },
+          { id: 'ph_htn', phase: 'para', subj: 'Pharmacology', code: 'PH1.27', title: 'Antihypertensive Regimens', detail: 'First-line combinations, resistant HTN & IV hypertensive emergency vasodilators.' },
+          { id: 'cm_htn', phase: 'para', subj: 'Community Med', code: 'CM8.2–8.3, CM5.10/20', title: 'Rule of Halves, NP-NCD & DASH', detail: 'BP tracking, community screening ≥30y, DASH sodium-restriction counseling.' },
+          // Clinical
+          { id: 'im_htn_cls', phase: 'clin', subj: 'Medicine', code: 'IM8.1–8.5, IM8.7', title: 'Primary vs Secondary HTN', detail: 'Classification & clues for RAS, pheochromocytoma, Conn, Cushing, coarctation.' },
+          { id: 'im_htn_tod', phase: 'clin', subj: 'Medicine', code: 'IM8.6, IM8.8, IM8.17', title: 'Target-Organ Damage & LVH ECG', detail: 'Urgency vs emergency (≥180/120), LVH Sokolow-Lyon, nephropathy, stroke.' },
+          { id: 'im_htn_ex', phase: 'clin', subj: 'Medicine', code: 'IM8.9–8.13', title: 'HTN Exam, Fundus & Workup', detail: 'Accurate BP cuffing, baseline labs (Cr, K+, urine, ECG), secondary workup.' },
+          { id: 'im_htn_rx', phase: 'clin', subj: 'Medicine', code: 'IM8.14, IM8.16, IM8.18–20', title: 'Essential HTN & Lifestyle Plan', detail: 'First-line drug choices, DASH diet, shared decisions & specialist referral.' },
+          { id: 'im_htn_em', phase: 'clin', subj: 'Medicine', code: 'IM8.15', title: 'Hypertensive Emergency IV Rx', detail: 'Controlled IV lowering with labetalol, nicardipine or nitroprusside.' },
+          { id: 'im_ckd', phase: 'clin', subj: 'Medicine', code: 'IM10.10–10.11, IM11.18', title: 'CKD & Diabetic HTN', detail: 'Cardiorenal risk interaction, ACEi/ARB renoprotection & SGLT2i.' },
+          { id: 'og_htn', phase: 'clin', subj: 'OBGYN', code: 'OG12.1', title: 'Preeclampsia & Eclampsia', detail: 'Safe drugs (labetalol, nifedipine, methyldopa), MgSO4 Pritchard; avoid ACEi/ARB.' },
+          { id: 'op_ret', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.1–8.3', title: 'Hypertensive Retinopathy', detail: 'Keith-Wagener-Barker fundoscopy, retinal vascular occlusions & laser indications.' },
+          { id: 'pe_htn', phase: 'clin', subj: 'Pediatrics', code: 'PE21.9, PE21.17', title: 'Pediatric Hypertension', detail: 'Age/height BP percentile staging & renal secondary HTN.' },
+          // Optional Endpoints
+          { id: 'ep_htn_em', phase: 'end', subj: 'Endpoint', code: 'EP-2A', title: 'Hypertensive Emergency & TOD', detail: 'Safe rate-controlled BP reduction preventing stroke, dissection, retinopathy & renal failure.' },
+          { id: 'ep_preg', phase: 'end', subj: 'Endpoint', code: 'EP-2B', title: 'Safe Pregnancy HTN Care', detail: 'Teratogen-free antihypertensive selection & eclampsia seizure prophylaxis.' }
+        ],
+        edges: [
+          ['an_art', 'pa_htn'], ['an_art', 'op_ret'],
+          ['py_hemo', 'ph_htn'], ['py_hemo', 'pa_htn'],
+          ['py_bp', 'im_htn_ex'], ['py_bp', 'pe_htn'],
+          ['py_raas', 'ph_raas'], ['py_raas', 'ph_diu'],
+          ['py_ans', 'ph_adr'], ['py_ans', 'ph_htn'],
+          ['py_met', 'cm_htn'], ['py_met', 'im_htn_cls'],
+          ['bi_elec', 'ph_diu'], ['bi_elec', 'ph_raas'],
+          ['pa_htn', 'im_htn_tod'], ['pa_htn', 'op_ret'],
+          ['ph_adr', 'im_htn_em'], ['ph_adr', 'og_htn'],
+          ['ph_diu', 'im_htn_rx'], ['ph_raas', 'im_htn_rx'], ['ph_raas', 'im_ckd'], ['ph_raas', 'og_htn'],
+          ['ph_htn', 'im_htn_rx'], ['ph_htn', 'im_htn_em'], ['ph_htn', 'pe_htn'],
+          ['cm_htn', 'im_htn_rx'],
+          // Optional Endpoint links (im_htn_cls, im_ckd, pe_htn stop cleanly at Step 3 if not direct emergency/pregnancy endpoints)
+          ['im_htn_tod', 'ep_htn_em'], ['im_htn_ex', 'ep_htn_em'], ['im_htn_em', 'ep_htn_em'], ['op_ret', 'ep_htn_em'],
+          ['og_htn', 'ep_preg']
+        ]
+      },
+      {
+        id: 'hf',
+        shortLabel: '3. HF & Shock',
+        title: 'Track 3: Heart Failure, Hemodynamics & Shock',
+        desc: 'Frank-Starling & venous return → Starling edema, shock stages & GDMT → adult/pediatric/surgical stabilization.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_chamb', phase: 'pre', subj: 'Anatomy', code: 'AN22.2, AN22.6, AN67.1', title: 'Heart Chambers & Syncytium', detail: 'Chamber walls, papillary muscles, fibrous skeleton, branching cardiac muscle.' },
+          { id: 'an_ven', phase: 'pre', subj: 'Anatomy', code: 'AN5.1–5.2, AN23.3, AN35.4', title: 'SVC, IJV, IVC & Circuits', detail: 'Great venous return to RA, internal jugular vein for JVP & central line access.' },
+          { id: 'py_cyc', phase: 'pre', subj: 'Physiology', code: 'PY5.1–5.4', title: 'Frank-Starling & Wiggers Cycle', detail: 'Preload, afterload, contractility, pressure-volume loop & JVP a-c-v-x-y waves.' },
+          { id: 'py_shk', phase: 'pre', subj: 'Physiology', code: 'PY5.11', title: 'Shock, Syncope & HF Physiology', detail: 'Compensatory neurohormonal responses in hypovolemic, cardiogenic, distributive & obstructive shock.' },
+          { id: 'py_exam', phase: 'pre', subj: 'Physiology', code: 'PY5.14–5.16', title: 'CVS Exam, AFT & Plethysmography', detail: 'Normal precordial inspection/palpation/auscultation & autonomic reflex testing.' },
+          { id: 'bi_fuel', phase: 'pre', subj: 'Biochemistry', code: 'BI6.1, BI6.5', title: 'Cardiac Fuel & B1 Beriberi', detail: 'Myocardial aerobic fatty acid oxidation; thiamine deficiency high-output HF.' },
+          { id: 'bi_abg', phase: 'pre', subj: 'Biochemistry', code: 'BI6.8', title: 'ABG & Lactic Acidosis', detail: 'High-anion-gap metabolic acidosis from tissue hypoperfusion in shock.' },
+          // Para-Clinical
+          { id: 'pa_ed', phase: 'para', subj: 'Pathology', code: 'PA6.1–6.2', title: 'Edema & Passive Congestion', detail: 'Starling forces, CVC lung (heart failure cells) & CVC liver (nutmeg liver).' },
+          { id: 'pa_shk', phase: 'para', subj: 'Pathology', code: 'PA6.3', title: 'Shock Pathogenesis & Stages', detail: 'Non-progressive (compensated) → progressive → irreversible multi-organ injury.' },
+          { id: 'pa_hf', phase: 'para', subj: 'Pathology', code: 'PA27.3, PA27.9', title: 'HF & Cardiomyopathy Pathology', detail: 'Left vs right failure, cor pulmonale, eccentric/concentric hypertrophy, DCM/HCM/RCM.' },
+          { id: 'ph_hf', phase: 'para', subj: 'Pharmacology', code: 'PH1.24, PH1.26, PH1.29', title: 'HF GDMT & Digoxin', detail: 'Loop diuretics, ACEi/ARNI, β-blockers, MRAs, SGLT2i, digoxin (hypokalemia toxicity).' },
+          { id: 'ph_vaso', phase: 'para', subj: 'Pharmacology', code: 'PH1.13, PH1.27', title: 'Vasopressors & Inotropes', detail: 'Noradrenaline, adrenaline, dopamine, dobutamine in cardiogenic/septic shock.' },
+          // Clinical
+          { id: 'im_hf_stg', phase: 'clin', subj: 'Medicine', code: 'IM1.1–1.2, IM1.4–1.7', title: 'HF Staging, HFrEF/HFpEF & Triggers', detail: 'ACC/AHA A–D, NYHA I–IV, neurohormonal remodeling, decompensation precipitants.' },
+          { id: 'im_hf_ex', phase: 'clin', subj: 'Medicine', code: 'IM1.10–1.15', title: 'Bedside CVS & JVP Exam', detail: 'Orthopnea/PND, pulsus alternans, hepatojugular reflux, S3/S4 & murmurs.' },
+          { id: 'im_hf_inv', phase: 'clin', subj: 'Medicine', code: 'IM1.17–1.19', title: 'ECG, CXR, Echo & BNP', detail: 'Kerley B lines, cardiomegaly, LVEF assessment & BNP cutoffs.' },
+          { id: 'im_hf_rx', phase: 'clin', subj: 'Medicine', code: 'IM1.23–1.26', title: 'Adult HF GDMT & Transplant', detail: 'Salt/fluid restriction, 4-pillar GDMT titration, revascularization & transplant.' },
+          { id: 'im_vol', phase: 'clin', subj: 'Medicine', code: 'IM9.4, IM10.13/22, IM15.2–3', title: 'High-Output, CKD Volume & GI Bleed', detail: 'Hyperdynamic anemia, CVC placement, acute hemorrhagic volume loss.' },
+          { id: 'pe_hf', phase: 'clin', subj: 'Pediatrics', code: 'PE23.3, PE23.11', title: 'Pediatric Heart Failure', detail: 'Infant feeding difficulty/hepatomegaly, weight-based diuretics & inotropes.' },
+          { id: 'pe_shk', phase: 'clin', subj: 'Pediatrics', code: 'PE27.5, PE27.19–27.21', title: 'Certifiable Pediatric Shock', detail: 'CRT/BP assessment, IV/IO access (PE15.6–7) & 20 mL/kg crystalloid bolus.' },
+          { id: 'su_shk', phase: 'clin', subj: 'Surgery', code: 'SU2.1–2.3, SU3.1–3.3', title: 'Surgical Shock & Blood Transfusion', detail: 'Hemorrhagic shock classes I–IV, PRBC/FFP/platelets & transfusion reactions.' },
+          // Optional Endpoints
+          { id: 'ep_gdmt', phase: 'end', subj: 'Endpoint', code: 'EP-3A', title: 'Acute & Chronic HF GDMT', detail: 'Decongestion plus mortality-reducing 4-pillar therapy tailored to EF.' },
+          { id: 'ep_shk', phase: 'end', subj: 'Endpoint', code: 'EP-3B', title: 'Shock Resuscitation Protocol', detail: 'Rapid fluid/blood resuscitation, ABG tracking & vasopressor titration.' }
+        ],
+        edges: [
+          ['an_chamb', 'pa_hf'], ['an_ven', 'pa_ed'], ['an_ven', 'im_hf_ex'], ['an_ven', 'im_vol'],
+          ['py_cyc', 'pa_hf'], ['py_cyc', 'ph_hf'], ['py_cyc', 'im_hf_ex'],
+          ['py_shk', 'pa_shk'], ['py_shk', 'ph_vaso'],
+          ['py_exam', 'im_hf_ex'],
+          ['bi_fuel', 'pa_hf'], ['bi_abg', 'pa_shk'],
+          ['pa_ed', 'im_hf_ex'], ['pa_ed', 'im_hf_inv'], ['pa_ed', 'im_vol'],
+          ['pa_shk', 'im_vol'], ['pa_shk', 'pe_shk'], ['pa_shk', 'su_shk'],
+          ['pa_hf', 'im_hf_stg'], ['pa_hf', 'pe_hf'],
+          ['ph_hf', 'im_hf_rx'], ['ph_hf', 'pe_hf'],
+          ['ph_vaso', 'pe_shk'], ['ph_vaso', 'su_shk'], ['ph_vaso', 'pe_hf'],
+          // Optional Endpoint links
+          ['im_hf_stg', 'ep_gdmt'], ['im_hf_ex', 'ep_gdmt'], ['im_hf_inv', 'ep_gdmt'], ['im_hf_rx', 'ep_gdmt'], ['pe_hf', 'ep_gdmt'],
+          ['im_vol', 'ep_shk'], ['pe_shk', 'ep_shk'], ['su_shk', 'ep_shk']
+        ]
+      },
+      {
+        id: 'rhd',
+        shortLabel: '4. RHD & IE',
+        title: 'Track 4: Rheumatic Fever, Valvular HD & Infective Endocarditis',
+        desc: 'Valve anatomy & heart sounds → Group A Strep, Duke blood cultures & vegetations → prophylaxis & valve surgery.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_valv', phase: 'pre', subj: 'Anatomy', code: 'AN22.2', title: 'Heart Valves & Papillary Muscles', detail: 'Mitral, tricuspid, aortic & pulmonary cusps, chordae tendineae.' },
+          { id: 'an_surf', phase: 'pre', subj: 'Anatomy', code: 'AN25.9', title: 'Valve Surface & Auscultatory Areas', detail: 'Anatomical projection vs bedside P, A, M, T auscultation sites.' },
+          { id: 'an_aort', phase: 'pre', subj: 'Anatomy', code: 'AN23.4, AN69.1', title: 'Ascending Aorta & Vasa Vasorum', detail: 'Elastic lamellae & adventitial blood supply targeted in tertiary syphilis.' },
+          { id: 'py_snd', phase: 'pre', subj: 'Physiology', code: 'PY5.1, PY5.3, PY5.15', title: 'Heart Sounds & Valve Gradients', detail: 'S1–S4 closure timing, systolic/diastolic pressure gradients, precordial exam.' },
+          { id: 'py_turb', phase: 'pre', subj: 'Physiology', code: 'PY5.7', title: 'Turbulent Flow (Reynolds Number)', detail: 'High-velocity regurgitant jets causing endothelial damage & bacterial seeding.' },
+          // Para-Clinical
+          { id: 'mi_gas', phase: 'para', subj: 'Microbiology', code: 'MI2.1, MI2.3', title: 'S. pyogenes (GAS) & ASO', detail: 'M-protein molecular mimicry, throat culture, bacitracin sensitivity, ASO/anti-DNase B.' },
+          { id: 'mi_ie', phase: 'para', subj: 'Microbiology', code: 'MI2.2–2.3', title: 'IE Pathogens & Blood Cultures', detail: 'S. aureus, viridans strep, Enterococcus, CoNS, HACEK; 3-set culture protocol.' },
+          { id: 'mi_syph', phase: 'para', subj: 'Microbiology', code: 'MI7.2', title: 'Treponema pallidum (STI Link)', detail: 'Serologic diagnosis of syphilis leading to tertiary CVS aortitis.' },
+          { id: 'pa_rhd', phase: 'para', subj: 'Pathology', code: 'PA27.4', title: 'Rheumatic Fever & RHD', detail: 'Aschoff bodies, Anitschkow cells, McCallum patch, fish-mouth mitral stenosis.' },
+          { id: 'pa_ie', phase: 'para', subj: 'Pathology', code: 'PA27.6', title: 'Infective Endocarditis Vegetations', detail: 'Acute vs subacute destructive vegetations vs RHD, NBTE & Libman-Sacks.' },
+          { id: 'pa_syph', phase: 'para', subj: 'Pathology', code: 'PA27.10', title: 'Cardiovascular Syphilis', detail: 'Obliterative endarteritis of vasa vasorum, tree-bark aorta & aortic regurgitation.' },
+          // Clinical
+          { id: 'im_arf', phase: 'clin', subj: 'Medicine', code: 'IM1.3, IM1.9', title: 'Acute Rheumatic Fever & Jones', detail: 'Revised Jones criteria, carditis/arthritis management & GAS eradication.' },
+          { id: 'im_pen', phase: 'clin', subj: 'Medicine', code: 'IM1.27, IM1.30', title: 'Penicillin Prophylaxis & IM Skill', detail: 'Benzathine penicillin G primary/secondary prophylaxis & safe IM injection.' },
+          { id: 'im_valv', phase: 'clin', subj: 'Medicine', code: 'IM1.15, IM1.20, IM1.25', title: 'Murmurs, Valve Grading & PTMC', detail: 'Dynamic maneuvers, MS/MR/AS/AR severity grading & valvotomy/replacement criteria.' },
+          { id: 'im_ie', phase: 'clin', subj: 'Medicine', code: 'IM1.21–1.22', title: 'IE Diagnosis, Culture & Therapy', detail: 'Modified Duke criteria, echo vegetations, aseptic blood culture & empiric antibiotics.' },
+          { id: 'pe_rhd', phase: 'clin', subj: 'Pediatrics', code: 'PE23.4–23.6, PE23.8, PE23.13', title: 'Pediatric ARF, IE & Stigmata', detail: 'Osler nodes, Janeway lesions, chorea, erythema marginatum, ASO/CRP/ESR.' },
+          { id: 'su_valv', phase: 'clin', subj: 'Surgery', code: 'SU26.1', title: 'Valvular Heart Surgery', detail: 'Surgical valve repair vs mechanical/bioprosthetic replacement.' },
+          // Optional Endpoints
+          { id: 'ep_rhd', phase: 'end', subj: 'Endpoint', code: 'EP-4A', title: 'ARF Eradication & Valve Grading', detail: 'Timely Jones diagnosis, benzathine prophylaxis & surgical intervention timing.' },
+          { id: 'ep_ie', phase: 'end', subj: 'Endpoint', code: 'EP-4B', title: 'Duke Criteria & Empiric IE Care', detail: 'Pre-antibiotic blood cultures, echo confirmation & organism-directed IV therapy.' }
+        ],
+        edges: [
+          ['an_valv', 'pa_rhd'], ['an_valv', 'pa_ie'],
+          ['an_surf', 'im_valv'],
+          ['an_aort', 'pa_syph'],
+          ['py_snd', 'im_valv'], ['py_turb', 'pa_ie'],
+          ['mi_gas', 'pa_rhd'], ['mi_gas', 'im_arf'], ['mi_gas', 'pe_rhd'],
+          ['mi_ie', 'pa_ie'], ['mi_ie', 'im_ie'], ['mi_ie', 'pe_rhd'],
+          ['mi_syph', 'pa_syph'],
+          ['pa_rhd', 'im_arf'], ['pa_rhd', 'im_valv'], ['pa_rhd', 'pe_rhd'],
+          ['pa_ie', 'im_ie'], ['pa_ie', 'pe_rhd'],
+          ['pa_syph', 'im_valv'],
+          ['im_arf', 'im_pen'], ['im_valv', 'su_valv'],
+          // Optional Endpoint links
+          ['im_arf', 'ep_rhd'], ['im_pen', 'ep_rhd'], ['im_valv', 'ep_rhd'], ['su_valv', 'ep_rhd'], ['pe_rhd', 'ep_rhd'],
+          ['im_ie', 'ep_ie'], ['pe_rhd', 'ep_ie']
+        ]
+      },
+      {
+        id: 'chd',
+        shortLabel: '5. Congenital / Ped',
+        title: 'Track 5: Congenital Heart Disease & Pediatric CVS',
+        desc: 'Heart tube septation & fetal circulation → direct bridge into acyanotic/cyanotic CHD, Tet spells & repair.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_dev', phase: 'pre', subj: 'Anatomy', code: 'AN25.2', title: 'Heart Tube & Septation', detail: 'Primitive looping, septum primum/secundum, interventricular & conotruncal septa.' },
+          { id: 'an_fet', phase: 'pre', subj: 'Anatomy', code: 'AN25.3', title: 'Fetal Circulation & Remnants', detail: 'Foramen ovale, ductus arteriosus/venosus & adult ligamentous remnants.' },
+          { id: 'an_chd1', phase: 'pre', subj: 'Anatomy', code: 'AN25.4', title: 'ASD, VSD & TOF Embryology', detail: 'Ostium secundum ASD, membranous VSD, unequal conotruncal septation in TOF.' },
+          { id: 'an_chd2', phase: 'pre', subj: 'Anatomy', code: 'AN25.5–25.6', title: 'TGA, PDA, Coarctation & Arches', detail: 'Spiral septum failure (TGA), 6th arch PDA, pre/postductal coarctation, dextrocardia.' },
+          { id: 'an_cxr', phase: 'pre', subj: 'Anatomy', code: 'AN25.7', title: 'Normal Chest X-Ray (PA)', detail: 'Right & left cardiac borders and normal cardiothoracic ratio (<0.5).' },
+          { id: 'py_fet', phase: 'pre', subj: 'Physiology', code: 'PY5.10', title: 'Fetal & Pulmonary Circulation', detail: 'Birth drop in PVR, hypoxic pulmonary vasoconstriction & shunt reversal physics.' },
+          // Para-Clinical
+          { id: 'pa_chd', phase: 'para', subj: 'Pathology', code: 'PA27.3', title: 'Volume/Pressure Overload & Eisenmenger', detail: 'Chamber hypertrophy/dilation & pulmonary vascular remodeling (no standalone PA27 CHD code).' },
+          // Clinical
+          { id: 'pe_acy', phase: 'clin', subj: 'Pediatrics', code: 'PE23.1', title: 'Acyanotic CHD (VSD, ASD, PDA)', detail: 'Left-to-right shunts, classic murmurs, Eisenmenger & closure indications.' },
+          { id: 'pe_cya', phase: 'clin', subj: 'Pediatrics', code: 'PE23.2', title: 'Cyanotic CHD (TOF & Tet Spells)', detail: 'Boot-shaped heart, knee-chest squatting, O2/morphine/propranolol/phenylephrine.' },
+          { id: 'pe_ex', phase: 'clin', subj: 'Pediatrics', code: 'PE23.7, PE23.9–23.10, PE20.4', title: 'Pediatric & Neonatal CVS Exam', detail: 'Feeding difficulty, age-specific vitals/BP percentiles, neonatal CRT & precordial bulge.' },
+          { id: 'pe_img', phase: 'clin', subj: 'Pediatrics', code: 'PE23.12, PE23.14–23.15, RD1.1', title: 'Pediatric CXR, ECG & Echo', detail: 'Cardiomegaly, lung plethora, RV dominance on pediatric ECG, echo shunt direction.' },
+          { id: 'pe_surg', phase: 'clin', subj: 'Pediatrics', code: 'PE23.16–23.17, SU26.1', title: 'Cath & Palliative/Corrective Surgery', detail: 'Blalock-Taussig, Potts & Waterston shunts vs definitive intracardiac repair.' },
+          { id: 'pe_kaw', phase: 'clin', subj: 'Pediatrics', code: 'PE22.3', title: 'Kawasaki Disease', detail: 'Diagnostic fever criteria, IVIG + aspirin to prevent coronary artery aneurysms (standalone).' },
+          { id: 'im_achd', phase: 'clin', subj: 'Medicine', code: 'IM1.28–1.29', title: 'Adult Presentations of CHD', detail: 'Unrepaired ASD/VSD/PDA, Eisenmenger syndrome & adult TOF bedside workup.' },
+          // Optional Endpoints
+          { id: 'ep_chd', phase: 'end', subj: 'Endpoint', code: 'EP-5A', title: 'Shunt Management & Tet Spell Rescue', detail: 'Distinguishing L→R vs R→L shunts, emergency Tet spell care & surgical timing.' }
+        ],
+        edges: [
+          ['an_dev', 'an_chd1'], ['an_dev', 'an_chd2'],
+          ['an_fet', 'pe_acy'], ['an_fet', 'pa_chd'],
+          ['an_chd1', 'pe_acy'], ['an_chd1', 'pe_cya'], ['an_chd1', 'pa_chd'],
+          ['an_chd2', 'pe_acy'], ['an_chd2', 'pe_cya'],
+          ['an_cxr', 'pe_img'],
+          ['py_fet', 'pa_chd'], ['py_fet', 'pe_acy'], ['py_fet', 'pe_cya'],
+          ['pa_chd', 'pe_acy'], ['pa_chd', 'pe_cya'], ['pa_chd', 'im_achd'],
+          ['pe_ex', 'pe_img'],
+          // Optional Endpoint links (pe_kaw intentionally stands alone without forcing a shunt endpoint link)
+          ['pe_acy', 'ep_chd'], ['pe_cya', 'ep_chd'], ['pe_img', 'ep_chd'], ['pe_surg', 'ep_chd'], ['im_achd', 'ep_chd']
+        ]
+      },
+      {
+        id: 'rhythm',
+        shortLabel: '6. Rhythm & Pericardium',
+        title: 'Track 6: Arrhythmias, Pericardial Diseases & Cardiomyopathies',
+        desc: 'Pacemaker currents & pericardial sinuses → Vaughan Williams drugs, pericarditis & toxins → clinical ECG control.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_med', phase: 'pre', subj: 'Anatomy', code: 'AN21.11, AN22.1', title: 'Mediastinum & Pericardial Sinuses', detail: 'Fibrous/serous pericardium, transverse & oblique sinuses, phrenic nerve (C3–C5).' },
+          { id: 'an_cond', phase: 'pre', subj: 'Anatomy', code: 'AN22.7', title: 'Conducting System & Blood Supply', detail: 'SA node (~60% RCA), AV node (~85% RCA), Bundle of His & Purkinje fibers.' },
+          { id: 'py_pace', phase: 'pre', subj: 'Physiology', code: 'PY5.4', title: 'Pacemaker Potential & AV Delay', detail: 'Funny current (If), T/L-type Ca2+ channels, fast vs slow response action potentials.' },
+          { id: 'py_arr', phase: 'pre', subj: 'Physiology', code: 'PY5.5–5.6', title: 'Abnormal ECG, Blocks & Arrhythmias', detail: '1st/2nd (Mobitz I/II)/3rd-degree heart blocks, AF/flutter, VT/VF.' },
+          { id: 'bi_ion', phase: 'pre', subj: 'Biochemistry', code: 'BI6.7', title: 'K+/Ca2+ Excitability Shifts', detail: 'Hyperkalemia & hypokalemia effects on resting membrane potential & repolarization.' },
+          // Para-Clinical
+          { id: 'ph_atr', phase: 'para', subj: 'Pharmacology', code: 'PH1.14', title: 'Atropine (Anticholinergics)', detail: 'First-line drug for symptomatic sinus bradycardia & nodal AV block.' },
+          { id: 'ph_arr', phase: 'para', subj: 'Pharmacology', code: 'PH1.30', title: 'Antiarrhythmic Drugs', detail: 'Vaughan Williams Classes I–IV, adenosine (PSVT), amiodarone toxicity, MgSO4 (Torsades).' },
+          { id: 'pa_peri', phase: 'para', subj: 'Pathology', code: 'PA27.7', title: 'Pericarditis & Effusion', detail: 'Serous, fibrinous (bread-and-butter), hemorrhagic, caseous & constrictive pericarditis.' },
+          { id: 'pa_cm', phase: 'para', subj: 'Pathology', code: 'PA27.9', title: 'Cardiomyopathies (DCM/HCM/RCM)', detail: 'Asymmetric septal hypertrophy & myofiber disarray in HCM; dilated & restrictive forms.' },
+          { id: 'fm_tox', phase: 'para', subj: 'Forensic Med', code: 'FM2.5, FM10.1, FM14.17', title: 'Syncope & Cardiotoxic Poisons', detail: 'White/yellow oleander, Cerbera odollam, aconite & digitalis cardiac glycoside toxicity.' },
+          // Clinical
+          { id: 'im_af', phase: 'clin', subj: 'Medicine', code: 'IM1.8', title: 'Atrial Fibrillation in Heart Failure', detail: 'Atrial stretch remodeling, rate vs rhythm control & thromboembolic risk.' },
+          { id: 'im_k', phase: 'clin', subj: 'Medicine', code: 'IM10.18', title: 'Hyperkalemia ECG Emergency', detail: 'Tall peaked T waves → prolonged PR → widened QRS → sine wave.' },
+          { id: 'im_thy', phase: 'clin', subj: 'Medicine', code: 'IM12.6, IM12.9–12.10', title: 'Thyroid Rhythm & Effusion ECG', detail: 'Hyperthyroid AF; hypothyroid bradycardia, low-voltage QRS & electrical alternans.' },
+          // Optional Endpoints
+          { id: 'ep_rhy', phase: 'end', subj: 'Endpoint', code: 'EP-6A', title: 'Bedside Arrhythmia & Effusion Control', detail: 'Rapid ECG recognition paired with targeted antiarrhythmic or electrolyte rescue.' }
+        ],
+        edges: [
+          ['an_med', 'pa_peri'],
+          ['an_cond', 'py_pace'], ['an_cond', 'ph_atr'],
+          ['py_pace', 'ph_arr'], ['py_pace', 'ph_atr'],
+          ['py_arr', 'ph_arr'], ['py_arr', 'im_af'], ['py_arr', 'im_thy'],
+          ['bi_ion', 'im_k'], ['bi_ion', 'ph_arr'],
+          ['ph_atr', 'im_thy'], ['ph_arr', 'im_af'], ['ph_arr', 'im_thy'],
+          ['pa_peri', 'im_thy'], ['pa_cm', 'im_af'],
+          // Optional Endpoint links (fm_tox stays clean without artificial clinical link)
+          ['im_af', 'ep_rhy'], ['im_k', 'ep_rhy'], ['im_thy', 'ep_rhy']
+        ]
+      },
+      {
+        id: 'vasc',
+        shortLabel: '7. Vascular, Trauma & CPR',
+        title: 'Track 7: Peripheral Vascular Disease, Thoracic Trauma & CPR',
+        desc: 'Venous pump & thoracic anatomy → thrombosis, trauma & BLS physiology → limb salvage & resuscitation.',
+        nodes: [
+          // Pre-Clinical
+          { id: 'an_ven_ll', phase: 'pre', subj: 'Anatomy', code: 'AN19.3, AN20.5', title: 'Soleus Pump, Varicose Veins & DVT', detail: 'Peripheral heart venous pump, superficial/deep/perforator valves, SFJ/SPJ.' },
+          { id: 'an_aort_ab', phase: 'pre', subj: 'Anatomy', code: 'AN5.5, AN23.4, AN47.9', title: 'Portal Systems & Aorta', detail: 'Thoracic & abdominal aorta branches and major collateral routes.' },
+          { id: 'an_thor', phase: 'pre', subj: 'Anatomy', code: 'AN21.11, AN22.1', title: 'Mediastinum & Fibrous Pericardium', detail: 'Inelastic pericardial sac limiting diastolic filling in acute hemopericardium.' },
+          { id: 'py_bls', phase: 'pre', subj: 'Physiology', code: 'PY11.14', title: 'Basic Life Support (Manikin)', detail: 'Foundational chest compression mechanics & defibrillation timing.' },
+          { id: 'py_exer', phase: 'pre', subj: 'Physiology', code: 'PY3.15–3.18, PY11.4–11.8', title: 'Exercise & Training Physiology', detail: 'Harvard Step Test, athletic heart, isometric vs isotonic BP responses.' },
+          // Para-Clinical
+          { id: 'pa_dvt', phase: 'para', subj: 'Pathology', code: 'PA6.4–6.5', title: 'DVT & Pulmonary Embolism', detail: 'Venous stasis thrombosis, deep calf/iliofemoral emboli & saddle PE.' },
+          { id: 'pa_aneu', phase: 'para', subj: 'Pathology', code: 'PA27.2', title: 'Aortic Aneurysms', detail: 'Atherosclerotic infrarenal AAA vs thoracic dissecting aneurysms.' },
+          { id: 'fm_trm', phase: 'para', subj: 'Forensic Med', code: 'FM3.11', title: 'Chest & Cardiac Trauma', detail: 'Blunt/penetrating cardiac rupture, hemopericardium & cardiac tamponade.' },
+          { id: 'cm_prog', phase: 'para', subj: 'Community Med', code: 'CM8.5', title: 'Community Control Program Design', detail: 'Planning & evaluating public-health NCD/CVS control measures (standalone).' },
+          // Clinical
+          { id: 'su_pad', phase: 'clin', subj: 'Surgery', code: 'SU27.1–27.4', title: 'PAD, TAO, Raynaud & Gangrene', detail: 'Intermittent claudication, ABI, Buerger test, Doppler/CT angio & amputation levels.' },
+          { id: 'su_dvt', phase: 'clin', subj: 'Surgery', code: 'SU27.5–27.8', title: 'DVT, Varicose Veins & Lymphedema', detail: 'Wells score, Trendelenburg, endovenous ablation & lymphatic exam.' },
+          { id: 'su_ch', phase: 'clin', subj: 'Surgery', code: 'SU17.8–17.10, SU26.2', title: 'Chest Trauma, Tamponade & ICD', detail: 'Needle decompression for tension pneumothorax, chest tube for hemothorax, tamponade.' },
+          { id: 'as_cpr', phase: 'clin', subj: 'Anaesthesia', code: 'AS2.1–2.2', title: 'BLS & ACLS Algorithms', detail: 'High-quality CPR (100–120/min, 5–6 cm, 30:2), VF/pVT shock, adrenaline q3–5m, Hs & Ts.' },
+          { id: 'im_cpr', phase: 'clin', subj: 'Medicine', code: 'IM2.21–2.22, SU17.2', title: 'Adult BLS/ACLS & Trauma Transport', detail: 'Certifiable manikin BLS & controlled ACLS participation.' },
+          { id: 'pe_cpr', phase: 'clin', subj: 'Pediatrics', code: 'PE20.3, PE27.2, PE27.28', title: 'NRP & Pediatric Arrest / BLS', detail: 'Neonatal resuscitation, pediatric reversible causes & 15:2 two-rescuer CPR.' },
+          { id: 'im_misc', phase: 'clin', subj: 'Medicine', code: 'IM18.1–18.2, IM20.5, IM26.47', title: 'Stroke, Snakebite & DNR Ethics', detail: 'Ischemic/hemorrhagic CVA, envenomation cardiotoxicity & refusal/DNR ethics.' },
+          // Optional Endpoints
+          { id: 'ep_vasc', phase: 'end', subj: 'Endpoint', code: 'EP-7A', title: 'Limb Salvage & DVT/PE Care', detail: 'Early ABI/Doppler diagnosis, anticoagulation & revascularization/ablation.' },
+          { id: 'ep_cpr', phase: 'end', subj: 'Endpoint', code: 'EP-7B', title: 'Universal BLS/ACLS & Trauma Rescue', detail: 'Zero-delay CPR, rhythm-directed defibrillation & chest decompression.' }
+        ],
+        edges: [
+          ['an_ven_ll', 'pa_dvt'], ['an_ven_ll', 'su_dvt'],
+          ['an_aort_ab', 'pa_aneu'], ['an_aort_ab', 'su_pad'],
+          ['an_thor', 'fm_trm'], ['an_thor', 'su_ch'],
+          ['py_bls', 'as_cpr'], ['py_bls', 'im_cpr'], ['py_bls', 'pe_cpr'],
+          ['pa_dvt', 'su_dvt'], ['pa_aneu', 'su_pad'],
+          ['fm_trm', 'su_ch'],
+          // Optional Endpoint links (py_exer, cm_prog, im_misc intentionally stay without forced endpoint links)
+          ['su_pad', 'ep_vasc'], ['su_dvt', 'ep_vasc'],
+          ['su_ch', 'ep_cpr'], ['as_cpr', 'ep_cpr'], ['im_cpr', 'ep_cpr'], ['pe_cpr', 'ep_cpr']
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'mbbs_2023_cvs_web_completed_v1';
+    const state = {
+      activeTrackId: 'ihd',
+      hoveredNodeId: null,
+      pinnedNodeId: null,
+      directionMode: 'both',
+      completedIds: new Set()
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach(id => state.completedIds.add(id));
+    } catch (e) {}
+
+    function saveCompleted() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.completedIds]));
+      } catch (e) {}
+    }
+
+    function getTrack(id) {
+      return TRACKS.find(t => t.id === id) || TRACKS[0];
+    }
+
+    // Build adjacency lists for a track
+    function buildGraph(track) {
+      const outMap = new Map();
+      const inMap = new Map();
+      track.nodes.forEach(n => {
+        outMap.set(n.id, []);
+        inMap.set(n.id, []);
+      });
+      track.edges.forEach(([u, v]) => {
+        if (outMap.has(u) && inMap.has(v)) {
+          outMap.get(u).push(v);
+          inMap.get(v).push(u);
+        }
+      });
+      return { outMap, inMap };
+    }
+
+    // Traverse all upstream ancestors & downstream descendants via BFS
+    function tracePaths(track, startId) {
+      const { outMap, inMap } = buildGraph(track);
+      const upstreamNodes = new Set();
+      const downstreamNodes = new Set();
+      const upstreamEdges = new Set();
+      const downstreamEdges = new Set();
+
+      if (state.directionMode === 'both' || state.directionMode === 'upstream') {
+        const q = [startId];
+        const seen = new Set([startId]);
+        while (q.length) {
+          const cur = q.shift();
+          for (const prev of (inMap.get(cur) || [])) {
+            upstreamEdges.add(`${prev}->${cur}`);
+            if (!seen.has(prev)) {
+              seen.add(prev);
+              upstreamNodes.add(prev);
+              q.push(prev);
+            }
+          }
+        }
+      }
+
+      if (state.directionMode === 'both' || state.directionMode === 'downstream') {
+        const q = [startId];
+        const seen = new Set([startId]);
+        while (q.length) {
+          const cur = q.shift();
+          for (const next of (outMap.get(cur) || [])) {
+            downstreamEdges.add(`${cur}->${next}`);
+            if (!seen.has(next)) {
+              seen.add(next);
+              downstreamNodes.add(next);
+              q.push(next);
+            }
+          }
+        }
+      }
+
+      return { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges };
+    }
+
+    function phaseBadgeStyle(phase) {
+      if (phase === 'pre') return 'bg-teal-50 text-teal-800 border border-teal-200';
+      if (phase === 'para') return 'bg-rose-50 text-rose-800 border border-rose-200';
+      if (phase === 'clin') return 'bg-blue-50 text-blue-800 border border-blue-200';
+      return 'bg-violet-50 text-violet-800 border border-violet-200';
+    }
+
+    function phaseLabel(phase) {
+      if (phase === 'pre') return 'Step 1 · Pre-Clinical';
+      if (phase === 'para') return 'Step 2 · Para-Clinical';
+      if (phase === 'clin') return 'Step 3 · Clinical';
+      return 'Optional Endpoint';
+    }
+
+    function updateProgressUI() {
+      const allNodes = TRACKS.flatMap(t => t.nodes);
+      const total = allNodes.length;
+      const done = allNodes.filter(n => state.completedIds.has(n.id)).length;
+      document.getElementById('progress-text').textContent = `${done}/${total}`;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderTrackTabs() {
+      const container = document.getElementById('track-tabs');
+      container.innerHTML = '';
+      TRACKS.forEach(t => {
+        const active = t.id === state.activeTrackId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition-colors'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+        btn.textContent = t.shortLabel;
+        btn.addEventListener('click', () => {
+          state.activeTrackId = t.id;
+          state.hoveredNodeId = null;
+          state.pinnedNodeId = null;
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderNodes() {
+      const track = getTrack(state.activeTrackId);
+      document.getElementById('track-title').textContent = track.title;
+      document.getElementById('track-desc').textContent = track.desc;
+
+      const cols = {
+        pre: document.getElementById('col-pre'),
+        para: document.getElementById('col-para'),
+        clin: document.getElementById('col-clin'),
+        end: document.getElementById('col-end')
+      };
+      Object.values(cols).forEach(el => { el.innerHTML = ''; });
+
+      track.nodes.forEach(node => {
+        const isDone = state.completedIds.has(node.id);
+        const card = document.createElement('div');
+        card.id = `node-${node.id}`;
+        card.dataset.nodeId = node.id;
+        const borderBase = node.phase === 'end'
+          ? 'border-dashed border-violet-300 bg-violet-50/40'
+          : 'border-slate-200 bg-white';
+        card.className = `node-card rounded-xl border ${borderBase} px-3 py-2.5 shadow-sm`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono-code text-[11px] font-semibold px-1.5 py-0.5 rounded ${phaseBadgeStyle(node.phase)}">${node.code}</span>
+            <span class="text-[10px] font-medium ${isDone ? 'text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full' : 'text-slate-400'}">${isDone ? 'Studied' : node.subj}</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-900 mt-1.5 leading-snug">${node.title}</div>
+        `;
+
+        card.addEventListener('mouseenter', () => {
+          state.hoveredNodeId = node.id;
+          applyHighlight();
+          renderInspector();
+        });
+        card.addEventListener('mouseleave', () => {
+          state.hoveredNodeId = null;
+          applyHighlight();
+          renderInspector();
+        });
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.pinnedNodeId = (state.pinnedNodeId === node.id) ? null : node.id;
+          applyHighlight();
+          renderInspector();
+        });
+
+        cols[node.phase].appendChild(card);
+      });
+    }
+
+    function drawEdges() {
+      const track = getTrack(state.activeTrackId);
+      const stage = document.getElementById('graph-stage');
+      const svg = document.getElementById('edge-svg');
+      const layer = document.getElementById('edge-layer');
+      layer.innerHTML = '';
+
+      const stageRect = stage.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${stage.scrollWidth} ${stage.scrollHeight}`);
+
+      const nodeMap = new Map(track.nodes.map(n => [n.id, n]));
+
+      track.edges.forEach(([uId, vId]) => {
+        const uEl = document.getElementById(`node-${uId}`);
+        const vEl = document.getElementById(`node-${vId}`);
+        if (!uEl || !vEl) return;
+
+        const uRect = uEl.getBoundingClientRect();
+        const vRect = vEl.getBoundingClientRect();
+
+        const x1 = uRect.right - stageRect.left;
+        const y1 = uRect.top + uRect.height / 2 - stageRect.top;
+        const x2 = vRect.left - stageRect.left - 3;
+        const y2 = vRect.top + vRect.height / 2 - stageRect.top;
+
+        let d;
+        const dx = x2 - x1;
+        if (dx > 12) {
+          const curve = Math.min(Math.max(dx * 0.48, 36), 140);
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + curve).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - curve).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else {
+          // Same-column vertical edge (e.g., an_dev -> an_chd1 or im_arf -> im_pen)
+          const sx = uRect.left + uRect.width / 2 - stageRect.left;
+          const sy = uRect.bottom - stageRect.top;
+          const tx = vRect.left + vRect.width / 2 - stageRect.left;
+          const ty = vRect.top - stageRect.top - 3;
+          d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+        }
+
+        const targetNode = nodeMap.get(vId);
+        const isOpt = targetNode && targetNode.phase === 'end';
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', `edge-path${isOpt ? ' is-optional' : ''}`);
+        path.setAttribute('marker-end', 'url(#arrow-default)');
+        path.dataset.edgeKey = `${uId}->${vId}`;
+        layer.appendChild(path);
+      });
+
+      applyHighlight();
+    }
+
+    function applyHighlight() {
+      const track = getTrack(state.activeTrackId);
+      const focusId = state.hoveredNodeId || state.pinnedNodeId;
+
+      const allCards = document.querySelectorAll('.node-card');
+      const allPaths = document.querySelectorAll('.edge-path');
+
+      if (!focusId) {
+        allCards.forEach(c => c.classList.remove('is-active', 'is-upstream', 'is-downstream', 'is-dimmed'));
+        allPaths.forEach(p => {
+          p.classList.remove('is-upstream', 'is-downstream', 'is-dimmed');
+          p.setAttribute('marker-end', 'url(#arrow-default)');
+        });
+        return;
+      }
+
+      const { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges } = tracePaths(track, focusId);
+
+      allCards.forEach(c => {
+        const id = c.dataset.nodeId;
+        c.classList.remove('is-active', 'is-upstream', 'is-downstream', 'is-dimmed');
+        if (id === focusId) c.classList.add('is-active');
+        else if (upstreamNodes.has(id)) c.classList.add('is-upstream');
+        else if (downstreamNodes.has(id)) c.classList.add('is-downstream');
+        else c.classList.add('is-dimmed');
+      });
+
+      const layer = document.getElementById('edge-layer');
+      const highlightedPaths = [];
+
+      allPaths.forEach(p => {
+        const key = p.dataset.edgeKey;
+        p.classList.remove('is-upstream', 'is-downstream', 'is-dimmed');
+        if (upstreamEdges.has(key)) {
+          p.classList.add('is-upstream');
+          p.setAttribute('marker-end', 'url(#arrow-upstream)');
+          highlightedPaths.push(p);
+        } else if (downstreamEdges.has(key)) {
+          p.classList.add('is-downstream');
+          p.setAttribute('marker-end', 'url(#arrow-downstream)');
+          highlightedPaths.push(p);
+        } else {
+          p.classList.add('is-dimmed');
+          p.setAttribute('marker-end', 'url(#arrow-default)');
+        }
+      });
+
+      // Bring highlighted paths to front in SVG
+      highlightedPaths.forEach(p => layer.appendChild(p));
+    }
+
+    function renderInspector() {
+      const track = getTrack(state.activeTrackId);
+      const focusId = state.hoveredNodeId || state.pinnedNodeId;
+      const emptyEl = document.getElementById('inspector-empty');
+      const contentEl = document.getElementById('inspector-content');
+
+      if (!focusId) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+
+      const node = track.nodes.find(n => n.id === focusId);
+      if (!node) return;
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      document.getElementById('ins-code').textContent = node.code;
+      const phaseEl = document.getElementById('ins-phase');
+      phaseEl.textContent = phaseLabel(node.phase);
+      phaseEl.className = `text-xs font-semibold px-2 py-0.5 rounded-full ${phaseBadgeStyle(node.phase)}`;
+      document.getElementById('ins-subj').textContent = node.subj;
+      document.getElementById('ins-title').textContent = node.title;
+      document.getElementById('ins-detail').textContent = node.detail;
+
+      const isPinned = state.pinnedNodeId === node.id;
+      document.getElementById('ins-pinned-badge').classList.toggle('hidden', !isPinned);
+      document.getElementById('ins-unpin').classList.toggle('hidden', !state.pinnedNodeId);
+
+      const isDone = state.completedIds.has(node.id);
+      const doneBtn = document.getElementById('ins-toggle-done');
+      doneBtn.textContent = isDone ? '✓ Studied' : 'Mark Studied';
+      doneBtn.className = isDone
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors';
+      doneBtn.onclick = () => {
+        if (state.completedIds.has(node.id)) state.completedIds.delete(node.id);
+        else state.completedIds.add(node.id);
+        saveCompleted();
+        state.pinnedNodeId = node.id;
+        renderNodes();
+        drawEdges();
+        updateProgressUI();
+        renderInspector();
+      };
+
+      // Always show full upstream & downstream neighbor lists regardless of direction filter
+      const savedMode = state.directionMode;
+      state.directionMode = 'both';
+      const { upstreamNodes, downstreamNodes } = tracePaths(track, node.id);
+      state.directionMode = savedMode;
+
+      const upList = document.getElementById('ins-up-list');
+      const downList = document.getElementById('ins-down-list');
+      upList.innerHTML = '';
+      downList.innerHTML = '';
+
+      const upArr = track.nodes.filter(n => upstreamNodes.has(n.id));
+      const downArr = track.nodes.filter(n => downstreamNodes.has(n.id));
+
+      document.getElementById('ins-up-count').textContent = String(upArr.length);
+      document.getElementById('ins-down-count').textContent = String(downArr.length);
+
+      if (!upArr.length) {
+        upList.innerHTML = '<span class="text-xs text-slate-400">Starting foundational step (no upstream prerequisites).</span>';
+      } else {
+        upArr.forEach(n => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'text-xs px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-medium transition-colors';
+          chip.textContent = `${n.code} · ${n.title}`;
+          chip.addEventListener('click', () => {
+            state.pinnedNodeId = n.id;
+            state.hoveredNodeId = null;
+            applyHighlight();
+            renderInspector();
+          });
+          upList.appendChild(chip);
+        });
+      }
+
+      if (!downArr.length) {
+        downList.innerHTML = '<span class="text-xs text-slate-400">Terminal node (no further downstream links in this track).</span>';
+      } else {
+        downArr.forEach(n => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'text-xs px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-medium transition-colors';
+          chip.textContent = `${n.code} · ${n.title}`;
+          chip.addEventListener('click', () => {
+            state.pinnedNodeId = n.id;
+            state.hoveredNodeId = null;
+            applyHighlight();
+            renderInspector();
+          });
+          downList.appendChild(chip);
+        });
+      }
+    }
+
+    function renderAll() {
+      renderTrackTabs();
+      renderNodes();
+      requestAnimationFrame(() => {
+        drawEdges();
+        renderInspector();
+      });
+      updateProgressUI();
+    }
+
+    // Direction controls
+    document.querySelectorAll('.dir-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.directionMode = btn.dataset.dir;
+        document.querySelectorAll('.dir-btn').forEach(b => {
+          const active = b.dataset.dir === state.directionMode;
+          b.className = active
+            ? 'dir-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm'
+            : 'dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900';
+        });
+        applyHighlight();
+      });
+    });
+
+    // Unpin button & click-stage-to-unpin
+    document.getElementById('ins-unpin').addEventListener('click', () => {
+      state.pinnedNodeId = null;
+      applyHighlight();
+      renderInspector();
+    });
+    document.getElementById('graph-stage').addEventListener('click', () => {
+      if (state.pinnedNodeId) {
+        state.pinnedNodeId = null;
+        applyHighlight();
+        renderInspector();
+      }
+    });
+
+    // Cross-track live search
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const searchResults = document.getElementById('search-results');
+
+    function runSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle('hidden', !q);
+      if (!q) {
+        searchResults.classList.add('hidden');
+        searchResults.innerHTML = '';
+        return;
+      }
+      const matches = [];
+      TRACKS.forEach(t => {
+        t.nodes.forEach(n => {
+          const hay = `${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase();
+          if (hay.includes(q)) matches.push({ track: t, node: n });
+        });
+      });
+
+      searchResults.classList.remove('hidden');
+      if (!matches.length) {
+        searchResults.innerHTML = '<div class="px-3 py-3 text-xs text-slate-500">No matching CVS competencies found.</div>';
+        return;
+      }
+      searchResults.innerHTML = '';
+      matches.slice(0, 12).forEach(({ track, node }) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'w-full text-left px-3 py-2 hover:bg-slate-50 transition-colors flex flex-col gap-0.5';
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono-code text-xs font-semibold text-slate-900">${node.code}</span>
+            <span class="text-[10px] font-medium text-slate-500">${track.shortLabel}</span>
+          </div>
+          <div class="text-xs text-slate-700 font-medium">${node.title}</div>
+        `;
+        item.addEventListener('click', () => {
+          state.activeTrackId = track.id;
+          state.pinnedNodeId = node.id;
+          state.hoveredNodeId = null;
+          searchResults.classList.add('hidden');
+          renderAll();
+        });
+        searchResults.appendChild(item);
+      });
+    }
+
+    searchInput.addEventListener('input', runSearch);
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      runSearch();
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // Reset modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('reset-cancel').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('reset-confirm').addEventListener('click', () => {
+      state.completedIds.clear();
+      saveCompleted();
+      resetModal.classList.add('hidden');
+      renderAll();
+    });
+
+    // Redraw SVG arrows on resize
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(drawEdges);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

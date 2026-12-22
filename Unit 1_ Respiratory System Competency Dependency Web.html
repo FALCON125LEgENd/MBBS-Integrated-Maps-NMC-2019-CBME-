@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBBS 2023 Respiratory System Competency Dependency Web</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    .dot-grid {
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .node-card {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.16s ease, opacity 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .node-card:hover { transform: translateY(-1px); }
+    .node-card.is-dimmed { opacity: 0.15; }
+    .node-card.is-active {
+      opacity: 1;
+      border-color: #0f172a !important;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.16), 0 8px 20px -4px rgba(15, 23, 42, 0.14);
+      background-color: #ffffff !important;
+      z-index: 20;
+    }
+    .node-card.is-upstream {
+      opacity: 1;
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+      background-color: #fffbeb !important;
+      z-index: 15;
+    }
+    .node-card.is-downstream {
+      opacity: 1;
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      background-color: #eff6ff !important;
+      z-index: 15;
+    }
+    .edge-path {
+      fill: none;
+      stroke: #cbd5e1;
+      stroke-width: 1.65;
+      opacity: 0.72;
+      transition: stroke 0.16s ease, stroke-width 0.16s ease, opacity 0.18s ease;
+    }
+    .edge-path.is-dimmed { opacity: 0.08; }
+    .edge-path.is-upstream { stroke: #d97706; stroke-width: 2.6; opacity: 1; }
+    .edge-path.is-downstream { stroke: #2563eb; stroke-width: 2.6; opacity: 1; }
+    .edge-path.is-optional { stroke-dasharray: 5 4; }
+    .edge-path.is-optional.is-upstream,
+    .edge-path.is-optional.is-downstream { stroke-dasharray: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 1: Respiratory System Competency Dependency Web</h1>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">MBBS 2023 · NMC CBME 2019/2023 · No AETCOM</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <div class="relative">
+            <input id="search-input" type="text" placeholder="Search code or topic (e.g. CT1.1, ABG, PEFR)..."
+              class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
+            <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+            <div class="text-xs font-medium text-slate-600">Studied: <span id="progress-text" class="font-mono-code font-semibold text-slate-900">0/0</span></div>
+            <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="reset-progress-btn" type="button" class="text-[11px] text-slate-500 hover:text-rose-600 font-medium underline underline-offset-2 ml-1">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+        <div id="track-tabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Respiratory Tracks"></div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs text-slate-500 font-medium hidden sm:inline">Trace:</span>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Path trace direction">
+            <button type="button" data-dir="both" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm">Both Ways</button>
+            <button type="button" data-dir="upstream" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900">Previous Only</button>
+            <button type="button" data-dir="downstream" class="dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900">Next Only</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="track-title" class="font-bold text-slate-900 text-sm"></span>
+        <span id="track-desc" class="text-slate-500"></span>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap text-slate-600">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-600 inline-block"></span> Previous Steps</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-blue-600 inline-block"></span> Next Steps</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-2 border-dashed border-slate-400 inline-block"></span> Optional Endpoint Link</span>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto">
+      <div id="graph-stage" class="dot-grid relative min-w-[960px] p-5 sm:p-6">
+        <svg id="edge-svg" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+            </marker>
+            <marker id="arrow-upstream" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+            </marker>
+            <marker id="arrow-downstream" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <g id="edge-layer"></g>
+        </svg>
+
+        <div class="grid grid-cols-4 gap-12 relative z-10 items-start">
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-teal-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-teal-700 uppercase tracking-wider">Step 1 · Base</div>
+                <div class="text-sm font-bold text-slate-900">Pre-Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">AN · PY · BI</span>
+            </div>
+            <div id="col-pre" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-rose-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-rose-700 uppercase tracking-wider">Step 2 · Middle</div>
+                <div class="text-sm font-bold text-slate-900">Para-Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">PA · PH · MI · CM · FM</span>
+            </div>
+            <div id="col-para" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-blue-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
+                <div class="text-sm font-bold text-slate-900">Clinical</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">IM · CT · PE · SU · AS · RD</span>
+            </div>
+            <div id="col-clin" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="pb-2 border-b-2 border-dashed border-violet-600 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-mono-code font-semibold text-violet-700 uppercase tracking-wider">Optional Endpoint</div>
+                <div class="text-sm font-bold text-slate-900">Mastery Outcomes</div>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">Direct Links Only</span>
+            </div>
+            <div id="col-end" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Inspector -->
+    <section id="inspector" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div id="inspector-empty" class="text-sm text-slate-500">
+        Hover over any competency node above to inspect its full description, high-yield exam anchor, and connected previous/next steps. Click any node to pin it.
+      </div>
+      <div id="inspector-content" class="hidden flex flex-col gap-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="ins-code" class="font-mono-code text-sm font-bold px-2.5 py-0.5 rounded-md bg-slate-900 text-white"></span>
+              <span id="ins-phase" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+              <span id="ins-subj" class="text-xs font-medium text-slate-500"></span>
+              <span id="ins-pinned-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">Pinned</span>
+            </div>
+            <h2 id="ins-title" class="text-base font-bold text-slate-900 mt-1.5"></h2>
+            <p id="ins-detail" class="text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="ins-toggle-done" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"></button>
+            <button id="ins-unpin" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Unpin</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <div class="text-xs font-semibold text-amber-800 mb-1.5">Previous Steps / Prerequisites (<span id="ins-up-count">0</span>)</div>
+            <div id="ins-up-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-blue-800 mb-1.5">Next Steps / Unlocks (<span id="ins-down-count">0</span>)</div>
+            <div id="ins-down-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reset Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Reset Respiratory progress?</h3>
+      <p class="text-sm text-slate-600 mt-1">This clears all checked competencies across all 6 Respiratory tracks.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button id="reset-cancel" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Cancel</button>
+        <button id="reset-confirm" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TRACKS = [
+      {
+        id: 'pneu',
+        shortLabel: '1. Pneumonia & Infections',
+        title: 'Track 1: Pneumonia, Lung Abscess & Respiratory Infections',
+        desc: 'Bronchopulmonary segments & mucociliary defense → microbiology, hepatization pathology & antibiotics → CAP/HAP/pediatric ARI care.',
+        nodes: [
+          { id: 'an_lung', phase: 'pre', subj: 'Anatomy', code: 'AN24.2–24.5', title: 'Lungs, Root & Bronchopulmonary Segments', detail: '10 bronchopulmonary segments, right main bronchus aspiration predilection, bronchial/pulmonary circulation.' },
+          { id: 'an_cxr1', phase: 'pre', subj: 'Anatomy', code: 'AN25.7', title: 'Normal Chest X-Ray (PA)', detail: 'Normal lung zones, hilum, costophrenic & cardiophrenic angles.' },
+          { id: 'py_def', phase: 'pre', subj: 'Physiology', code: 'PY6.1', title: 'Functional Respiratory Anatomy & Defense', detail: 'Mucociliary escalator, alveolar macrophages, surfactant & non-respiratory lung functions.' },
+          { id: 'py_vq', phase: 'pre', subj: 'Physiology', code: 'PY6.3, PY6.6', title: 'V/Q Matching & Shunt Physiology', detail: 'Physiologic shunt in consolidated alveoli causing refractory hypoxemia.' },
+          { id: 'mi_rti', phase: 'para', subj: 'Microbiology', code: 'MI6.1–6.2', title: 'URTI & LRTI Pathogens + Gram Stain', detail: 'S. pneumoniae, H. influenzae, S. aureus, Klebsiella, Mycoplasma, Legionella, Influenza, RSV; sputum Gram stain.' },
+          { id: 'pa_pneu', phase: 'para', subj: 'Pathology', code: 'PA26.1', title: 'Pneumonia Stages & Types', detail: 'Lobar (congestion → red/grey hepatization → resolution), bronchopneumonia & interstitial pneumonia.' },
+          { id: 'pa_abs', phase: 'para', subj: 'Pathology', code: 'PA26.2', title: 'Lung Abscess & Bronchiectasis', detail: 'Aspiration abscess (posterior segment RUL/superior RLL), necrotizing inflammation & airway dilation.' },
+          { id: 'ph_abx', phase: 'para', subj: 'Pharmacology', code: 'PH1.42–1.43', title: 'Antimicrobials for LRTI', detail: 'β-lactams (amoxicillin-clavulanate, ceftriaxone), macrolides (azithromycin), fluoroquinolones & anti-MRSA.' },
+          { id: 'cm_ari', phase: 'para', subj: 'Community Med', code: 'CM8.1', title: 'ARI Control & Pneumococcal Vaccines', detail: 'Epidemiology of ARI, IMNCI fast-breathing thresholds, PCV & Hib immunization.' },
+          { id: 'im_cap', phase: 'clin', subj: 'Medicine', code: 'IM3.1–3.6', title: 'CAP, HAP, VAP & History/Exam', detail: 'Distinguishing CAP vs HAP/VAP; bronchial breath sounds, stony/woody dullness, whispering pectoriloquy.' },
+          { id: 'im_inv', phase: 'clin', subj: 'Medicine', code: 'IM3.7–3.11', title: 'CXR Consolidation, Sputum & CURB-65', detail: 'Air bronchograms, blood/sputum cultures, CURB-65/PSI severity triage & ICU admission.' },
+          { id: 'im_rx', phase: 'clin', subj: 'Medicine', code: 'IM3.12–3.16, IM3.19', title: 'Empiric Antibiotics & Complications', detail: 'Outpatient vs inpatient/ICU regimens, parapneumonic effusion/empyema, lung abscess & sepsis.' },
+          { id: 'pe_ari', phase: 'clin', subj: 'Pediatrics', code: 'PE28.1–28.10', title: 'Pediatric Pneumonia, Croup & Bronchiolitis', detail: 'IMNCI classification (fast breathing, chest indrawing), RSV bronchiolitis, viral croup & stridor.' },
+          { id: 'rd_pneu', phase: 'clin', subj: 'Radiodiagnosis', code: 'RD1.1', title: 'CXR Consolidation & Cavity', detail: 'Silhouette sign localizing RML/lingula consolidation vs air-fluid level in lung abscess.' },
+          { id: 'ep_cap', phase: 'end', subj: 'Endpoint', code: 'EP-R1', title: 'CURB-65 Triage & Empiric LRTI Therapy', detail: 'Rapid severity scoring, targeted sputum/CXR confirmation & guideline-directed antibiotic escalation.' }
+        ],
+        edges: [
+          ['an_lung', 'pa_pneu'], ['an_lung', 'pa_abs'], ['an_cxr1', 'im_inv'], ['an_cxr1', 'rd_pneu'],
+          ['py_def', 'mi_rti'], ['py_def', 'pa_pneu'], ['py_vq', 'im_inv'],
+          ['mi_rti', 'pa_pneu'], ['mi_rti', 'ph_abx'], ['mi_rti', 'im_inv'], ['mi_rti', 'pe_ari'],
+          ['pa_pneu', 'im_cap'], ['pa_pneu', 'im_inv'], ['pa_pneu', 'pe_ari'],
+          ['pa_abs', 'im_rx'], ['pa_abs', 'rd_pneu'],
+          ['ph_abx', 'im_rx'], ['ph_abx', 'pe_ari'],
+          ['cm_ari', 'pe_ari'], ['cm_ari', 'im_cap'],
+          ['im_cap', 'ep_cap'], ['im_inv', 'ep_cap'], ['im_rx', 'ep_cap'], ['pe_ari', 'ep_cap']
+        ]
+      },
+      {
+        id: 'tb',
+        shortLabel: '2. Tuberculosis',
+        title: 'Track 2: Pulmonary & Pediatric Tuberculosis (NTEP)',
+        desc: 'Apical lung V/Q & lymphatics → M. tuberculosis ZN/CBNAAT, caseating granuloma & ATT → NTEP & MDR-TB management.',
+        nodes: [
+          { id: 'an_apex', phase: 'pre', subj: 'Anatomy', code: 'AN24.3–24.5', title: 'Lung Apex & Tracheobronchial Nodes', detail: 'Apical/posterior segments (high O2 tension) & hilar/paratracheal lymphatic drainage (Ghon complex).' },
+          { id: 'py_vq_tb', phase: 'pre', subj: 'Physiology', code: 'PY6.1, PY6.3', title: 'West Zone 1 Apical High V/Q', detail: 'High apical alveolar PO2 favoring obligate aerobic M. tuberculosis reactivation.' },
+          { id: 'mi_tb', phase: 'para', subj: 'Microbiology', code: 'MI6.1, MI6.3', title: 'M. tuberculosis, ZN & CBNAAT', detail: 'Acid-fast bacilli (ZN & Auramine-Rhodamine), LJ/MGIT culture, CBNAAT/TrueNat rifampicin resistance.' },
+          { id: 'pa_tb', phase: 'para', subj: 'Pathology', code: 'PA26.3', title: 'Primary, Secondary & Miliary TB', detail: 'Type IV hypersensitivity, Langhans giant cells, caseating granuloma, Ghon complex & cavitation.' },
+          { id: 'ph_att', phase: 'para', subj: 'Pharmacology', code: 'PH1.44', title: 'Antitubercular Drugs (ATT)', detail: 'HRZE (isoniazid neuropathy/B6, rifampicin enzyme induction, pyrazinamide hyperuricemia, ethambutol optic neuritis) & MDR drugs (bedaquiline, linezolid).' },
+          { id: 'cm_ntep', phase: 'para', subj: 'Community Med', code: 'CM8.1, CM8.3', title: 'NTEP, Nikshay & BCG', detail: 'National TB Elimination Programme, Nikshay notification, active case finding & TPT.' },
+          { id: 'ct_epi', phase: 'clin', subj: 'Resp Medicine', code: 'CT1.1–1.5', title: 'TB Epidemiology, HIV Co-infection & Exam', detail: 'Pulmonary vs extrapulmonary TB, HIV-TB interaction, apical crepitations & bronchial breathing.' },
+          { id: 'ct_dx', phase: 'clin', subj: 'Resp Medicine', code: 'CT1.6–1.11', title: 'Sputum Microscopy, CBNAAT & CXR', detail: 'NTEP diagnostic algorithm, Mantoux/IGRA limitations, upper-zone cavitation & miliary mottling.' },
+          { id: 'ct_rx', phase: 'clin', subj: 'Resp Medicine', code: 'CT1.12–1.19', title: 'DOTS, ATT Toxicity, MDR/XDR & Counseling', detail: '2HRZE + 4HRE weight-band regimens, drug-induced hepatotoxicity, MDR-TB regimens & adherence.' },
+          { id: 'pe_tb', phase: 'clin', subj: 'Pediatrics', code: 'PE34.1–34.12', title: 'Pediatric TB, Gastric Aspirate & TPT', detail: 'Paucibacillary pediatric TB diagnosis (gastric lavage/induced sputum), BCG, pediatric FDCs & chemoprophylaxis.' },
+          { id: 'ep_tb', phase: 'end', subj: 'Endpoint', code: 'EP-R2', title: 'NTEP Diagnosis, ATT & MDR-TB Care', detail: 'Microbiologically confirmed TB diagnosis, weight-band ATT initiation, toxicity monitoring & notification.' }
+        ],
+        edges: [
+          ['an_apex', 'pa_tb'], ['py_vq_tb', 'pa_tb'],
+          ['mi_tb', 'pa_tb'], ['mi_tb', 'ct_dx'], ['mi_tb', 'pe_tb'],
+          ['pa_tb', 'ct_epi'], ['pa_tb', 'ct_dx'], ['pa_tb', 'pe_tb'],
+          ['ph_att', 'ct_rx'], ['ph_att', 'pe_tb'],
+          ['cm_ntep', 'ct_epi'], ['cm_ntep', 'ct_rx'], ['cm_ntep', 'pe_tb'],
+          ['ct_epi', 'ep_tb'], ['ct_dx', 'ep_tb'], ['ct_rx', 'ep_tb'], ['pe_tb', 'ep_tb']
+        ]
+      },
+      {
+        id: 'oad',
+        shortLabel: '3. Asthma & COPD',
+        title: 'Track 3: Obstructive Airway Disease (Asthma & COPD)',
+        desc: 'Airway mechanics & spirometry → remodeling pathology & bronchodilators/ICS → stepwise GINA/GOLD & acute exacerbation care.',
+        nodes: [
+          { id: 'an_br', phase: 'pre', subj: 'Anatomy', code: 'AN21.9, AN24.6', title: 'Respiratory Mechanics & Bronchial Tree', detail: 'Bucket-handle/pump-handle rib motion, diaphragm, smooth-muscle bronchioles & goblet cells.' },
+          { id: 'py_mech', phase: 'pre', subj: 'Physiology', code: 'PY6.2', title: 'Lung Compliance, Surfactant & Resistance', detail: 'Elastic recoil (lost in emphysema), dynamic airway compression & airway resistance.' },
+          { id: 'py_pft', phase: 'pre', subj: 'Physiology', code: 'PY6.8–6.10', title: 'Spirometry, Lung Volumes & PEFR', detail: 'Certifiable PEFR & spirometry: FEV1/FVC < 0.70 obstructive pattern, bronchodilator reversibility.' },
+          { id: 'pa_oad', phase: 'para', subj: 'Pathology', code: 'PA26.4', title: 'COPD, Asthma & Bronchiectasis', detail: 'Centriacinar/panacinar emphysema (α1-AT), Reid index chronic bronchitis, Curschmann spirals & Charcot-Leyden crystals.' },
+          { id: 'ph_asth', phase: 'para', subj: 'Pharmacology', code: 'PH1.32–1.33', title: 'Bronchodilators, ICS & Antitussives', detail: 'SABA/LABA, SAMA/LAMA, inhaled corticosteroids (budesonide/fluticasone), montelukast, theophylline, mucolytics.' },
+          { id: 'cm_copd', phase: 'para', subj: 'Community Med', code: 'CM8.2', title: 'Tobacco, Biomass & Air Pollution', detail: 'Smoking cessation & indoor biomass smoke prevention for chronic respiratory NCDs.' },
+          { id: 'ct_cls', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.1–2.9', title: 'OAD Classification, History & Exam', detail: 'Asthma vs COPD phenotypes, hyperinflated barrel chest, prolonged expiration & polyphonic wheeze.' },
+          { id: 'ct_pft', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.10–2.15', title: 'Spirometry, PEFR, CXR & ABG in OAD', detail: 'Reversibility testing (≥12% & 200 mL), tubular heart/flat diaphragm on CXR, Type II respiratory failure.' },
+          { id: 'ct_rx', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.16–2.27', title: 'Stepwise Inhalers, Spacer & Exacerbation', detail: 'MDI/DPI technique, GINA/GOLD controller steps, controlled O2 (88–92% in COPD), systemic steroids & NIV.' },
+          { id: 'pe_asth', phase: 'clin', subj: 'Pediatrics', code: 'PE28.18–28.20', title: 'Pediatric Asthma & Acute Wheeze', detail: 'Childhood asthma triggers, nebulized salbutamol/ipratropium, spacer counseling & status asthmaticus.' },
+          { id: 'ep_oad', phase: 'end', subj: 'Endpoint', code: 'EP-R3', title: 'Spirometry & Stepwise Inhaler Control', detail: 'Confirming obstruction, mastering inhaler/spacer delivery & rescuing acute severe asthma/COPD.' }
+        ],
+        edges: [
+          ['an_br', 'py_mech'], ['an_br', 'pa_oad'],
+          ['py_mech', 'pa_oad'], ['py_mech', 'ph_asth'],
+          ['py_pft', 'ct_pft'], ['py_pft', 'pe_asth'],
+          ['pa_oad', 'ct_cls'], ['pa_oad', 'ct_pft'], ['pa_oad', 'pe_asth'],
+          ['ph_asth', 'ct_rx'], ['ph_asth', 'pe_asth'],
+          ['cm_copd', 'ct_cls'], ['cm_copd', 'ct_rx'],
+          ['ct_cls', 'ep_oad'], ['ct_pft', 'ep_oad'], ['ct_rx', 'ep_oad'], ['pe_asth', 'ep_oad']
+        ]
+      },
+      {
+        id: 'pleura',
+        shortLabel: '4. Pleura & Chest Trauma',
+        title: 'Track 4: Pleura, Effusion, Chest Trauma & Thoracic Surgery',
+        desc: 'Pleural recesses & intercostal neurovascular bundle → pleural pathology & trauma → thoracocentesis, needle decompression & ICD.',
+        nodes: [
+          { id: 'an_cw', phase: 'pre', subj: 'Anatomy', code: 'AN21.1–21.10', title: 'Thoracic Cage & Intercostal Space', detail: 'VAN neurovascular bundle in costal groove — insert needle/ICD at upper border of lower rib.' },
+          { id: 'an_pl', phase: 'pre', subj: 'Anatomy', code: 'AN24.1, AN25.9', title: 'Pleura, Recesses & Surface Marking', detail: 'Costodiaphragmatic recess (fluid accumulation), phrenic/intercostal innervation & triangle of safety.' },
+          { id: 'py_pl', phase: 'pre', subj: 'Physiology', code: 'PY6.2', title: 'Intrapleural Negative Pressure', detail: 'Transpulmonary pressure keeping alveoli open; collapse mechanics in pneumothorax.' },
+          { id: 'pa_pl', phase: 'para', subj: 'Pathology', code: 'PA26.7', title: 'Pleural Effusion, Empyema & Mesothelioma', detail: 'Transudative vs exudative effusion (Light criteria), hemothorax, chylothorax & asbestos mesothelioma.' },
+          { id: 'fm_ch', phase: 'para', subj: 'Forensic Med', code: 'FM3.11', title: 'Blunt & Penetrating Chest Injuries', detail: 'Rib fractures, flail chest, pulmonary contusion & medicolegal thoracic trauma.' },
+          { id: 'im_eff', phase: 'clin', subj: 'Medicine', code: 'IM3.14', title: 'Pleural Effusion Workup & Tap', detail: 'Stony dullness, tracheal shift away, Light criteria (protein/LDH), ADA for TB effusion & thoracocentesis.' },
+          { id: 'su_trm', phase: 'clin', subj: 'Surgery', code: 'SU17.8–17.10', title: 'Tension Pneumothorax, Hemothorax & Flail Chest', detail: 'Immediate needle decompression, intercostal chest tube (ICD) underwater seal & paradoxical breathing.' },
+          { id: 'su_thx', phase: 'clin', subj: 'Surgery', code: 'SU26.2–26.3', title: 'Thoracic & Diaphragmatic Surgery', detail: 'Empyema decortication, VATS, diaphragmatic hernia & thoracic surgical principles.' },
+          { id: 'ep_pl', phase: 'end', subj: 'Endpoint', code: 'EP-R4', title: 'Safe Thoracocentesis & ICD Rescue', detail: 'Anatomically safe pleural drainage, Light criteria differentiation & tension pneumothorax decompression.' }
+        ],
+        edges: [
+          ['an_cw', 'im_eff'], ['an_cw', 'su_trm'],
+          ['an_pl', 'pa_pl'], ['an_pl', 'im_eff'], ['an_pl', 'su_trm'], ['an_pl', 'su_thx'],
+          ['py_pl', 'su_trm'], ['py_pl', 'im_eff'],
+          ['pa_pl', 'im_eff'], ['pa_pl', 'su_thx'],
+          ['fm_ch', 'su_trm'],
+          ['im_eff', 'ep_pl'], ['su_trm', 'ep_pl'], ['su_thx', 'ep_pl']
+        ]
+      },
+      {
+        id: 'ild_ca',
+        shortLabel: '5. ILD, Occupational & Cancer',
+        title: 'Track 5: Occupational Lung Disease, ILD & Lung Tumors',
+        desc: 'Alveolar-capillary barrier & lung histology → pneumoconiosis & bronchogenic carcinoma → staging & occupational prevention.',
+        nodes: [
+          { id: 'an_hist', phase: 'pre', subj: 'Anatomy', code: 'AN24.2, AN25.1–25.2', title: 'Lung Embryology & Alveolar Histology', detail: 'Type I/II pneumocytes, respiratory epithelium & tracheobronchial development.' },
+          { id: 'py_diff', phase: 'pre', subj: 'Physiology', code: 'PY6.2–6.3', title: 'Alveolar-Capillary Diffusion (DLCO)', detail: 'Fick law of diffusion; thickened alveolar membrane causing low DLCO & restrictive spirometry.' },
+          { id: 'pa_occ', phase: 'para', subj: 'Pathology', code: 'PA26.5', title: 'Occupational & Interstitial Lung Disease', detail: 'Silicosis (eggshell calcification, TB risk), asbestosis (ferruginous bodies), coal worker pneumoconiosis, IPF.' },
+          { id: 'pa_ca', phase: 'para', subj: 'Pathology', code: 'PA26.6–26.7', title: 'Lung Carcinoma & Pleural Tumors', detail: 'Adenocarcinoma (non-smokers, peripheral), squamous cell (central, PTHrP), small cell (SIADH/ACTH, Lambert-Eaton), mesothelioma.' },
+          { id: 'cm_occ', phase: 'para', subj: 'Community Med', code: 'CM11.1–11.5', title: 'Occupational Health & ESI/Factories Act', detail: 'Dust control engineering, periodic CXR/PFT surveillance & notifiable pneumoconioses.' },
+          { id: 'ct_ild', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.10, IM', title: 'Restrictive PFT & HRCT Patterns', detail: 'Normal/high FEV1/FVC with low FVC, honeycombing on HRCT & Velcro inspiratory crackles.' },
+          { id: 'su_ca', phase: 'clin', subj: 'Surgery', code: 'SU26.4', title: 'Lung Cancer Staging & Resection', detail: 'TNM staging, Pancoast/Horner/SVC obstruction syndromes, lobectomy vs chemo-radiation.' },
+          { id: 'rd_ca', phase: 'clin', subj: 'Radiodiagnosis', code: 'RD1.1', title: 'Solitary Pulmonary Nodule & Mass', detail: 'CXR/CT spiculated mass, hilar lymphadenopathy & pleural plaques.' },
+          { id: 'ep_ca', phase: 'end', subj: 'Endpoint', code: 'EP-R5', title: 'Lung Cancer Workup & Occupational Screening', detail: 'Recognizing red-flag hemoptysis/paraneoplastic syndromes, HRCT/biopsy triage & workplace dust prevention.' }
+        ],
+        edges: [
+          ['an_hist', 'pa_occ'], ['an_hist', 'pa_ca'],
+          ['py_diff', 'pa_occ'], ['py_diff', 'ct_ild'],
+          ['pa_occ', 'ct_ild'], ['pa_occ', 'cm_occ'],
+          ['pa_ca', 'su_ca'], ['pa_ca', 'rd_ca'],
+          ['cm_occ', 'ct_ild'],
+          ['su_ca', 'ep_ca'], ['rd_ca', 'ep_ca']
+        ]
+      },
+      {
+        id: 'vent',
+        shortLabel: '6. Resp Failure, ABG & Vent',
+        title: 'Track 6: Respiratory Failure, ABG, Ventilation & Asphyxia',
+        desc: 'Gas transport, O2-Hb curve & acid-base biochemistry → asphyxia forensics → O2 delivery, bag-mask & ICU ventilation.',
+        nodes: [
+          { id: 'py_gas', phase: 'pre', subj: 'Physiology', code: 'PY6.3–6.5', title: 'O2/CO2 Transport & Neural Control', detail: 'Bohr/Haldane effects, O2-Hb dissociation shifts, dorsal/ventral respiratory groups & chemoreceptors.' },
+          { id: 'py_hyp', phase: 'pre', subj: 'Physiology', code: 'PY6.6–6.7', title: 'Hypoxia, Cyanosis & High Altitude', detail: '4 types of hypoxia, central vs peripheral cyanosis (>5 g/dL deoxy-Hb), decompression & acclimatization.' },
+          { id: 'bi_abg', phase: 'pre', subj: 'Biochemistry', code: 'BI6.7–6.8', title: 'Acid-Base Buffers & ABG Analysis', detail: 'Henderson-Hasselbalch, respiratory acidosis/alkalosis vs metabolic compensation & Winter formula.' },
+          { id: 'bi_hb', phase: 'pre', subj: 'Biochemistry', code: 'BI6.11–6.12, BI4.1', title: 'Hemoglobin O2 Binding & Surfactant', detail: '2,3-BPG, methemoglobinemia/CO poisoning, dipalmitoyl lecithin (DPPC) L/S ratio in RDS.' },
+          { id: 'fm_asph', phase: 'para', subj: 'Forensic Med', code: 'FM2.20–2.23', title: 'Mechanical Asphyxia & Drowning', detail: 'Hanging vs strangulation, throttling, suffocation, wet/dry drowning & Gettler chloride test.' },
+          { id: 'as_icu', phase: 'clin', subj: 'Anaesthesia', code: 'AS7.1–7.5', title: 'ICU, Oxygen Delivery & Mechanical Ventilation', detail: 'Nasal cannula/Venturi/NRBM FiO2, NIV vs invasive intubation, PEEP, ARDS lung-protective ventilation.' },
+          { id: 'pe_bmv', phase: 'clin', subj: 'Pediatrics', code: 'PE27.17–27.18', title: 'Pediatric O2 Therapy & Bag-Mask Ventilation', detail: 'Certifiable pediatric airway assessment, O2 flow rates & assisted bag-and-mask ventilation.' },
+          { id: 'im_rf', phase: 'clin', subj: 'Medicine', code: 'IM3.17', title: 'Type I vs Type II Respiratory Failure', detail: 'PaO2 < 60 mmHg (hypoxemic) vs PaCO2 > 45–50 mmHg (hypercapnic) & ARDS Berlin criteria.' },
+          { id: 'ep_vent', phase: 'end', subj: 'Endpoint', code: 'EP-R6', title: 'ABG-Guided Oxygen & Ventilator Rescue', detail: 'Matching Type I/II respiratory failure & ABG derangements to the exact O2 device or ventilator mode.' }
+        ],
+        edges: [
+          ['py_gas', 'im_rf'], ['py_gas', 'as_icu'],
+          ['py_hyp', 'im_rf'], ['py_hyp', 'fm_asph'], ['py_hyp', 'pe_bmv'],
+          ['bi_abg', 'im_rf'], ['bi_abg', 'as_icu'],
+          ['bi_hb', 'py_hyp'], ['bi_hb', 'pe_bmv'],
+          // Optional Endpoint links (fm_asph intentionally stays standalone without forcing an ICU endpoint link)
+          ['im_rf', 'ep_vent'], ['as_icu', 'ep_vent'], ['pe_bmv', 'ep_vent']
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'mbbs_2023_resp_web_completed_v1';
+    const state = {
+      activeTrackId: 'pneu',
+      hoveredNodeId: null,
+      pinnedNodeId: null,
+      directionMode: 'both',
+      completedIds: new Set()
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) saved.forEach(id => state.completedIds.add(id));
+    } catch (e) {}
+
+    function saveCompleted() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.completedIds])); } catch (e) {}
+    }
+
+    function getTrack(id) { return TRACKS.find(t => t.id === id) || TRACKS[0]; }
+
+    function buildGraph(track) {
+      const outMap = new Map(), inMap = new Map();
+      track.nodes.forEach(n => { outMap.set(n.id, []); inMap.set(n.id, []); });
+      track.edges.forEach(([u, v]) => {
+        if (outMap.has(u) && inMap.has(v)) { outMap.get(u).push(v); inMap.get(v).push(u); }
+      });
+      return { outMap, inMap };
+    }
+
+    function tracePaths(track, startId) {
+      const { outMap, inMap } = buildGraph(track);
+      const upstreamNodes = new Set(), downstreamNodes = new Set();
+      const upstreamEdges = new Set(), downstreamEdges = new Set();
+
+      if (state.directionMode === 'both' || state.directionMode === 'upstream') {
+        const q = [startId], seen = new Set([startId]);
+        while (q.length) {
+          const cur = q.shift();
+          for (const prev of (inMap.get(cur) || [])) {
+            upstreamEdges.add(`${prev}->${cur}`);
+            if (!seen.has(prev)) { seen.add(prev); upstreamNodes.add(prev); q.push(prev); }
+          }
+        }
+      }
+      if (state.directionMode === 'both' || state.directionMode === 'downstream') {
+        const q = [startId], seen = new Set([startId]);
+        while (q.length) {
+          const cur = q.shift();
+          for (const next of (outMap.get(cur) || [])) {
+            downstreamEdges.add(`${cur}->${next}`);
+            if (!seen.has(next)) { seen.add(next); downstreamNodes.add(next); q.push(next); }
+          }
+        }
+      }
+      return { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges };
+    }
+
+    function phaseBadgeStyle(phase) {
+      if (phase === 'pre') return 'bg-teal-50 text-teal-800 border border-teal-200';
+      if (phase === 'para') return 'bg-rose-50 text-rose-800 border border-rose-200';
+      if (phase === 'clin') return 'bg-blue-50 text-blue-800 border border-blue-200';
+      return 'bg-violet-50 text-violet-800 border border-violet-200';
+    }
+
+    function phaseLabel(phase) {
+      if (phase === 'pre') return 'Step 1 · Pre-Clinical';
+      if (phase === 'para') return 'Step 2 · Para-Clinical';
+      if (phase === 'clin') return 'Step 3 · Clinical';
+      return 'Optional Endpoint';
+    }
+
+    function updateProgressUI() {
+      const allNodes = TRACKS.flatMap(t => t.nodes);
+      const total = allNodes.length;
+      const done = allNodes.filter(n => state.completedIds.has(n.id)).length;
+      document.getElementById('progress-text').textContent = `${done}/${total}`;
+      document.getElementById('progress-bar').style.width = `${total > 0 ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    function renderTrackTabs() {
+      const container = document.getElementById('track-tabs');
+      container.innerHTML = '';
+      TRACKS.forEach(t => {
+        const active = t.id === state.activeTrackId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition-colors'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+        btn.textContent = t.shortLabel;
+        btn.addEventListener('click', () => {
+          state.activeTrackId = t.id; state.hoveredNodeId = null; state.pinnedNodeId = null; renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderNodes() {
+      const track = getTrack(state.activeTrackId);
+      document.getElementById('track-title').textContent = track.title;
+      document.getElementById('track-desc').textContent = track.desc;
+
+      const cols = { pre: document.getElementById('col-pre'), para: document.getElementById('col-para'), clin: document.getElementById('col-clin'), end: document.getElementById('col-end') };
+      Object.values(cols).forEach(el => { el.innerHTML = ''; });
+
+      track.nodes.forEach(node => {
+        const isDone = state.completedIds.has(node.id);
+        const card = document.createElement('div');
+        card.id = `node-${node.id}`;
+        card.dataset.nodeId = node.id;
+        const borderBase = node.phase === 'end' ? 'border-dashed border-violet-300 bg-violet-50/40' : 'border-slate-200 bg-white';
+        card.className = `node-card rounded-xl border ${borderBase} px-3 py-2.5 shadow-sm`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono-code text-[11px] font-semibold px-1.5 py-0.5 rounded ${phaseBadgeStyle(node.phase)}">${node.code}</span>
+            <span class="text-[10px] font-medium ${isDone ? 'text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full' : 'text-slate-400'}">${isDone ? 'Studied' : node.subj}</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-900 mt-1.5 leading-snug">${node.title}</div>
+        `;
+        card.addEventListener('mouseenter', () => { state.hoveredNodeId = node.id; applyHighlight(); renderInspector(); });
+        card.addEventListener('mouseleave', () => { state.hoveredNodeId = null; applyHighlight(); renderInspector(); });
+        card.addEventListener('click', (e) => { e.stopPropagation(); state.pinnedNodeId = (state.pinnedNodeId === node.id) ? null : node.id; applyHighlight(); renderInspector(); });
+        cols[node.phase].appendChild(card);
+      });
+    }
+
+    function drawEdges() {
+      const track = getTrack(state.activeTrackId);
+      const stage = document.getElementById('graph-stage');
+      const svg = document.getElementById('edge-svg');
+      const layer = document.getElementById('edge-layer');
+      layer.innerHTML = '';
+
+      const stageRect = stage.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${stage.scrollWidth} ${stage.scrollHeight}`);
+      const nodeMap = new Map(track.nodes.map(n => [n.id, n]));
+
+      track.edges.forEach(([uId, vId]) => {
+        const uEl = document.getElementById(`node-${uId}`), vEl = document.getElementById(`node-${vId}`);
+        if (!uEl || !vEl) return;
+        const uRect = uEl.getBoundingClientRect(), vRect = vEl.getBoundingClientRect();
+        const x1 = uRect.right - stageRect.left, y1 = uRect.top + uRect.height / 2 - stageRect.top;
+        const x2 = vRect.left - stageRect.left - 3, y2 = vRect.top + vRect.height / 2 - stageRect.top;
+
+        let d;
+        const dx = x2 - x1;
+        if (dx > 12) {
+          const curve = Math.min(Math.max(dx * 0.48, 36), 140);
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + curve).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - curve).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else {
+          const sx = uRect.left + uRect.width / 2 - stageRect.left, sy = uRect.bottom - stageRect.top;
+          const tx = vRect.left + vRect.width / 2 - stageRect.left, ty = vRect.top - stageRect.top - 3;
+          d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+        }
+
+        const isOpt = nodeMap.get(vId) && nodeMap.get(vId).phase === 'end';
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', `edge-path${isOpt ? ' is-optional' : ''}`);
+        path.setAttribute('marker-end', 'url(#arrow-default)');
+        path.dataset.edgeKey = `${uId}->${vId}`;
+        layer.appendChild(path);
+      });
+      applyHighlight();
+    }
+
+    function applyHighlight() {
+      const track = getTrack(state.activeTrackId);
+      const focusId = state.hoveredNodeId || state.pinnedNodeId;
+      const allCards = document.querySelectorAll('.node-card'), allPaths = document.querySelectorAll('.edge-path');
+
+      if (!focusId) {
+        allCards.forEach(c => c.classList.remove('is-active', 'is-upstream', 'is-downstream', 'is-dimmed'));
+        allPaths.forEach(p => { p.classList.remove('is-upstream', 'is-downstream', 'is-dimmed'); p.setAttribute('marker-end', 'url(#arrow-default)'); });
+        return;
+      }
+
+      const { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges } = tracePaths(track, focusId);
+      allCards.forEach(c => {
+        const id = c.dataset.nodeId;
+        c.classList.remove('is-active', 'is-upstream', 'is-downstream', 'is-dimmed');
+        if (id === focusId) c.classList.add('is-active');
+        else if (upstreamNodes.has(id)) c.classList.add('is-upstream');
+        else if (downstreamNodes.has(id)) c.classList.add('is-downstream');
+        else c.classList.add('is-dimmed');
+      });
+
+      const layer = document.getElementById('edge-layer'), hi = [];
+      allPaths.forEach(p => {
+        const key = p.dataset.edgeKey;
+        p.classList.remove('is-upstream', 'is-downstream', 'is-dimmed');
+        if (upstreamEdges.has(key)) { p.classList.add('is-upstream'); p.setAttribute('marker-end', 'url(#arrow-upstream)'); hi.push(p); }
+        else if (downstreamEdges.has(key)) { p.classList.add('is-downstream'); p.setAttribute('marker-end', 'url(#arrow-downstream)'); hi.push(p); }
+        else { p.classList.add('is-dimmed'); p.setAttribute('marker-end', 'url(#arrow-default)'); }
+      });
+      hi.forEach(p => layer.appendChild(p));
+    }
+
+    function renderInspector() {
+      const track = getTrack(state.activeTrackId);
+      const focusId = state.hoveredNodeId || state.pinnedNodeId;
+      const emptyEl = document.getElementById('inspector-empty'), contentEl = document.getElementById('inspector-content');
+      if (!focusId) { emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden'); return; }
+      const node = track.nodes.find(n => n.id === focusId);
+      if (!node) return;
+
+      emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+      document.getElementById('ins-code').textContent = node.code;
+      const phaseEl = document.getElementById('ins-phase');
+      phaseEl.textContent = phaseLabel(node.phase);
+      phaseEl.className = `text-xs font-semibold px-2 py-0.5 rounded-full ${phaseBadgeStyle(node.phase)}`;
+      document.getElementById('ins-subj').textContent = node.subj;
+      document.getElementById('ins-title').textContent = node.title;
+      document.getElementById('ins-detail').textContent = node.detail;
+      document.getElementById('ins-pinned-badge').classList.toggle('hidden', state.pinnedNodeId !== node.id);
+      document.getElementById('ins-unpin').classList.toggle('hidden', !state.pinnedNodeId);
+
+      const isDone = state.completedIds.has(node.id);
+      const doneBtn = document.getElementById('ins-toggle-done');
+      doneBtn.textContent = isDone ? '✓ Studied' : 'Mark Studied';
+      doneBtn.className = isDone
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors';
+      doneBtn.onclick = () => {
+        if (state.completedIds.has(node.id)) state.completedIds.delete(node.id);
+        else state.completedIds.add(node.id);
+        saveCompleted(); state.pinnedNodeId = node.id; renderNodes(); drawEdges(); updateProgressUI(); renderInspector();
+      };
+
+      const savedMode = state.directionMode; state.directionMode = 'both';
+      const { upstreamNodes, downstreamNodes } = tracePaths(track, node.id);
+      state.directionMode = savedMode;
+
+      const upList = document.getElementById('ins-up-list'), downList = document.getElementById('ins-down-list');
+      upList.innerHTML = ''; downList.innerHTML = '';
+      const upArr = track.nodes.filter(n => upstreamNodes.has(n.id)), downArr = track.nodes.filter(n => downstreamNodes.has(n.id));
+      document.getElementById('ins-up-count').textContent = String(upArr.length);
+      document.getElementById('ins-down-count').textContent = String(downArr.length);
+
+      if (!upArr.length) upList.innerHTML = '<span class="text-xs text-slate-400">Starting foundational step (no upstream prerequisites).</span>';
+      else upArr.forEach(n => {
+        const chip = document.createElement('button'); chip.type = 'button';
+        chip.className = 'text-xs px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-medium transition-colors';
+        chip.textContent = `${n.code} · ${n.title}`;
+        chip.addEventListener('click', () => { state.pinnedNodeId = n.id; state.hoveredNodeId = null; applyHighlight(); renderInspector(); });
+        upList.appendChild(chip);
+      });
+
+      if (!downArr.length) downList.innerHTML = '<span class="text-xs text-slate-400">Terminal node (no further downstream links in this track).</span>';
+      else downArr.forEach(n => {
+        const chip = document.createElement('button'); chip.type = 'button';
+        chip.className = 'text-xs px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-medium transition-colors';
+        chip.textContent = `${n.code} · ${n.title}`;
+        chip.addEventListener('click', () => { state.pinnedNodeId = n.id; state.hoveredNodeId = null; applyHighlight(); renderInspector(); });
+        downList.appendChild(chip);
+      });
+    }
+
+    function renderAll() {
+      renderTrackTabs(); renderNodes();
+      requestAnimationFrame(() => { drawEdges(); renderInspector(); });
+      updateProgressUI();
+    }
+
+    document.querySelectorAll('.dir-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.directionMode = btn.dataset.dir;
+        document.querySelectorAll('.dir-btn').forEach(b => {
+          b.className = b.dataset.dir === state.directionMode
+            ? 'dir-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm'
+            : 'dir-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900';
+        });
+        applyHighlight();
+      });
+    });
+
+    document.getElementById('ins-unpin').addEventListener('click', () => { state.pinnedNodeId = null; applyHighlight(); renderInspector(); });
+    document.getElementById('graph-stage').addEventListener('click', () => { if (state.pinnedNodeId) { state.pinnedNodeId = null; applyHighlight(); renderInspector(); } });
+
+    const searchInput = document.getElementById('search-input'), searchClear = document.getElementById('search-clear'), searchResults = document.getElementById('search-results');
+    function runSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle('hidden', !q);
+      if (!q) { searchResults.classList.add('hidden'); searchResults.innerHTML = ''; return; }
+      const matches = [];
+      TRACKS.forEach(t => t.nodes.forEach(n => { if (`${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) matches.push({ track: t, node: n }); }));
+      searchResults.classList.remove('hidden');
+      if (!matches.length) { searchResults.innerHTML = '<div class="px-3 py-3 text-xs text-slate-500">No matching Respiratory competencies found.</div>'; return; }
+      searchResults.innerHTML = '';
+      matches.slice(0, 12).forEach(({ track, node }) => {
+        const item = document.createElement('button'); item.type = 'button';
+        item.className = 'w-full text-left px-3 py-2 hover:bg-slate-50 transition-colors flex flex-col gap-0.5';
+        item.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="font-mono-code text-xs font-semibold text-slate-900">${node.code}</span><span class="text-[10px] font-medium text-slate-500">${track.shortLabel}</span></div><div class="text-xs text-slate-700 font-medium">${node.title}</div>`;
+        item.addEventListener('click', () => { state.activeTrackId = track.id; state.pinnedNodeId = node.id; state.hoveredNodeId = null; searchResults.classList.add('hidden'); renderAll(); });
+        searchResults.appendChild(item);
+      });
+    }
+    searchInput.addEventListener('input', runSearch);
+    searchClear.addEventListener('click', () => { searchInput.value = ''; runSearch(); });
+    document.addEventListener('click', (e) => { if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) searchResults.classList.add('hidden'); });
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('reset-cancel').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('reset-confirm').addEventListener('click', () => { state.completedIds.clear(); saveCompleted(); resetModal.classList.add('hidden'); renderAll(); });
+
+    window.addEventListener('resize', () => requestAnimationFrame(drawEdges));
+    renderAll();
+  </script>
+</body>
+</html>
