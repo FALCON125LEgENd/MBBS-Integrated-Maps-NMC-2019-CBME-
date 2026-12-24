@@ -34,14 +34,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 8: CNS / PNS & Psychiatry Competency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Neurosciences + Psychiatry · NMC CBME 2019/2023</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Neurosciences + Psychiatry · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code (e.g. AN57, IM18, PS17, SU17)..."
+            <input id="search-input" type="text" placeholder="Search code (e.g. AN57, GM18, PS12, SU17)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -133,7 +133,7 @@
                 <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
                 <div class="text-sm font-bold text-slate-900">Clinical</div>
               </div>
-              <span class="text-[11px] text-slate-500 font-medium">IM · SU · PE · PS · AS</span>
+              <span class="text-[11px] text-slate-500 font-medium">GM · SU · PE · PS · AS</span>
             </div>
             <div id="col-clin" class="flex flex-col gap-2.5"></div>
           </div>
@@ -201,8 +201,8 @@
 
   <script>
     const SUBUNITS = [];
-    const TRACKS = [{"id": "cns_stroke_trauma", "shortLabel": "1. Stroke, Tracts & Head Injury", "title": "Track 1: Neuroanatomy, Stroke (CVA) & Head Injury (GCS)", "desc": "Spinal cord/brainstem/cerebrum tracts → anesthetics/opioids → IM18 stroke, SU17 GCS/head injury & AS4–5.", "nodes": [{"id": "c1_an", "phase": "pre", "subj": "Anatomy", "code": "AN57–62", "title": "Spinal Cord, Brainstem & Cerebrum", "detail": "Ascending/descending tracts, cranial nerve nuclei, internal capsule & Circle of Willis."}, {"id": "c1_py", "phase": "pre", "subj": "Physiology", "code": "PY10.1–10.2, PY10.6–10.7, PY10.11", "title": "Synapse, Pathways & Neuro Exam", "detail": "UMN vs LMN lesions, Brown-Sequard, basal ganglia, cerebellum & clinical neuro exam."}, {"id": "c1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.18", "title": "General Anesthetics & Premeds", "detail": "Induction/maintenance agents & neuroprotection principles (AS4.1/AS5.1–5.2)."}, {"id": "c1_im", "phase": "clin", "subj": "Medicine", "code": "IM17.1, IM18.1", "title": "Headache & Stroke (CVA) Localization", "detail": "Ischemic vs hemorrhagic stroke, vascular territory & thrombolysis window."}, {"id": "c1_su", "phase": "clin", "subj": "Surgery", "code": "SU17.1–17.6, SU17.10", "title": "Head Injury, GCS & Airway", "detail": "EDH (lucid interval) vs SDH, GCS scoring & simulated airway protection."}, {"id": "c1_as", "phase": "clin", "subj": "Anesthesiology", "code": "AS4.1, AS5.1–5.2, AS8.1–8.2", "title": "Airway, Regional Anesthesia & Pain", "detail": "Spinal/epidural anatomy, general anesthesia induction & pain assessment."}, {"id": "c1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS1", "title": "Acute Coma, Stroke & GCS Triage", "detail": "Rapid ABC + GCS, stroke window check & raised-ICP recognition before LP."}], "edges": [["c1_an", "c1_im"], ["c1_an", "c1_su"], ["c1_py", "c1_im"], ["c1_py", "c1_su"], ["c1_ph", "c1_as"], ["c1_im", "c1_ep"], ["c1_su", "c1_ep"]]}, {"id": "cns_inf_tumors", "shortLabel": "2. Meningitis, CSF & CNS Tumors", "title": "Track 2: Meninges, CSF, CNS Infections & Brain Tumors", "desc": "Meninges/ventricles/CSF → PA35 meningitis/tumors & MI5 CNS infections → PE30 pediatric meningitis & LP interpretation.", "nodes": [{"id": "c2_an", "phase": "pre", "subj": "Anatomy", "code": "AN56.1–56.2, AN63.1", "title": "Meninges, CSF Flow & Ventricles", "detail": "Choroid plexus, III/IV ventricles, arachnoid villi & L3–L4/L4–L5 LP landmark."}, {"id": "c2_pa", "phase": "para", "subj": "Pathology", "code": "PA35.1–35.3", "title": "Meningitis CSF, CNS Tumors & Encephalitis", "detail": "Bacterial vs viral vs TB CSF table; gliomas, meningioma & medulloblastoma."}, {"id": "c2_mi", "phase": "para", "subj": "Microbiology", "code": "MI5", "title": "CNS Infections (Meningitis/Rabies)", "detail": "N. meningitidis, Strep. pneumoniae, HSV, JE, rabies & India ink Cryptococcus."}, {"id": "c2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE30.1–30.3", "title": "Pediatric Meningitis & Cerebral Palsy", "detail": "Differentiating bacterial, viral & TB meningitis in children; febrile/CNS seizures."}, {"id": "c2_im", "phase": "clin", "subj": "Medicine", "code": "IM17.1", "title": "Red-Flag Headache & Meningism", "detail": "Kernig/Brudzinski signs, thunderclap SAH vs meningitis."}, {"id": "c2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS2", "title": "LP & CSF Interpretation Mastery", "detail": "Distinguish bacterial, viral & TB meningitis by cell count, protein & glucose ratio."}], "edges": [["c2_an", "c2_pa"], ["c2_pa", "c2_pe"], ["c2_pa", "c2_im"], ["c2_mi", "c2_pe"], ["c2_mi", "c2_im"], ["c2_pe", "c2_ep"], ["c2_im", "c2_ep"]]}, {"id": "cns_movement_epilepsy", "shortLabel": "3. Epilepsy, Sleep & Movement", "title": "Track 3: Movement Disorders, Epilepsy, EEG & Neuropharmacology", "desc": "Basal ganglia/EEG/neurotransmitters → PH1.19 antiepileptic & antiparkinsonian drugs → IM19 movement disorders.", "nodes": [{"id": "c3_an", "phase": "pre", "subj": "Anatomy", "code": "AN62.4, AN64.1", "title": "Basal Ganglia, Limbic & Cerebellum", "detail": "Direct/indirect striatum pathways, substantia nigra & cerebellar histology."}, {"id": "c3_py", "phase": "pre", "subj": "Physiology", "code": "PY10.8–10.10, PY10.12", "title": "EEG, Sleep, Memory & Neurotransmitters", "detail": "Alpha/beta/theta/delta waveforms, REM/NREM sleep & GABA/dopamine/ACh balance."}, {"id": "c3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.19", "title": "Antiepileptics, Antiparkinson & Opioids", "detail": "Valproate/levetiracetam/phenytoin, levodopa-carbidopa & opioid agonists/antagonists."}, {"id": "c3_im", "phase": "clin", "subj": "Medicine", "code": "IM19.1–19.2", "title": "Movement & Locomotor Disorders", "detail": "Parkinsonism (rigidity, bradykinesia, tremor), chorea, dystonia & ataxia."}, {"id": "c3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS3", "title": "Core Neurological Exam OSCE", "detail": "Higher functions, CNs, motor/sensory, reflexes & extrapyramidal signs."}], "edges": [["c3_an", "c3_im"], ["c3_py", "c3_im"], ["c3_ph", "c3_im"], ["c3_im", "c3_ep"]]}, {"id": "cns_psychiatry", "shortLabel": "4. Psychiatry & Forensic Psych", "title": "Track 4: Psychiatry (PS1–PS19), Substance Use & Forensic Psychiatry", "desc": "Neurotransmitters & limbic lobe → PH1.19–1.23 psychotropics/addiction & FM5 → PS1–PS19 & Psychiatric Emergency Safety.", "nodes": [{"id": "c4_py", "phase": "pre", "subj": "Physiology", "code": "PY10.9–10.10", "title": "Limbic System & Chemical Transmission", "detail": "Dopamine, serotonin, norepinephrine & mesolimbic/mesocortical pathways."}, {"id": "c4_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.19–1.23", "title": "Antipsychotics, Antidepressants & De-addiction", "detail": "Typical vs atypical APs, SSRIs/lithium, alcohol/substance abuse & de-addiction."}, {"id": "c4_fm", "phase": "para", "subj": "Forensic Med", "code": "FM5.1–5.3, FM5.6", "title": "Forensic Psychiatry & MHCA", "detail": "Delusion/hallucination/illusion, criminal responsibility & Mental Healthcare Act 2017."}, {"id": "c4_ps_core", "phase": "clin", "subj": "Psychiatry", "code": "PS4–PS12", "title": "Substance, Psychosis, Mood & Anxiety", "detail": "Schizophrenia (PS5), depression (PS6), bipolar (PS7), anxiety/OCD/PTSD (PS8–9)."}, {"id": "c4_ps_spec", "phase": "clin", "subj": "Psychiatry", "code": "PS1–3, PS13–16, PS18–19", "title": "Child, Geriatric, Therapeutics & Community", "detail": "Doctor-patient rapport, IDD, delirium vs dementia & community psychiatry."}, {"id": "c4_ps_em", "phase": "clin", "subj": "Psychiatry", "code": "PS17", "title": "Psychiatric Emergencies", "detail": "Acute suicidality, severe agitation, catatonia, NMS & delirium tremens."}, {"id": "c4_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS4", "title": "Psychiatric Emergency Safety", "detail": "Risk assessment for suicide/violence, delirium vs dementia & MHCA documentation."}], "edges": [["c4_py", "c4_ph"], ["c4_ph", "c4_ps_core"], ["c4_ph", "c4_ps_em"], ["c4_fm", "c4_ps_em"], ["c4_fm", "c4_ps_spec"], ["c4_ps_em", "c4_ep"], ["c4_ps_core", "c4_ep"]]}];
-    const STORAGE_KEY = 'mbbs_2023_cns_web_completed_v1';
+    const TRACKS = [{"id": "cns_stroke_trauma", "shortLabel": "1. Stroke, Tracts & Head Injury", "title": "Track 1: Neuroanatomy, Stroke (CVA) & Head Injury (GCS)", "desc": "Spinal cord/brainstem/cerebrum tracts → anesthetics/opioids → GM18 stroke, SU17 GCS/head injury & AS4–5.", "nodes": [{"id": "c1_an", "phase": "pre", "subj": "Anatomy", "code": "AN57–62", "title": "Spinal Cord, Brainstem & Cerebrum", "detail": "Ascending/descending tracts, cranial nerve nuclei, internal capsule & Circle of Willis."}, {"id": "c1_py", "phase": "pre", "subj": "Physiology", "code": "PY10.1–10.2, PY10.6–10.7, PY10.11", "title": "Synapse, Pathways & Neuro Exam", "detail": "UMN vs LMN lesions, Brown-Sequard, basal ganglia, cerebellum & clinical neuro exam."}, {"id": "c1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH3.1", "title": "General Anesthetics & Premeds", "detail": "Induction/maintenance agents & neuroprotection principles (AS4.1/AS5.1–5.2)."}, {"id": "c1_im", "phase": "clin", "subj": "Medicine", "code": "GM17.1, GM18.1", "title": "Headache & Stroke (CVA) Localization", "detail": "Ischemic vs hemorrhagic stroke, vascular territory & thrombolysis window."}, {"id": "c1_su", "phase": "clin", "subj": "Surgery", "code": "SU17.1–17.6, SU17.10", "title": "Head Injury, GCS & Airway", "detail": "EDH (lucid interval) vs SDH, GCS scoring & simulated airway protection."}, {"id": "c1_as", "phase": "clin", "subj": "Anesthesiology", "code": "AS4.1, AS5.3, AS8.1–8.2, AS11.3–11.5", "title": "Airway, Regional Anesthesia & Pain", "detail": "Spinal/epidural anatomy, general anesthesia induction & pain assessment."}, {"id": "c1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS1", "title": "Acute Coma, Stroke & GCS Triage", "detail": "Rapid ABC + GCS, stroke window check & raised-ICP recognition before LP."}], "edges": [["c1_an", "c1_im"], ["c1_an", "c1_su"], ["c1_py", "c1_im"], ["c1_py", "c1_su"], ["c1_ph", "c1_as"], ["c1_im", "c1_ep"], ["c1_su", "c1_ep"]]}, {"id": "cns_inf_tumors", "shortLabel": "2. Meningitis, CSF & CNS Tumors", "title": "Track 2: Meninges, CSF, CNS Infections & Brain Tumors", "desc": "Meninges/ventricles/CSF → PA35 meningitis/tumors & MI5 CNS infections → PE30 pediatric meningitis & LP interpretation.", "nodes": [{"id": "c2_an", "phase": "pre", "subj": "Anatomy", "code": "AN56.1–56.2, AN63.1", "title": "Meninges, CSF Flow & Ventricles", "detail": "Choroid plexus, III/IV ventricles, arachnoid villi & L3–L4/L4–L5 LP landmark."}, {"id": "c2_pa", "phase": "para", "subj": "Pathology", "code": "PA35.1–35.3", "title": "Meningitis CSF, CNS Tumors & Encephalitis", "detail": "Bacterial vs viral vs TB CSF table; gliomas, meningioma & medulloblastoma."}, {"id": "c2_mi", "phase": "para", "subj": "Microbiology", "code": "MI5", "title": "CNS Infections (Meningitis/Rabies)", "detail": "N. meningitidis, Strep. pneumoniae, HSV, JE, rabies & India ink Cryptococcus."}, {"id": "c2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE27.3", "title": "Pediatric Meningitis & Cerebral Palsy", "detail": "Differentiating bacterial, viral & TB meningitis in children; febrile/CNS seizures."}, {"id": "c2_im", "phase": "clin", "subj": "Medicine", "code": "GM17.1", "title": "Red-Flag Headache & Meningism", "detail": "Kernig/Brudzinski signs, thunderclap SAH vs meningitis."}, {"id": "c2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS2", "title": "LP & CSF Interpretation Mastery", "detail": "Distinguish bacterial, viral & TB meningitis by cell count, protein & glucose ratio."}], "edges": [["c2_an", "c2_pa"], ["c2_pa", "c2_pe"], ["c2_pa", "c2_im"], ["c2_mi", "c2_pe"], ["c2_mi", "c2_im"], ["c2_pe", "c2_ep"], ["c2_im", "c2_ep"]]}, {"id": "cns_movement_epilepsy", "shortLabel": "3. Epilepsy, Sleep & Movement", "title": "Track 3: Movement Disorders, Epilepsy, EEG & Neuropharmacology", "desc": "Basal ganglia/EEG/neurotransmitters → PH3.3–3.7 antiepileptic & antiparkinsonian drugs → GM19 movement disorders.", "nodes": [{"id": "c3_an", "phase": "pre", "subj": "Anatomy", "code": "AN62.4, AN64.1", "title": "Basal Ganglia, Limbic & Cerebellum", "detail": "Direct/indirect striatum pathways, substantia nigra & cerebellar histology."}, {"id": "c3_py", "phase": "pre", "subj": "Physiology", "code": "PY10.8–10.10, PY10.12", "title": "EEG, Sleep, Memory & Neurotransmitters", "detail": "Alpha/beta/theta/delta waveforms, REM/NREM sleep & GABA/dopamine/ACh balance."}, {"id": "c3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH3.3–3.7", "title": "Antiepileptics, Antiparkinson & Opioids", "detail": "Valproate/levetiracetam/phenytoin, levodopa-carbidopa & opioid agonists/antagonists."}, {"id": "c3_im", "phase": "clin", "subj": "Medicine", "code": "GM19.1–19.2", "title": "Movement & Locomotor Disorders", "detail": "Parkinsonism (rigidity, bradykinesia, tremor), chorea, dystonia & ataxia."}, {"id": "c3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS3", "title": "Core Neurological Exam OSCE", "detail": "Higher functions, CNs, motor/sensory, reflexes & extrapyramidal signs."}], "edges": [["c3_an", "c3_im"], ["c3_py", "c3_im"], ["c3_ph", "c3_im"], ["c3_im", "c3_ep"]]}, {"id": "cns_psychiatry", "shortLabel": "4. Psychiatry & Forensic Psych", "title": "Track 4: Psychiatry (PS1–PS13), Substance Use & Forensic Psychiatry", "desc": "Neurotransmitters & limbic lobe → PH3.2–3.9 psychotropics/addiction & FM5 → PS1–PS13 & Psychiatric Emergency Safety.", "nodes": [{"id": "c4_py", "phase": "pre", "subj": "Physiology", "code": "PY10.9–10.10", "title": "Limbic System & Chemical Transmission", "detail": "Dopamine, serotonin, norepinephrine & mesolimbic/mesocortical pathways."}, {"id": "c4_ph", "phase": "para", "subj": "Pharmacology", "code": "PH3.2–3.9", "title": "Antipsychotics, Antidepressants & De-addiction", "detail": "Typical vs atypical APs, SSRIs/lithium, alcohol/substance abuse & de-addiction."}, {"id": "c4_fm", "phase": "para", "subj": "Forensic Med", "code": "FM11.1–11.6", "title": "Forensic Psychiatry & MHCA", "detail": "Delusion/hallucination/illusion, criminal responsibility & Mental Healthcare Act 2017."}, {"id": "c4_ps_core", "phase": "clin", "subj": "Psychiatry", "code": "PS2–PS8", "title": "Substance, Psychosis, Mood & Anxiety", "detail": "Schizophrenia (PS5), depression (PS6), bipolar (PS7), anxiety/OCD/PTSD (PS8–9)."}, {"id": "c4_ps_spec", "phase": "clin", "subj": "Psychiatry", "code": "PS1, PS9–PS11, PS13", "title": "Child, Geriatric, Therapeutics & Community", "detail": "Doctor-patient rapport, IDD, delirium vs dementia & community psychiatry."}, {"id": "c4_ps_em", "phase": "clin", "subj": "Psychiatry", "code": "PS12", "title": "Psychiatric Emergencies", "detail": "Acute suicidality, severe agitation, catatonia, NMS & delirium tremens."}, {"id": "c4_ep", "phase": "end", "subj": "Endpoint", "code": "EP-CNS4", "title": "Psychiatric Emergency Safety", "detail": "Risk assessment for suicide/violence, delirium vs dementia & MHCA documentation."}], "edges": [["c4_py", "c4_ph"], ["c4_ph", "c4_ps_core"], ["c4_ph", "c4_ps_em"], ["c4_fm", "c4_ps_em"], ["c4_fm", "c4_ps_spec"], ["c4_ps_em", "c4_ep"], ["c4_ps_core", "c4_ep"]]}];
+    const STORAGE_KEY = 'mbbs_2024_cns_web_completed_v1';
     const UNIT_SHORT = 'CNS & Psychiatry';
 
     const state = {
@@ -579,6 +579,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -589,6 +590,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -662,6 +673,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

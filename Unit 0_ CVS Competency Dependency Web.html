@@ -94,7 +94,7 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">MBBS 2023 CVS Competency Dependency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">NMC CBME 2019/2023 · No AETCOM</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and mark studied.</p>
         </div>
@@ -102,7 +102,7 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <!-- Search Box -->
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code or topic (e.g. IM2.10, Jones)..."
+            <input id="search-input" type="text" placeholder="Search code or topic (e.g. GM2.10, Jones)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -203,7 +203,7 @@
                 <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
                 <div class="text-sm font-bold text-slate-900">Clinical</div>
               </div>
-              <span class="text-[11px] text-slate-500 font-medium">IM · PE · SU · AS · OG · OP</span>
+              <span class="text-[11px] text-slate-500 font-medium">GM · PE · SU · AS · OG · OP</span>
             </div>
             <div id="col-clin" class="flex flex-col gap-2.5"></div>
           </div>
@@ -294,20 +294,20 @@
           { id: 'pa_thr', phase: 'para', subj: 'Pathology', code: 'PA6.4, PA6.6–6.7', title: 'Thrombosis & Infarction', detail: 'Virchow triad, arterial lines of Zahn, white coagulative infarct gross & microscopy.' },
           { id: 'pa_mi', phase: 'para', subj: 'Pathology', code: 'PA27.5', title: 'IHD & Acute MI Timeline', detail: 'Angina, sequential MI histology (neutrophils → macrophages → scar), reperfusion injury, rupture.' },
           { id: 'pa_mark', phase: 'para', subj: 'Pathology', code: 'PA27.8', title: 'ACS Cardiac Function Tests', detail: 'Interpreting Troponin rise/peak/fall, CK-MB for reinfarction.' },
-          { id: 'ph_anti', phase: 'para', subj: 'Pharmacology', code: 'PH1.25', title: 'Antiplatelets, Anticoagulants & Lytics', detail: 'Aspirin, clopidogrel/ticagrelor, GP IIb/IIIa, heparin/LMWH, streptokinase/alteplase/tenecteplase.' },
-          { id: 'ph_ihd', phase: 'para', subj: 'Pharmacology', code: 'PH1.28', title: 'Antianginal & Acute MI Drugs', detail: 'Nitrates (tolerance), β-blockers, CCBs, ranolazine, trimetazidine, ivabradine.' },
-          { id: 'ph_stat', phase: 'para', subj: 'Pharmacology', code: 'PH1.31', title: 'Dyslipidemia Drugs', detail: 'High-intensity statins, ezetimibe, fibrates, PCSK9 inhibitors.' },
-          { id: 'cm_cad', phase: 'para', subj: 'Community Med', code: 'CM8.2–8.3', title: 'CAD Epidemiology & NP-NCD', detail: 'Modifiable risk factors, primordial/primary/secondary prevention, NP-NCD clinics.' },
+          { id: 'ph_anti', phase: 'para', subj: 'Pharmacology', code: 'PH4.2–4.4', title: 'Antiplatelets, Anticoagulants & Lytics', detail: 'Aspirin, clopidogrel/ticagrelor, GP IIb/IIIa, heparin/LMWH, streptokinase/alteplase/tenecteplase.' },
+          { id: 'ph_ihd', phase: 'para', subj: 'Pharmacology', code: 'PH4.8', title: 'Antianginal & Acute MI Drugs', detail: 'Nitrates (tolerance), β-blockers, CCBs, ranolazine, trimetazidine, ivabradine.' },
+          { id: 'ph_stat', phase: 'para', subj: 'Pharmacology', code: 'PH4.11', title: 'Dyslipidemia Drugs', detail: 'High-intensity statins, ezetimibe, fibrates, PCSK9 inhibitors.' },
+          { id: 'cm_cad', phase: 'para', subj: 'Community Med', code: 'CM8.2–8.3–8.3', title: 'CAD Epidemiology & NP-NCD', detail: 'Modifiable risk factors, primordial/primary/secondary prevention, NP-NCD clinics.' },
           { id: 'fm_scd', phase: 'para', subj: 'Forensic Med', code: 'FM2.3, FM14.19', title: 'Sudden Cardiac Death & MI Dating', detail: 'CAD as #1 cause of sudden natural death; histopathological dating of MI.' },
           // Clinical
-          { id: 'im_acs_def', phase: 'clin', subj: 'Medicine', code: 'IM2.1–2.5', title: 'ACS Risk & Definitions', detail: 'Epidemiology, lipid cycle, differentiating UA vs NSTEMI vs STEMI.' },
-          { id: 'im_acs_hx', phase: 'clin', subj: 'Medicine', code: 'IM2.6–2.9', title: 'Chest Pain Hx, Killip & DDx', detail: 'Typical/atypical angina, Killip class, cannot-miss DDx (dissection, PE, pneumothorax).' },
-          { id: 'im_ecg', phase: 'clin', subj: 'Medicine', code: 'IM2.10', title: 'Certifiable 12-Lead STEMI ECG', detail: 'Wall localization (anterior/inferior/lateral), reciprocal ST depression, new LBBB.' },
-          { id: 'im_inv', phase: 'clin', subj: 'Medicine', code: 'IM2.11–2.13', title: 'Markers, CXR, Lipids & Cath', detail: 'Troponin/CK-MB, pulmonary edema on CXR, RWMA on echo, TMT & coronary angiography.' },
-          { id: 'im_reperf', phase: 'clin', subj: 'Medicine', code: 'IM2.14–2.16, IM2.23', title: 'CCU, DAPT & Reperfusion', detail: 'DAPT, anticoagulation, door-to-balloon PTCA vs door-to-needle lysis, nitrate caveats in RVMI.' },
-          { id: 'im_comp', phase: 'clin', subj: 'Medicine', code: 'IM2.19', title: 'Post-MI Complications', detail: 'VF/VT, cardiogenic shock, papillary muscle rupture, VSR, free-wall rupture, Dressler syndrome.' },
-          { id: 'im_rehab', phase: 'clin', subj: 'Medicine', code: 'IM2.17–2.18, IM2.24', title: 'Lipid Rx, Rehab & Lifestyle', detail: 'Statin monitoring, cardiac rehab phases I–III, smoking cessation & adherence.' },
-          { id: 'im_dm', phase: 'clin', subj: 'Medicine', code: 'IM11.5, IM11.11, IM24.4', title: 'Silent MI in DM & Elderly', detail: 'Diabetic macrovascular CAD, painless/atypical ACS in elderly (supportive clinical link).' },
+          { id: 'im_acs_def', phase: 'clin', subj: 'Medicine', code: 'GM2.1–2.5', title: 'ACS Risk & Definitions', detail: 'Epidemiology, lipid cycle, differentiating UA vs NSTEMI vs STEMI.' },
+          { id: 'im_acs_hx', phase: 'clin', subj: 'Medicine', code: 'GM2.6–2.9', title: 'Chest Pain Hx, Killip & DDx', detail: 'Typical/atypical angina, Killip class, cannot-miss DDx (dissection, PE, pneumothorax).' },
+          { id: 'im_ecg', phase: 'clin', subj: 'Medicine', code: 'GM2.10', title: 'Certifiable 12-Lead STEMI ECG', detail: 'Wall localization (anterior/inferior/lateral), reciprocal ST depression, new LBBB.' },
+          { id: 'im_inv', phase: 'clin', subj: 'Medicine', code: 'GM2.11–2.13', title: 'Markers, CXR, Lipids & Cath', detail: 'Troponin/CK-MB, pulmonary edema on CXR, RWMA on echo, TMT & coronary angiography.' },
+          { id: 'im_reperf', phase: 'clin', subj: 'Medicine', code: 'GM2.14–2.16, GM2.23', title: 'CCU, DAPT & Reperfusion', detail: 'DAPT, anticoagulation, door-to-balloon PTCA vs door-to-needle lysis, nitrate caveats in RVMI.' },
+          { id: 'im_comp', phase: 'clin', subj: 'Medicine', code: 'GM2.19', title: 'Post-MI Complications', detail: 'VF/VT, cardiogenic shock, papillary muscle rupture, VSR, free-wall rupture, Dressler syndrome.' },
+          { id: 'im_rehab', phase: 'clin', subj: 'Medicine', code: 'GM2.17–2.18, GM2.24', title: 'Lipid Rx, Rehab & Lifestyle', detail: 'Statin monitoring, cardiac rehab phases I–III, smoking cessation & adherence.' },
+          { id: 'im_dm', phase: 'clin', subj: 'Medicine', code: 'GM11.5, GM11.11, GM24.4', title: 'Silent MI in DM & Elderly', detail: 'Diabetic macrovascular CAD, painless/atypical ACS in elderly (supportive clinical link).' },
           { id: 'su_cabg', phase: 'clin', subj: 'Surgery', code: 'SU26.1', title: 'Surgical Revascularization (CABG)', detail: 'Indications for CABG (left main, triple-vessel disease, diabetic multivessel CAD).' },
           // Optional Endpoints
           { id: 'ep_stemi', phase: 'end', subj: 'Endpoint', code: 'EP-1A', title: 'Acute STEMI Reperfusion & CCU', detail: 'End-to-end rapid recognition, ECG localization, DAPT/lysis/PCI, and complication rescue.' },
@@ -347,18 +347,18 @@
           { id: 'bi_elec', phase: 'pre', subj: 'Biochemistry', code: 'BI6.7', title: 'Fluid & Electrolyte Balance', detail: 'Na+/K+ homeostasis relevant to diuretics, Conn syndrome & ACEi.' },
           // Para-Clinical
           { id: 'pa_htn', phase: 'para', subj: 'Pathology', code: 'PA27.1–27.2', title: 'Arteriolosclerosis & Aneurysms', detail: 'Hyaline vs hyperplastic (onion-skin) arteriolosclerosis, aortic aneurysms/dissection.' },
-          { id: 'ph_adr', phase: 'para', subj: 'Pharmacology', code: 'PH1.13, PH4.2', title: 'α/β-Blockers & BP CAL Curves', detail: 'Prazosin, propranolol, metoprolol, labetalol; Dale vasomotor reversal.' },
-          { id: 'ph_diu', phase: 'para', subj: 'Pharmacology', code: 'PH1.24', title: 'Diuretics', detail: 'Thiazides (1st-line HTN), loop diuretics, K+-sparing (spironolactone).' },
-          { id: 'ph_raas', phase: 'para', subj: 'Pharmacology', code: 'PH1.26', title: 'RAAS Modulators', detail: 'ACE inhibitors (cough, hyperkalemia, teratogenic), ARBs, MRAs.' },
-          { id: 'ph_htn', phase: 'para', subj: 'Pharmacology', code: 'PH1.27', title: 'Antihypertensive Regimens', detail: 'First-line combinations, resistant HTN & IV hypertensive emergency vasodilators.' },
-          { id: 'cm_htn', phase: 'para', subj: 'Community Med', code: 'CM8.2–8.3, CM5.10/20', title: 'Rule of Halves, NP-NCD & DASH', detail: 'BP tracking, community screening ≥30y, DASH sodium-restriction counseling.' },
+          { id: 'ph_adr', phase: 'para', subj: 'Pharmacology', code: 'PH2.1, PH4.2', title: 'α/β-Blockers & BP CAL Curves', detail: 'Prazosin, propranolol, metoprolol, labetalol; Dale vasomotor reversal.' },
+          { id: 'ph_diu', phase: 'para', subj: 'Pharmacology', code: 'PH4.5', title: 'Diuretics', detail: 'Thiazides (1st-line HTN), loop diuretics, K+-sparing (spironolactone).' },
+          { id: 'ph_raas', phase: 'para', subj: 'Pharmacology', code: 'PH4.6–4.7', title: 'RAAS Modulators', detail: 'ACE inhibitors (cough, hyperkalemia, teratogenic), ARBs, MRAs.' },
+          { id: 'ph_htn', phase: 'para', subj: 'Pharmacology', code: 'PH4.7', title: 'Antihypertensive Regimens', detail: 'First-line combinations, resistant HTN & IV hypertensive emergency vasodilators.' },
+          { id: 'cm_htn', phase: 'para', subj: 'Community Med', code: 'CM8.2–8.3–8.3, CM5.10/20', title: 'Rule of Halves, NP-NCD & DASH', detail: 'BP tracking, community screening ≥30y, DASH sodium-restriction counseling.' },
           // Clinical
-          { id: 'im_htn_cls', phase: 'clin', subj: 'Medicine', code: 'IM8.1–8.5, IM8.7', title: 'Primary vs Secondary HTN', detail: 'Classification & clues for RAS, pheochromocytoma, Conn, Cushing, coarctation.' },
-          { id: 'im_htn_tod', phase: 'clin', subj: 'Medicine', code: 'IM8.6, IM8.8, IM8.17', title: 'Target-Organ Damage & LVH ECG', detail: 'Urgency vs emergency (≥180/120), LVH Sokolow-Lyon, nephropathy, stroke.' },
-          { id: 'im_htn_ex', phase: 'clin', subj: 'Medicine', code: 'IM8.9–8.13', title: 'HTN Exam, Fundus & Workup', detail: 'Accurate BP cuffing, baseline labs (Cr, K+, urine, ECG), secondary workup.' },
-          { id: 'im_htn_rx', phase: 'clin', subj: 'Medicine', code: 'IM8.14, IM8.16, IM8.18–20', title: 'Essential HTN & Lifestyle Plan', detail: 'First-line drug choices, DASH diet, shared decisions & specialist referral.' },
-          { id: 'im_htn_em', phase: 'clin', subj: 'Medicine', code: 'IM8.15', title: 'Hypertensive Emergency IV Rx', detail: 'Controlled IV lowering with labetalol, nicardipine or nitroprusside.' },
-          { id: 'im_ckd', phase: 'clin', subj: 'Medicine', code: 'IM10.10–10.11, IM11.18', title: 'CKD & Diabetic HTN', detail: 'Cardiorenal risk interaction, ACEi/ARB renoprotection & SGLT2i.' },
+          { id: 'im_htn_cls', phase: 'clin', subj: 'Medicine', code: 'GM8.1–8.5, GM8.7', title: 'Primary vs Secondary HTN', detail: 'Classification & clues for RAS, pheochromocytoma, Conn, Cushing, coarctation.' },
+          { id: 'im_htn_tod', phase: 'clin', subj: 'Medicine', code: 'GM8.6, GM8.8, GM8.17', title: 'Target-Organ Damage & LVH ECG', detail: 'Urgency vs emergency (≥180/120), LVH Sokolow-Lyon, nephropathy, stroke.' },
+          { id: 'im_htn_ex', phase: 'clin', subj: 'Medicine', code: 'GM8.9–8.13', title: 'HTN Exam, Fundus & Workup', detail: 'Accurate BP cuffing, baseline labs (Cr, K+, urine, ECG), secondary workup.' },
+          { id: 'im_htn_rx', phase: 'clin', subj: 'Medicine', code: 'GM8.14, GM8.16, GM8.18–20', title: 'Essential HTN & Lifestyle Plan', detail: 'First-line drug choices, DASH diet, shared decisions & specialist referral.' },
+          { id: 'im_htn_em', phase: 'clin', subj: 'Medicine', code: 'GM8.15', title: 'Hypertensive Emergency IV Rx', detail: 'Controlled IV lowering with labetalol, nicardipine or nitroprusside.' },
+          { id: 'im_ckd', phase: 'clin', subj: 'Medicine', code: 'GM10.10–10.11, GM11.18', title: 'CKD & Diabetic HTN', detail: 'Cardiorenal risk interaction, ACEi/ARB renoprotection & SGLT2i.' },
           { id: 'og_htn', phase: 'clin', subj: 'OBGYN', code: 'OG12.1', title: 'Preeclampsia & Eclampsia', detail: 'Safe drugs (labetalol, nifedipine, methyldopa), MgSO4 Pritchard; avoid ACEi/ARB.' },
           { id: 'op_ret', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.1–8.3', title: 'Hypertensive Retinopathy', detail: 'Keith-Wagener-Barker fundoscopy, retinal vascular occlusions & laser indications.' },
           { id: 'pe_htn', phase: 'clin', subj: 'Pediatrics', code: 'PE21.9, PE21.17', title: 'Pediatric Hypertension', detail: 'Age/height BP percentile staging & renal secondary HTN.' },
@@ -402,15 +402,15 @@
           { id: 'pa_ed', phase: 'para', subj: 'Pathology', code: 'PA6.1–6.2', title: 'Edema & Passive Congestion', detail: 'Starling forces, CVC lung (heart failure cells) & CVC liver (nutmeg liver).' },
           { id: 'pa_shk', phase: 'para', subj: 'Pathology', code: 'PA6.3', title: 'Shock Pathogenesis & Stages', detail: 'Non-progressive (compensated) → progressive → irreversible multi-organ injury.' },
           { id: 'pa_hf', phase: 'para', subj: 'Pathology', code: 'PA27.3, PA27.9', title: 'HF & Cardiomyopathy Pathology', detail: 'Left vs right failure, cor pulmonale, eccentric/concentric hypertrophy, DCM/HCM/RCM.' },
-          { id: 'ph_hf', phase: 'para', subj: 'Pharmacology', code: 'PH1.24, PH1.26, PH1.29', title: 'HF GDMT & Digoxin', detail: 'Loop diuretics, ACEi/ARNI, β-blockers, MRAs, SGLT2i, digoxin (hypokalemia toxicity).' },
-          { id: 'ph_vaso', phase: 'para', subj: 'Pharmacology', code: 'PH1.13, PH1.27', title: 'Vasopressors & Inotropes', detail: 'Noradrenaline, adrenaline, dopamine, dobutamine in cardiogenic/septic shock.' },
+          { id: 'ph_hf', phase: 'para', subj: 'Pharmacology', code: 'PH4.5, PH4.6–4.7, PH4.9', title: 'HF GDMT & Digoxin', detail: 'Loop diuretics, ACEi/ARNI, β-blockers, MRAs, SGLT2i, digoxin (hypokalemia toxicity).' },
+          { id: 'ph_vaso', phase: 'para', subj: 'Pharmacology', code: 'PH2.1, PH4.7', title: 'Vasopressors & Inotropes', detail: 'Noradrenaline, adrenaline, dopamine, dobutamine in cardiogenic/septic shock.' },
           // Clinical
-          { id: 'im_hf_stg', phase: 'clin', subj: 'Medicine', code: 'IM1.1–1.2, IM1.4–1.7', title: 'HF Staging, HFrEF/HFpEF & Triggers', detail: 'ACC/AHA A–D, NYHA I–IV, neurohormonal remodeling, decompensation precipitants.' },
-          { id: 'im_hf_ex', phase: 'clin', subj: 'Medicine', code: 'IM1.10–1.15', title: 'Bedside CVS & JVP Exam', detail: 'Orthopnea/PND, pulsus alternans, hepatojugular reflux, S3/S4 & murmurs.' },
-          { id: 'im_hf_inv', phase: 'clin', subj: 'Medicine', code: 'IM1.17–1.19', title: 'ECG, CXR, Echo & BNP', detail: 'Kerley B lines, cardiomegaly, LVEF assessment & BNP cutoffs.' },
-          { id: 'im_hf_rx', phase: 'clin', subj: 'Medicine', code: 'IM1.23–1.26', title: 'Adult HF GDMT & Transplant', detail: 'Salt/fluid restriction, 4-pillar GDMT titration, revascularization & transplant.' },
-          { id: 'im_vol', phase: 'clin', subj: 'Medicine', code: 'IM9.4, IM10.13/22, IM15.2–3', title: 'High-Output, CKD Volume & GI Bleed', detail: 'Hyperdynamic anemia, CVC placement, acute hemorrhagic volume loss.' },
-          { id: 'pe_hf', phase: 'clin', subj: 'Pediatrics', code: 'PE23.3, PE23.11', title: 'Pediatric Heart Failure', detail: 'Infant feeding difficulty/hepatomegaly, weight-based diuretics & inotropes.' },
+          { id: 'im_hf_stg', phase: 'clin', subj: 'Medicine', code: 'GM1.1–1.2, GM1.4–1.7', title: 'HF Staging, HFrEF/HFpEF & Triggers', detail: 'ACC/AHA A–D, NYHA I–IV, neurohormonal remodeling, decompensation precipitants.' },
+          { id: 'im_hf_ex', phase: 'clin', subj: 'Medicine', code: 'GM1.10–1.15', title: 'Bedside CVS & JVP Exam', detail: 'Orthopnea/PND, pulsus alternans, hepatojugular reflux, S3/S4 & murmurs.' },
+          { id: 'im_hf_inv', phase: 'clin', subj: 'Medicine', code: 'GM1.17–1.19', title: 'ECG, CXR, Echo & BNP', detail: 'Kerley B lines, cardiomegaly, LVEF assessment & BNP cutoffs.' },
+          { id: 'im_hf_rx', phase: 'clin', subj: 'Medicine', code: 'GM1.23–1.26', title: 'Adult HF GDMT & Transplant', detail: 'Salt/fluid restriction, 4-pillar GDMT titration, revascularization & transplant.' },
+          { id: 'im_vol', phase: 'clin', subj: 'Medicine', code: 'GM9.4, GM10.13/22, GM15.2–3', title: 'High-Output, CKD Volume & GI Bleed', detail: 'Hyperdynamic anemia, CVC placement, acute hemorrhagic volume loss.' },
+          { id: 'pe_hf', phase: 'clin', subj: 'Pediatrics', code: 'PE22.3, PE22.11', title: 'Pediatric Heart Failure', detail: 'Infant feeding difficulty/hepatomegaly, weight-based diuretics & inotropes.' },
           { id: 'pe_shk', phase: 'clin', subj: 'Pediatrics', code: 'PE27.5, PE27.19–27.21', title: 'Certifiable Pediatric Shock', detail: 'CRT/BP assessment, IV/IO access (PE15.6–7) & 20 mL/kg crystalloid bolus.' },
           { id: 'su_shk', phase: 'clin', subj: 'Surgery', code: 'SU2.1–2.3, SU3.1–3.3', title: 'Surgical Shock & Blood Transfusion', detail: 'Hemorrhagic shock classes I–IV, PRBC/FFP/platelets & transfusion reactions.' },
           // Optional Endpoints
@@ -453,11 +453,11 @@
           { id: 'pa_ie', phase: 'para', subj: 'Pathology', code: 'PA27.6', title: 'Infective Endocarditis Vegetations', detail: 'Acute vs subacute destructive vegetations vs RHD, NBTE & Libman-Sacks.' },
           { id: 'pa_syph', phase: 'para', subj: 'Pathology', code: 'PA27.10', title: 'Cardiovascular Syphilis', detail: 'Obliterative endarteritis of vasa vasorum, tree-bark aorta & aortic regurgitation.' },
           // Clinical
-          { id: 'im_arf', phase: 'clin', subj: 'Medicine', code: 'IM1.3, IM1.9', title: 'Acute Rheumatic Fever & Jones', detail: 'Revised Jones criteria, carditis/arthritis management & GAS eradication.' },
-          { id: 'im_pen', phase: 'clin', subj: 'Medicine', code: 'IM1.27, IM1.30', title: 'Penicillin Prophylaxis & IM Skill', detail: 'Benzathine penicillin G primary/secondary prophylaxis & safe IM injection.' },
-          { id: 'im_valv', phase: 'clin', subj: 'Medicine', code: 'IM1.15, IM1.20, IM1.25', title: 'Murmurs, Valve Grading & PTMC', detail: 'Dynamic maneuvers, MS/MR/AS/AR severity grading & valvotomy/replacement criteria.' },
-          { id: 'im_ie', phase: 'clin', subj: 'Medicine', code: 'IM1.21–1.22', title: 'IE Diagnosis, Culture & Therapy', detail: 'Modified Duke criteria, echo vegetations, aseptic blood culture & empiric antibiotics.' },
-          { id: 'pe_rhd', phase: 'clin', subj: 'Pediatrics', code: 'PE23.4–23.6, PE23.8, PE23.13', title: 'Pediatric ARF, IE & Stigmata', detail: 'Osler nodes, Janeway lesions, chorea, erythema marginatum, ASO/CRP/ESR.' },
+          { id: 'im_arf', phase: 'clin', subj: 'Medicine', code: 'GM1.3, GM1.9', title: 'Acute Rheumatic Fever & Jones', detail: 'Revised Jones criteria, carditis/arthritis management & GAS eradication.' },
+          { id: 'im_pen', phase: 'clin', subj: 'Medicine', code: 'GM1.27, GM1.30', title: 'Penicillin Prophylaxis & IM Skill', detail: 'Benzathine penicillin G primary/secondary prophylaxis & safe IM injection.' },
+          { id: 'im_valv', phase: 'clin', subj: 'Medicine', code: 'GM1.15, GM1.20, GM1.25', title: 'Murmurs, Valve Grading & PTMC', detail: 'Dynamic maneuvers, MS/MR/AS/AR severity grading & valvotomy/replacement criteria.' },
+          { id: 'im_ie', phase: 'clin', subj: 'Medicine', code: 'GM1.21–1.22', title: 'IE Diagnosis, Culture & Therapy', detail: 'Modified Duke criteria, echo vegetations, aseptic blood culture & empiric antibiotics.' },
+          { id: 'pe_rhd', phase: 'clin', subj: 'Pediatrics', code: 'PE22.4–23.6, PE22.8, PE22.13', title: 'Pediatric ARF, IE & Stigmata', detail: 'Osler nodes, Janeway lesions, chorea, erythema marginatum, ASO/CRP/ESR.' },
           { id: 'su_valv', phase: 'clin', subj: 'Surgery', code: 'SU26.1', title: 'Valvular Heart Surgery', detail: 'Surgical valve repair vs mechanical/bioprosthetic replacement.' },
           // Optional Endpoints
           { id: 'ep_rhd', phase: 'end', subj: 'Endpoint', code: 'EP-4A', title: 'ARF Eradication & Valve Grading', detail: 'Timely Jones diagnosis, benzathine prophylaxis & surgical intervention timing.' },
@@ -496,13 +496,13 @@
           // Para-Clinical
           { id: 'pa_chd', phase: 'para', subj: 'Pathology', code: 'PA27.3', title: 'Volume/Pressure Overload & Eisenmenger', detail: 'Chamber hypertrophy/dilation & pulmonary vascular remodeling (no standalone PA27 CHD code).' },
           // Clinical
-          { id: 'pe_acy', phase: 'clin', subj: 'Pediatrics', code: 'PE23.1', title: 'Acyanotic CHD (VSD, ASD, PDA)', detail: 'Left-to-right shunts, classic murmurs, Eisenmenger & closure indications.' },
-          { id: 'pe_cya', phase: 'clin', subj: 'Pediatrics', code: 'PE23.2', title: 'Cyanotic CHD (TOF & Tet Spells)', detail: 'Boot-shaped heart, knee-chest squatting, O2/morphine/propranolol/phenylephrine.' },
-          { id: 'pe_ex', phase: 'clin', subj: 'Pediatrics', code: 'PE23.7, PE23.9–23.10, PE20.4', title: 'Pediatric & Neonatal CVS Exam', detail: 'Feeding difficulty, age-specific vitals/BP percentiles, neonatal CRT & precordial bulge.' },
-          { id: 'pe_img', phase: 'clin', subj: 'Pediatrics', code: 'PE23.12, PE23.14–23.15, RD1.1', title: 'Pediatric CXR, ECG & Echo', detail: 'Cardiomegaly, lung plethora, RV dominance on pediatric ECG, echo shunt direction.' },
-          { id: 'pe_surg', phase: 'clin', subj: 'Pediatrics', code: 'PE23.16–23.17, SU26.1', title: 'Cath & Palliative/Corrective Surgery', detail: 'Blalock-Taussig, Potts & Waterston shunts vs definitive intracardiac repair.' },
+          { id: 'pe_acy', phase: 'clin', subj: 'Pediatrics', code: 'PE22.1', title: 'Acyanotic CHD (VSD, ASD, PDA)', detail: 'Left-to-right shunts, classic murmurs, Eisenmenger & closure indications.' },
+          { id: 'pe_cya', phase: 'clin', subj: 'Pediatrics', code: 'PE22.2', title: 'Cyanotic CHD (TOF & Tet Spells)', detail: 'Boot-shaped heart, knee-chest squatting, O2/morphine/propranolol/phenylephrine.' },
+          { id: 'pe_ex', phase: 'clin', subj: 'Pediatrics', code: 'PE22.7, PE22.9–23.10, PE20.4', title: 'Pediatric & Neonatal CVS Exam', detail: 'Feeding difficulty, age-specific vitals/BP percentiles, neonatal CRT & precordial bulge.' },
+          { id: 'pe_img', phase: 'clin', subj: 'Pediatrics', code: 'PE22.12, PE22.14–23.15, RD1.1', title: 'Pediatric CXR, ECG & Echo', detail: 'Cardiomegaly, lung plethora, RV dominance on pediatric ECG, echo shunt direction.' },
+          { id: 'pe_surg', phase: 'clin', subj: 'Pediatrics', code: 'PE22.16–23.17, SU26.1', title: 'Cath & Palliative/Corrective Surgery', detail: 'Blalock-Taussig, Potts & Waterston shunts vs definitive intracardiac repair.' },
           { id: 'pe_kaw', phase: 'clin', subj: 'Pediatrics', code: 'PE22.3', title: 'Kawasaki Disease', detail: 'Diagnostic fever criteria, IVIG + aspirin to prevent coronary artery aneurysms (standalone).' },
-          { id: 'im_achd', phase: 'clin', subj: 'Medicine', code: 'IM1.28–1.29', title: 'Adult Presentations of CHD', detail: 'Unrepaired ASD/VSD/PDA, Eisenmenger syndrome & adult TOF bedside workup.' },
+          { id: 'im_achd', phase: 'clin', subj: 'Medicine', code: 'GM1.28–1.29', title: 'Adult Presentations of CHD', detail: 'Unrepaired ASD/VSD/PDA, Eisenmenger syndrome & adult TOF bedside workup.' },
           // Optional Endpoints
           { id: 'ep_chd', phase: 'end', subj: 'Endpoint', code: 'EP-5A', title: 'Shunt Management & Tet Spell Rescue', detail: 'Distinguishing L→R vs R→L shunts, emergency Tet spell care & surgical timing.' }
         ],
@@ -532,15 +532,15 @@
           { id: 'py_arr', phase: 'pre', subj: 'Physiology', code: 'PY5.5–5.6', title: 'Abnormal ECG, Blocks & Arrhythmias', detail: '1st/2nd (Mobitz I/II)/3rd-degree heart blocks, AF/flutter, VT/VF.' },
           { id: 'bi_ion', phase: 'pre', subj: 'Biochemistry', code: 'BI6.7', title: 'K+/Ca2+ Excitability Shifts', detail: 'Hyperkalemia & hypokalemia effects on resting membrane potential & repolarization.' },
           // Para-Clinical
-          { id: 'ph_atr', phase: 'para', subj: 'Pharmacology', code: 'PH1.14', title: 'Atropine (Anticholinergics)', detail: 'First-line drug for symptomatic sinus bradycardia & nodal AV block.' },
-          { id: 'ph_arr', phase: 'para', subj: 'Pharmacology', code: 'PH1.30', title: 'Antiarrhythmic Drugs', detail: 'Vaughan Williams Classes I–IV, adenosine (PSVT), amiodarone toxicity, MgSO4 (Torsades).' },
+          { id: 'ph_atr', phase: 'para', subj: 'Pharmacology', code: 'PH2.2', title: 'Atropine (Anticholinergics)', detail: 'First-line drug for symptomatic sinus bradycardia & nodal AV block.' },
+          { id: 'ph_arr', phase: 'para', subj: 'Pharmacology', code: 'PH4.10', title: 'Antiarrhythmic Drugs', detail: 'Vaughan Williams Classes I–IV, adenosine (PSVT), amiodarone toxicity, MgSO4 (Torsades).' },
           { id: 'pa_peri', phase: 'para', subj: 'Pathology', code: 'PA27.7', title: 'Pericarditis & Effusion', detail: 'Serous, fibrinous (bread-and-butter), hemorrhagic, caseous & constrictive pericarditis.' },
           { id: 'pa_cm', phase: 'para', subj: 'Pathology', code: 'PA27.9', title: 'Cardiomyopathies (DCM/HCM/RCM)', detail: 'Asymmetric septal hypertrophy & myofiber disarray in HCM; dilated & restrictive forms.' },
           { id: 'fm_tox', phase: 'para', subj: 'Forensic Med', code: 'FM2.5, FM10.1, FM14.17', title: 'Syncope & Cardiotoxic Poisons', detail: 'White/yellow oleander, Cerbera odollam, aconite & digitalis cardiac glycoside toxicity.' },
           // Clinical
-          { id: 'im_af', phase: 'clin', subj: 'Medicine', code: 'IM1.8', title: 'Atrial Fibrillation in Heart Failure', detail: 'Atrial stretch remodeling, rate vs rhythm control & thromboembolic risk.' },
-          { id: 'im_k', phase: 'clin', subj: 'Medicine', code: 'IM10.18', title: 'Hyperkalemia ECG Emergency', detail: 'Tall peaked T waves → prolonged PR → widened QRS → sine wave.' },
-          { id: 'im_thy', phase: 'clin', subj: 'Medicine', code: 'IM12.6, IM12.9–12.10', title: 'Thyroid Rhythm & Effusion ECG', detail: 'Hyperthyroid AF; hypothyroid bradycardia, low-voltage QRS & electrical alternans.' },
+          { id: 'im_af', phase: 'clin', subj: 'Medicine', code: 'GM1.8', title: 'Atrial Fibrillation in Heart Failure', detail: 'Atrial stretch remodeling, rate vs rhythm control & thromboembolic risk.' },
+          { id: 'im_k', phase: 'clin', subj: 'Medicine', code: 'GM10.18', title: 'Hyperkalemia ECG Emergency', detail: 'Tall peaked T waves → prolonged PR → widened QRS → sine wave.' },
+          { id: 'im_thy', phase: 'clin', subj: 'Medicine', code: 'GM12.6, GM12.9–12.10', title: 'Thyroid Rhythm & Effusion ECG', detail: 'Hyperthyroid AF; hypothyroid bradycardia, low-voltage QRS & electrical alternans.' },
           // Optional Endpoints
           { id: 'ep_rhy', phase: 'end', subj: 'Endpoint', code: 'EP-6A', title: 'Bedside Arrhythmia & Effusion Control', detail: 'Rapid ECG recognition paired with targeted antiarrhythmic or electrolyte rescue.' }
         ],
@@ -578,9 +578,9 @@
           { id: 'su_dvt', phase: 'clin', subj: 'Surgery', code: 'SU27.5–27.8', title: 'DVT, Varicose Veins & Lymphedema', detail: 'Wells score, Trendelenburg, endovenous ablation & lymphatic exam.' },
           { id: 'su_ch', phase: 'clin', subj: 'Surgery', code: 'SU17.8–17.10, SU26.2', title: 'Chest Trauma, Tamponade & ICD', detail: 'Needle decompression for tension pneumothorax, chest tube for hemothorax, tamponade.' },
           { id: 'as_cpr', phase: 'clin', subj: 'Anaesthesia', code: 'AS2.1–2.2', title: 'BLS & ACLS Algorithms', detail: 'High-quality CPR (100–120/min, 5–6 cm, 30:2), VF/pVT shock, adrenaline q3–5m, Hs & Ts.' },
-          { id: 'im_cpr', phase: 'clin', subj: 'Medicine', code: 'IM2.21–2.22, SU17.2', title: 'Adult BLS/ACLS & Trauma Transport', detail: 'Certifiable manikin BLS & controlled ACLS participation.' },
+          { id: 'im_cpr', phase: 'clin', subj: 'Medicine', code: 'GM2.21–2.22, SU17.2', title: 'Adult BLS/ACLS & Trauma Transport', detail: 'Certifiable manikin BLS & controlled ACLS participation.' },
           { id: 'pe_cpr', phase: 'clin', subj: 'Pediatrics', code: 'PE20.3, PE27.2, PE27.28', title: 'NRP & Pediatric Arrest / BLS', detail: 'Neonatal resuscitation, pediatric reversible causes & 15:2 two-rescuer CPR.' },
-          { id: 'im_misc', phase: 'clin', subj: 'Medicine', code: 'IM18.1–18.2, IM20.5, IM26.47', title: 'Stroke, Snakebite & DNR Ethics', detail: 'Ischemic/hemorrhagic CVA, envenomation cardiotoxicity & refusal/DNR ethics.' },
+          { id: 'im_misc', phase: 'clin', subj: 'Medicine', code: 'GM18.1–18.2, GM20.5, GM26.47', title: 'Stroke, Snakebite & DNR Ethics', detail: 'Ischemic/hemorrhagic CVA, envenomation cardiotoxicity & refusal/DNR ethics.' },
           // Optional Endpoints
           { id: 'ep_vasc', phase: 'end', subj: 'Endpoint', code: 'EP-7A', title: 'Limb Salvage & DVT/PE Care', detail: 'Early ABI/Doppler diagnosis, anticoagulation & revascularization/ablation.' },
           { id: 'ep_cpr', phase: 'end', subj: 'Endpoint', code: 'EP-7B', title: 'Universal BLS/ACLS & Trauma Rescue', detail: 'Zero-delay CPR, rhythm-directed defibrillation & chest decompression.' }
@@ -599,7 +599,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'mbbs_2023_cvs_web_completed_v1';
+    const STORAGE_KEY = 'mbbs_2024_cvs_web_completed_v1';
     const state = {
       activeTrackId: 'ihd',
       hoveredNodeId: null,
@@ -1111,6 +1111,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -1121,6 +1122,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -1194,6 +1205,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

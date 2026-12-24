@@ -34,7 +34,7 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 6: Breast Competency Dependency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Standalone Direct Unit · NMC CBME 2019/2023 (PA31 · SU25)</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Standalone Direct Unit · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
@@ -201,8 +201,8 @@
 
   <script>
     const SUBUNITS = [];
-    const TRACKS = [{"id": "breast_benign", "shortLabel": "1. Anatomy & Benign Breast Disease", "title": "Track 1: Mammary Anatomy, Lactation & Benign Breast Disorders", "desc": "Breast structure/lymphatics & lactation → benign breast pathology (PA31.1) → clinical exam & benign management (SU25.1–25.2, SU25.5).", "nodes": [{"id": "br1_an", "phase": "pre", "subj": "Anatomy", "code": "AN9.2–9.3", "title": "Breast Anatomy, Lymphatics & Development", "detail": "Suspensory ligaments of Cooper, axillary lymph node levels I–III, tail of Spence & milk line."}, {"id": "br1_py", "phase": "pre", "subj": "Physiology", "code": "PY9.8", "title": "Lactation & Hormonal Regulation", "detail": "Estrogen (ducts), progesterone (alveoli), prolactin (synthesis) & oxytocin (let-down reflex)."}, {"id": "br1_pa", "phase": "para", "subj": "Pathology", "code": "PA31.1", "title": "Benign Breast Disease Pathology", "detail": "2019 Vol I PA31 (NOT 2024 Thyroid): fibroadenoma, fibrocystic change, phyllodes & mastitis."}, {"id": "br1_su_ex", "phase": "clin", "subj": "Surgery", "code": "SU25.1, SU25.5", "title": "Applied Anatomy & Breast Palpation (DOAP)", "detail": "2019 Vol III SU25 = Breast: systematic 4-quadrant + axillary exam, inspection cues."}, {"id": "br1_su_ben", "phase": "clin", "subj": "Surgery", "code": "SU25.2", "title": "Benign Breast Disease & Infections", "detail": "Acute lactational mastitis/abscess, fibroadenoma vs phyllodes & cyclical mastalgia."}, {"id": "br1_rd", "phase": "clin", "subj": "Radiodiagnosis", "code": "RD1.1", "title": "USG vs Mammography Principles", "detail": "USG preferred <40 yr dense breast; mammography >=40 yr/diagnostic screening principles."}, {"id": "br1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-BR1", "title": "Systematic Breast Exam & Benign Triage", "detail": "Distinguish benign breast mouse/mastitis from suspicious fixed mass requiring triple assessment."}], "edges": [["br1_an", "br1_su_ex"], ["br1_an", "br1_su_ben"], ["br1_py", "br1_pa"], ["br1_py", "br1_su_ben"], ["br1_pa", "br1_su_ben"], ["br1_su_ex", "br1_ep"], ["br1_su_ben", "br1_ep"], ["br1_rd", "br1_ep"]]}, {"id": "breast_ca", "shortLabel": "2. Carcinoma Breast & Therapy", "title": "Track 2: Carcinoma Breast, Triple Assessment & Molecular Therapy", "desc": "Oncogenes/markers → PA31.2–31.3 staging & PH1.49 anticancer drugs → SU25.3–25.4 surgery & counseling.", "nodes": [{"id": "br2_an", "phase": "pre", "subj": "Anatomy", "code": "AN9.2", "title": "Peau d'Orange & Lymphatic Spread", "detail": "Subdermal lymphatic block (peau d'orange), Cooper ligament tethering & sentinel node."}, {"id": "br2_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI10.1–10.2", "title": "Oncogenes, p53 & Tumor Markers", "detail": "BRCA1/2 DNA repair, HER2 amplification & biochemical basis of targeted therapy."}, {"id": "br2_pa", "phase": "para", "subj": "Pathology", "code": "PA31.2–31.3", "title": "Breast Carcinoma Gross & Molecular", "detail": "IDC vs ILC, DCIS, ER/PR/HER2 hormonal dependency, Nottingham grade & TNM spread."}, {"id": "br2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.49", "title": "Endocrine, Targeted & Chemo Drugs", "detail": "Tamoxifen/aromatase inhibitors, trastuzumab & anthracycline/taxane regimens."}, {"id": "br2_cm", "phase": "para", "subj": "Community Med", "code": "CM8.x", "title": "NCD / Breast Cancer Screening Framework", "detail": "Population awareness, clinical breast exam screening & early referral pathways."}, {"id": "br2_su", "phase": "clin", "subj": "Surgery", "code": "SU25.3–25.4", "title": "Carcinoma Breast Staging & Counseling", "detail": "Breast-conserving surgery vs MRM, sentinel lymph node biopsy & empathetic counseling."}, {"id": "br2_rd", "phase": "clin", "subj": "Radiodiagnosis", "code": "RD1.1", "title": "Diagnostic Mammography Principles", "detail": "Microcalcifications, spiculated mass & biopsy-guided imaging correlation."}, {"id": "br2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-BR2", "title": "Triple Assessment & Adjuvant Literacy", "detail": "Clinical exam + Mammography/USG + FNAC/core biopsy linked to ER/PR/HER2 therapy choice."}], "edges": [["br2_an", "br2_su"], ["br2_bi", "br2_pa"], ["br2_bi", "br2_ph"], ["br2_pa", "br2_su"], ["br2_pa", "br2_ph"], ["br2_ph", "br2_su"], ["br2_cm", "br2_su"], ["br2_su", "br2_ep"], ["br2_rd", "br2_ep"]]}];
-    const STORAGE_KEY = 'mbbs_2023_breast_web_completed_v1';
+    const TRACKS = [{"id": "breast_benign", "shortLabel": "1. Anatomy & Benign Breast Disease", "title": "Track 1: Mammary Anatomy, Lactation & Benign Breast Disorders", "desc": "Breast structure/lymphatics & lactation → benign breast pathology (PA31.1) → clinical exam & benign management (SU25.1–25.2, SU25.5).", "nodes": [{"id": "br1_an", "phase": "pre", "subj": "Anatomy", "code": "AN9.2–9.3", "title": "Breast Anatomy, Lymphatics & Development", "detail": "Suspensory ligaments of Cooper, axillary lymph node levels I–III, tail of Spence & milk line."}, {"id": "br1_py", "phase": "pre", "subj": "Physiology", "code": "PY9.8", "title": "Lactation & Hormonal Regulation", "detail": "Estrogen (ducts), progesterone (alveoli), prolactin (synthesis) & oxytocin (let-down reflex)."}, {"id": "br1_pa", "phase": "para", "subj": "Pathology", "code": "PA31.1", "title": "Benign Breast Disease Pathology", "detail": "PA31: fibroadenoma, fibrocystic change, phyllodes & mastitis."}, {"id": "br1_su_ex", "phase": "clin", "subj": "Surgery", "code": "SU25.1, SU25.5", "title": "Applied Anatomy & Breast Palpation (DOAP)", "detail": "SU25 = Breast: systematic 4-quadrant + axillary exam, inspection cues."}, {"id": "br1_su_ben", "phase": "clin", "subj": "Surgery", "code": "SU25.2", "title": "Benign Breast Disease & Infections", "detail": "Acute lactational mastitis/abscess, fibroadenoma vs phyllodes & cyclical mastalgia."}, {"id": "br1_rd", "phase": "clin", "subj": "Radiodiagnosis", "code": "RD1.1", "title": "USG vs Mammography Principles", "detail": "USG preferred <40 yr dense breast; mammography >=40 yr/diagnostic screening principles."}, {"id": "br1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-BR1", "title": "Systematic Breast Exam & Benign Triage", "detail": "Distinguish benign breast mouse/mastitis from suspicious fixed mass requiring triple assessment."}], "edges": [["br1_an", "br1_su_ex"], ["br1_an", "br1_su_ben"], ["br1_py", "br1_pa"], ["br1_py", "br1_su_ben"], ["br1_pa", "br1_su_ben"], ["br1_su_ex", "br1_ep"], ["br1_su_ben", "br1_ep"], ["br1_rd", "br1_ep"]]}, {"id": "breast_ca", "shortLabel": "2. Carcinoma Breast & Therapy", "title": "Track 2: Carcinoma Breast, Triple Assessment & Molecular Therapy", "desc": "Oncogenes/markers → PA31.2–31.3 staging & PH8.11 anticancer drugs → SU25.3–25.4 surgery & counseling.", "nodes": [{"id": "br2_an", "phase": "pre", "subj": "Anatomy", "code": "AN9.2", "title": "Peau d'Orange & Lymphatic Spread", "detail": "Subdermal lymphatic block (peau d'orange), Cooper ligament tethering & sentinel node."}, {"id": "br2_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI10.1–10.2", "title": "Oncogenes, p53 & Tumor Markers", "detail": "BRCA1/2 DNA repair, HER2 amplification & biochemical basis of targeted therapy."}, {"id": "br2_pa", "phase": "para", "subj": "Pathology", "code": "PA31.2–31.3", "title": "Breast Carcinoma Gross & Molecular", "detail": "IDC vs ILC, DCIS, ER/PR/HER2 hormonal dependency, Nottingham grade & TNM spread."}, {"id": "br2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH8.11", "title": "Endocrine, Targeted & Chemo Drugs", "detail": "Tamoxifen/aromatase inhibitors, trastuzumab & anthracycline/taxane regimens."}, {"id": "br2_cm", "phase": "para", "subj": "Community Med", "code": "CM8.2–8.3", "title": "NCD / Breast Cancer Screening Framework", "detail": "Population awareness, clinical breast exam screening & early referral pathways."}, {"id": "br2_su", "phase": "clin", "subj": "Surgery", "code": "SU25.3–25.4", "title": "Carcinoma Breast Staging & Counseling", "detail": "Breast-conserving surgery vs MRM, sentinel lymph node biopsy & empathetic counseling."}, {"id": "br2_rd", "phase": "clin", "subj": "Radiodiagnosis", "code": "RD1.1", "title": "Diagnostic Mammography Principles", "detail": "Microcalcifications, spiculated mass & biopsy-guided imaging correlation."}, {"id": "br2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-BR2", "title": "Triple Assessment & Adjuvant Literacy", "detail": "Clinical exam + Mammography/USG + FNAC/core biopsy linked to ER/PR/HER2 therapy choice."}], "edges": [["br2_an", "br2_su"], ["br2_bi", "br2_pa"], ["br2_bi", "br2_ph"], ["br2_pa", "br2_su"], ["br2_pa", "br2_ph"], ["br2_ph", "br2_su"], ["br2_cm", "br2_su"], ["br2_su", "br2_ep"], ["br2_rd", "br2_ep"]]}];
+    const STORAGE_KEY = 'mbbs_2024_breast_web_completed_v1';
     const UNIT_SHORT = 'Breast';
 
     const state = {
@@ -579,6 +579,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -589,6 +590,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -662,6 +673,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

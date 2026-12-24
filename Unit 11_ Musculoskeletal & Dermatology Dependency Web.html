@@ -34,14 +34,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 11: MSK & Dermatology Competency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Ortho · Rheum · Derm · PMR · NMC CBME 2019/2023</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Ortho · Rheum · Derm · PMR · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code (e.g. OR2, IM7, DR9, PA33)..."
+            <input id="search-input" type="text" placeholder="Search code (e.g. OR2, GM7, DR9, PA33)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -133,7 +133,7 @@
                 <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
                 <div class="text-sm font-bold text-slate-900">Clinical</div>
               </div>
-              <span class="text-[11px] text-slate-500 font-medium">IM · OR · DR</span>
+              <span class="text-[11px] text-slate-500 font-medium">GM · OR · DR</span>
             </div>
             <div id="col-clin" class="flex flex-col gap-2.5"></div>
           </div>
@@ -201,8 +201,8 @@
 
   <script>
     const SUBUNITS = [];
-    const TRACKS = [{"id": "msk_trauma", "shortLabel": "1. Fractures, Trauma & Tumors", "title": "Track 1: Brachial Plexus, Skeletal Trauma, Fractures & Bone Tumors", "desc": "Joints, plexuses & bone histology → PA33 & FM3 mechanical injuries → OR1–OR2, OR10 & OR12.", "nodes": [{"id": "m1_an", "phase": "pre", "subj": "Anatomy", "code": "AN10.3–10.12, AN13.2–13.5, AN71.1–71.2", "title": "Plexuses, Limb Joints & Bone Histology", "detail": "Brachial plexus (Erb/Klumpke), rotator cuff, elbow/wrist/hip joints & radiographs."}, {"id": "m1_py", "phase": "pre", "subj": "Physiology", "code": "PY3.1–3.18", "title": "Nerve–Muscle & NMJ Physiology", "detail": "Excitation-contraction coupling, sarcomere, nerve conduction & motor unit."}, {"id": "m1_pa", "phase": "para", "subj": "Pathology", "code": "PA33.1–33.5", "title": "Osteomyelitis & Bone Tumors", "detail": "Osteosarcoma (Codman/sunburst), Ewing (onion skin), GCT (soap bubble) & mets."}, {"id": "m1_fm", "phase": "para", "subj": "Forensic Med", "code": "FM3.3–3.5", "title": "Mechanical Injuries & Wounds", "detail": "Classify abrasions, bruises, lacerations, fractures; accidental vs homicidal."}, {"id": "m1_or_trm", "phase": "clin", "subj": "Orthopedics", "code": "OR1.1–1.6, OR2.1–2.16", "title": "Polytrauma, Dislocations & Fractures", "detail": "Supracondylar humerus (VIC), Colles', Monteggia/Galeazzi, pelvis, spine & NOF."}, {"id": "m1_or_tm", "phase": "clin", "subj": "Orthopedics", "code": "OR10.1, OR12.1", "title": "Bone Tumors & Congenital Deformities", "detail": "CTEV (Ponseti), DDH/CDH, scoliosis & benign vs malignant bone lesions."}, {"id": "m1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-MSK1", "title": "Neurovascular Limb Check & Splinting", "detail": "Spot compartment syndrome (6 Ps), closed-reduction basics & urgent open-fracture care."}], "edges": [["m1_an", "m1_or_trm"], ["m1_an", "m1_or_tm"], ["m1_py", "m1_or_trm"], ["m1_pa", "m1_or_tm"], ["m1_fm", "m1_or_trm"], ["m1_or_trm", "m1_ep"]]}, {"id": "msk_rheum", "shortLabel": "2. Rheumatology, Infections & TB", "title": "Track 2: Arthritis, Gout, Osteomyelitis & Skeletal TB", "desc": "Purine/gout biochemistry → PA33.1, MI4 & NSAIDs/DMARDs (PH1.16) → IM7 rheumatology & OR3–OR7.", "nodes": [{"id": "m2_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI11.17", "title": "Purine Metabolism & Gout Labs", "detail": "Uric acid crystals (negatively birefringent needles) vs CPPD."}, {"id": "m2_mi", "phase": "para", "subj": "Microbiology", "code": "MI4.1, MI4.3", "title": "Anaerobic, Skin & Bone Infections", "detail": "Staph. aureus osteomyelitis/septic arthritis, gas gangrene & necrotizing fasciitis."}, {"id": "m2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.16", "title": "NSAIDs, Gout & DMARDs", "detail": "COX inhibition, colchicine/allopurinol/febuxostat & methotrexate toxicity."}, {"id": "m2_im", "phase": "clin", "subj": "Medicine", "code": "IM7.1, IM7.5", "title": "Autoimmune & Joint Pain Differential", "detail": "RA vs OA vs SLE vs ankylosing spondylitis vs gout; RF/anti-CCP/ANA."}, {"id": "m2_or", "phase": "clin", "subj": "Orthopedics", "code": "OR3.1–3.3, OR4.1, OR5–OR7", "title": "Septic Arthritis, Pott's Spine & OA/RA", "detail": "Joint aspiration, sequestrectomy, skeletal TB & metabolic bone disease."}, {"id": "m2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-MSK2", "title": "Hot Swollen Joint Triage", "detail": "Rule out septic arthritis via urgent aspiration before steroids; distinguish RA vs OA."}], "edges": [["m2_bi", "m2_im"], ["m2_mi", "m2_or"], ["m2_ph", "m2_im"], ["m2_ph", "m2_or"], ["m2_im", "m2_ep"], ["m2_or", "m2_ep"]]}, {"id": "derm_leprosy", "shortLabel": "3. Skin, Infections & Leprosy", "title": "Track 3: Skin Pathology, Cutaneous Infections, Leprosy & NLEP", "desc": "Skin histology → PA34 skin tumors, MI4 & PH1.57 topical drugs → CM8.1 NLEP & DR1–DR19.", "nodes": [{"id": "m3_an", "phase": "pre", "subj": "Anatomy", "code": "AN72.1", "title": "Skin & Appendages Histology", "detail": "Epidermal layers, melanocytes, Langerhans cells & eccrine/apocrine/sebaceous units."}, {"id": "m3_pa", "phase": "para", "subj": "Pathology", "code": "PA34.1–34.4", "title": "SCC, BCC & Melanoma", "detail": "Rodent ulcer (BCC) vs keratin pearls (SCC) vs ABCDE nevus-to-melanoma."}, {"id": "m3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.57", "title": "Dermatological Drugs", "detail": "Topical steroids, antifungals, permethrin, retinoids & MDT (dapsone/rifampicin/clofazimine)."}, {"id": "m3_cm", "phase": "para", "subj": "Community Med", "code": "CM8.1", "title": "National Leprosy Eradication (NLEP)", "detail": "PB vs MB classification, MDT duration, contact tracing & disability prevention."}, {"id": "m3_dr_inf", "phase": "clin", "subj": "Dermatology", "code": "DR5–DR9, DR11, DR15", "title": "Scabies, Fungal, Viral & Leprosy (DR9)", "detail": "Tinea KOH mount, herpes zoster, impetigo & Ridley-Jopling leprosy/reactions."}, {"id": "m3_dr_infm", "phase": "clin", "subj": "Dermatology", "code": "DR1–DR4, DR12–14, DR16–19", "title": "Acne, Psoriasis, Eczema, SJS & Bullous", "detail": "Auspitz sign, Wickham striae, pemphigus vs bullous pemphigoid & severe drug reactions."}, {"id": "m3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-DRM1", "title": "Leprosy & SJS/TEN Emergency Triage", "detail": "Nerve-thickening/sensory loss screen, MDT selection & mucosal drug-reaction warning."}], "edges": [["m3_an", "m3_pa"], ["m3_an", "m3_dr_infm"], ["m3_pa", "m3_dr_infm"], ["m3_ph", "m3_dr_inf"], ["m3_ph", "m3_dr_infm"], ["m3_cm", "m3_dr_inf"], ["m3_dr_inf", "m3_ep"], ["m3_dr_infm", "m3_ep"]]}];
-    const STORAGE_KEY = 'mbbs_2023_msk_derm_web_completed_v1';
+    const TRACKS = [{"id": "msk_trauma", "shortLabel": "1. Fractures, Trauma & Tumors", "title": "Track 1: Brachial Plexus, Skeletal Trauma, Fractures & Bone Tumors", "desc": "Joints, plexuses & bone histology → PA33 & FM3 mechanical injuries → OR1–OR2, OR10 & OR12.", "nodes": [{"id": "m1_an", "phase": "pre", "subj": "Anatomy", "code": "AN10.3–10.12, AN13.2–13.5, AN71.1–71.2", "title": "Plexuses, Limb Joints & Bone Histology", "detail": "Brachial plexus (Erb/Klumpke), rotator cuff, elbow/wrist/hip joints & radiographs."}, {"id": "m1_py", "phase": "pre", "subj": "Physiology", "code": "PY3.1–3.18", "title": "Nerve–Muscle & NMJ Physiology", "detail": "Excitation-contraction coupling, sarcomere, nerve conduction & motor unit."}, {"id": "m1_pa", "phase": "para", "subj": "Pathology", "code": "PA33.1–33.5", "title": "Osteomyelitis & Bone Tumors", "detail": "Osteosarcoma (Codman/sunburst), Ewing (onion skin), GCT (soap bubble) & mets."}, {"id": "m1_fm", "phase": "para", "subj": "Forensic Med", "code": "FM5.1–5.6", "title": "Mechanical Injuries & Wounds", "detail": "Classify abrasions, bruises, lacerations, fractures; accidental vs homicidal."}, {"id": "m1_or_trm", "phase": "clin", "subj": "Orthopedics", "code": "OR1.1–1.6, OR2.1–2.16", "title": "Polytrauma, Dislocations & Fractures", "detail": "Supracondylar humerus (VIC), Colles', Monteggia/Galeazzi, pelvis, spine & NOF."}, {"id": "m1_or_tm", "phase": "clin", "subj": "Orthopedics", "code": "OR10.1, OR12.1", "title": "Bone Tumors & Congenital Deformities", "detail": "CTEV (Ponseti), DDH/CDH, scoliosis & benign vs malignant bone lesions."}, {"id": "m1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-MSK1", "title": "Neurovascular Limb Check & Splinting", "detail": "Spot compartment syndrome (6 Ps), closed-reduction basics & urgent open-fracture care."}], "edges": [["m1_an", "m1_or_trm"], ["m1_an", "m1_or_tm"], ["m1_py", "m1_or_trm"], ["m1_pa", "m1_or_tm"], ["m1_fm", "m1_or_trm"], ["m1_or_trm", "m1_ep"]]}, {"id": "msk_rheum", "shortLabel": "2. Rheumatology, Infections & TB", "title": "Track 2: Arthritis, Gout, Osteomyelitis & Skeletal TB", "desc": "Purine/gout biochemistry → PA33.1, MI4 & NSAIDs/DMARDs (PH2.7–2.8) → GM7 rheumatology & OR3–OR7.", "nodes": [{"id": "m2_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI11.17", "title": "Purine Metabolism & Gout Labs", "detail": "Uric acid crystals (negatively birefringent needles) vs CPPD."}, {"id": "m2_mi", "phase": "para", "subj": "Microbiology", "code": "MI4.1, MI4.3", "title": "Anaerobic, Skin & Bone Infections", "detail": "Staph. aureus osteomyelitis/septic arthritis, gas gangrene & necrotizing fasciitis."}, {"id": "m2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH2.7–2.8", "title": "NSAIDs, Gout & DMARDs", "detail": "COX inhibition, colchicine/allopurinol/febuxostat & methotrexate toxicity."}, {"id": "m2_im", "phase": "clin", "subj": "Medicine", "code": "GM7.1, GM7.5", "title": "Autoimmune & Joint Pain Differential", "detail": "RA vs OA vs SLE vs ankylosing spondylitis vs gout; RF/anti-CCP/ANA."}, {"id": "m2_or", "phase": "clin", "subj": "Orthopedics", "code": "OR3.1–3.3, OR4.1, OR5–OR7", "title": "Septic Arthritis, Pott's Spine & OA/RA", "detail": "Joint aspiration, sequestrectomy, skeletal TB & metabolic bone disease."}, {"id": "m2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-MSK2", "title": "Hot Swollen Joint Triage", "detail": "Rule out septic arthritis via urgent aspiration before steroids; distinguish RA vs OA."}], "edges": [["m2_bi", "m2_im"], ["m2_mi", "m2_or"], ["m2_ph", "m2_im"], ["m2_ph", "m2_or"], ["m2_im", "m2_ep"], ["m2_or", "m2_ep"]]}, {"id": "derm_leprosy", "shortLabel": "3. Skin, Infections & Leprosy", "title": "Track 3: Skin Pathology, Cutaneous Infections, Leprosy & NLEP", "desc": "Skin histology → PA34 skin tumors, MI4 & PH9.6 topical drugs → CM8.1, CM8.3 NLEP & DR1–DR19.", "nodes": [{"id": "m3_an", "phase": "pre", "subj": "Anatomy", "code": "AN72.1", "title": "Skin & Appendages Histology", "detail": "Epidermal layers, melanocytes, Langerhans cells & eccrine/apocrine/sebaceous units."}, {"id": "m3_pa", "phase": "para", "subj": "Pathology", "code": "PA34.1–34.4", "title": "SCC, BCC & Melanoma", "detail": "Rodent ulcer (BCC) vs keratin pearls (SCC) vs ABCDE nevus-to-melanoma."}, {"id": "m3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH9.6", "title": "Dermatological Drugs", "detail": "Topical steroids, antifungals, permethrin, retinoids & MDT (dapsone/rifampicin/clofazimine)."}, {"id": "m3_cm", "phase": "para", "subj": "Community Med", "code": "CM8.1, CM8.3", "title": "National Leprosy Eradication (NLEP)", "detail": "PB vs MB classification, MDT duration, contact tracing & disability prevention."}, {"id": "m3_dr_inf", "phase": "clin", "subj": "Dermatology", "code": "DR5–DR9, DR11, DR15", "title": "Scabies, Fungal, Viral & Leprosy (DR9)", "detail": "Tinea KOH mount, herpes zoster, impetigo & Ridley-Jopling leprosy/reactions."}, {"id": "m3_dr_infm", "phase": "clin", "subj": "Dermatology", "code": "DR1–DR4, DR12–DR14", "title": "Acne, Psoriasis, Eczema, SJS & Bullous", "detail": "Auspitz sign, Wickham striae, pemphigus vs bullous pemphigoid & severe drug reactions."}, {"id": "m3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-DRM1", "title": "Leprosy & SJS/TEN Emergency Triage", "detail": "Nerve-thickening/sensory loss screen, MDT selection & mucosal drug-reaction warning."}], "edges": [["m3_an", "m3_pa"], ["m3_an", "m3_dr_infm"], ["m3_pa", "m3_dr_infm"], ["m3_ph", "m3_dr_inf"], ["m3_ph", "m3_dr_infm"], ["m3_cm", "m3_dr_inf"], ["m3_dr_inf", "m3_ep"], ["m3_dr_infm", "m3_ep"]]}];
+    const STORAGE_KEY = 'mbbs_2024_msk_derm_web_completed_v1';
     const UNIT_SHORT = 'MSK & Derm';
 
     const state = {
@@ -579,6 +579,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -589,6 +590,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -662,6 +673,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

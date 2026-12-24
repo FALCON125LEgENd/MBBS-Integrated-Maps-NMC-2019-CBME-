@@ -34,14 +34,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 2: Eye (Ophthalmology) Competency Dependency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Standalone Unit · NMC CBME 2019/2023 · No AETCOM</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Standalone Unit · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code or topic (e.g. OP6.7, Glaucoma, Lens)..."
+            <input id="search-input" type="text" placeholder="Search code or topic (e.g. OP7.2, Glaucoma, Lens)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -210,10 +210,10 @@
           { id: 'py_vis', phase: 'pre', subj: 'Physiology', code: 'PY10.17, PY10.19', title: 'Image Formation, Accommodation & Color', detail: 'Refractive power (~60 D), near reflex triad, rods vs cones, trichromatic color vision & dark adaptation.' },
           { id: 'py_les', phase: 'pre', subj: 'Physiology', code: 'PY10.18, PY10.20', title: 'Visual Pathway Lesions & Perimetry', detail: 'Bitemporal hemianopia (chiasm), homonymous hemianopia, macular sparing & pupillary light reflex (RAPD).' },
           { id: 'bi_vita', phase: 'pre', subj: 'Biochemistry', code: 'BI6.5', title: 'Vitamin A & Wald Visual Cycle', detail: '11-cis-retinal → all-trans-retinal rhodopsin bleaching; nyctalopia (night blindness).' },
-          { id: 'ph_cyc', phase: 'para', subj: 'Pharmacology', code: 'PH1.14, PH1.58', title: 'Cycloplegics & Mydriatics', detail: 'Atropine (children), cyclopentolate, homatropine & tropicamide for retinoscopy & fundus exam.' },
+          { id: 'ph_cyc', phase: 'para', subj: 'Pharmacology', code: 'PH2.2, PH9.7', title: 'Cycloplegics & Mydriatics', detail: 'Atropine (children), cyclopentolate, homatropine & tropicamide for retinoscopy & fundus exam.' },
           { id: 'op_ref', phase: 'clin', subj: 'Ophthalmology', code: 'OP1.1–1.2, OP1.4–1.5', title: 'Refractive Errors & Correction', detail: 'Myopia, hypermetropia, astigmatism, presbyopia, spectacle lenses, contact lenses & LASIK/PRK.' },
           { id: 'op_va', phase: 'clin', subj: 'Ophthalmology', code: 'OP1.3', title: 'Visual Acuity, Pinhole & Color Vision', detail: 'Snellen/Jaeger charts, pinhole improvement (refractive vs organic), Ishihara plates & blink reflex.' },
-          { id: 'op_sq', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.1–9.2', title: 'EOM Examination & Strabismus (Squint)', detail: 'Hirschberg, cover-uncover tests, paralytic vs concomitant squint & amblyopia prevention.' },
+          { id: 'op_sq', phase: 'clin', subj: 'Ophthalmology', code: 'OP10.1–10.2', title: 'EOM Examination & Strabismus (Squint)', detail: 'Hirschberg, cover-uncover tests, paralytic vs concomitant squint & amblyopia prevention.' },
           { id: 'ep_opt', phase: 'end', subj: 'Endpoint', code: 'EP-E1', title: 'Bedside Visual Acuity, Refraction & Field Localization', detail: 'Distinguishing refractive error from organic lesions via pinhole, RAPD & visual field mapping.' }
         ],
         edges: [
@@ -232,11 +232,11 @@
         nodes: [
           { id: 'an_lid', phase: 'pre', subj: 'Anatomy', code: 'AN31.2, AN41.1', title: 'Eyelids, Tarsal Glands & Lacrimal Apparatus', detail: 'Meibomian/Zeis/Moll glands, orbicularis (CN VII), LPS (CN III), puncta & nasolacrimal duct.' },
           { id: 'mi_conj', phase: 'para', subj: 'Microbiology', code: 'MI8.x', title: 'Conjunctivitis & Trachoma Pathogens', detail: 'Chlamydia trachomatis (A–C, SAFE strategy), N. gonorrhoeae (ophthalmia neonatorum), Adenovirus, S. aureus.' },
-          { id: 'ph_top', phase: 'para', subj: 'Pharmacology', code: 'PH1.58', title: 'Topical Ocular Antibiotics & Anti-allergics', detail: 'Fluoroquinolone/azithromycin drops, mast-cell stabilizers (olopatadine) & steroid precautions.' },
+          { id: 'ph_top', phase: 'para', subj: 'Pharmacology', code: 'PH9.7', title: 'Topical Ocular Antibiotics & Anti-allergics', detail: 'Fluoroquinolone/azithromycin drops, mast-cell stabilizers (olopatadine) & steroid precautions.' },
           { id: 'op_lid', phase: 'clin', subj: 'Ophthalmology', code: 'OP2.1–2.8', title: 'Lid, Ptosis, Lacrimal & Orbital Disorders', detail: 'Hordeolum, chalazion, blepharitis, entropion/ectropion, ptosis, regurgitation test (dacryocystitis) & proptosis.' },
           { id: 'op_red', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.1–3.2', title: 'Red Eye History & Systematic Exam', detail: 'Distinguishing conjunctival vs circumcorneal ciliary congestion, discharge, pupil & corneal lustre.' },
           { id: 'op_conj', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.3–3.7', title: 'Infective/Vernal Conjunctivitis & Pterygium', detail: 'Trachoma (WHO FISTO), vernal catarrh (Trantas dots, cobblestone papillae), pterygium & symblepharon.' },
-          { id: 'op_fb', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.8–3.9', title: 'Conjunctival Foreign Body & Drop Instillation', detail: 'Eversion of upper lid, safe foreign body removal & aseptic eye drop instillation.' },
+          { id: 'op_fb', phase: 'clin', subj: 'Ophthalmology', code: 'OP3.6–3.7', title: 'Conjunctival Foreign Body & Drop Instillation', detail: 'Eversion of upper lid, safe foreign body removal & aseptic eye drop instillation.' },
           { id: 'ep_red', phase: 'end', subj: 'Endpoint', code: 'EP-E2', title: 'Red Eye Triage & Safe Topical Management', detail: 'Separating benign conjunctivitis from sight-threatening keratitis, uveitis or acute glaucoma.' }
         ],
         edges: [
@@ -255,7 +255,7 @@
           { id: 'an_cor', phase: 'pre', subj: 'Anatomy', code: 'AN41.1', title: 'Corneal 5 Layers & Transparency', detail: 'Epithelium, Bowman, stroma, Descemet, endothelium (Na+/K+ pump); avascular & CN V1 innervation.' },
           { id: 'bi_xer', phase: 'pre', subj: 'Biochemistry', code: 'BI6.5', title: 'Vitamin A & Epithelial Keratinization', detail: 'WHO Xerophthalmia stages (XN → X1B Bitot spots → X2 → X3A/B keratomalacia → XS).' },
           { id: 'mi_ker', phase: 'para', subj: 'Microbiology', code: 'MI8.x', title: 'Keratitis Pathogens & Corneal Scraping', detail: 'Pseudomonas, S. pneumoniae, Aspergillus/Fusarium (feathery edges), HSV dendritic ulcer, Acanthamoeba.' },
-          { id: 'ph_ker', phase: 'para', subj: 'Pharmacology', code: 'PH1.58', title: 'Fortified Drops, Antifungals & Antivirals', detail: 'Natamycin 5% (fungal), fortified cefazolin/tobramycin, topical acyclovir (steroids contraindicated in epithelial HSV!).' },
+          { id: 'ph_ker', phase: 'para', subj: 'Pharmacology', code: 'PH9.7', title: 'Fortified Drops, Antifungals & Antivirals', detail: 'Natamycin 5% (fungal), fortified cefazolin/tobramycin, topical acyclovir (steroids contraindicated in epithelial HSV!).' },
           { id: 'op_ulc', phase: 'clin', subj: 'Ophthalmology', code: 'OP4.1–4.3', title: 'Corneal Ulcer, Infective Keratitis & Edema', detail: 'Fluorescein staining, hypopyon ulcer, differentiating bacterial vs fungal vs viral keratitis.' },
           { id: 'op_vit', phase: 'clin', subj: 'Ophthalmology', code: 'OP4.4–4.7', title: 'Vitamin A Deficiency, Corneal Opacity & Tarsorrhaphy', detail: 'High-dose Vitamin A regimen (2 lakh IU), corneal scarring & exposure keratopathy management.' },
           { id: 'op_don', phase: 'clin', subj: 'Ophthalmology', code: 'OP4.8–4.10', title: 'Corneal FB Removal, Eye Banking & Keratoplasty', detail: 'Corneal foreign body removal, eye donation counseling & penetrating/lamellar keratoplasty.' },
@@ -278,10 +278,10 @@
         nodes: [
           { id: 'an_aq', phase: 'pre', subj: 'Anatomy', code: 'AN41.1–41.2', title: 'Uveal Tract & Anterior Chamber Angle', detail: 'Ciliary processes (aqueous production), trabecular meshwork, Canal of Schlemm & uveoscleral outflow.' },
           { id: 'py_iop', phase: 'pre', subj: 'Physiology', code: 'PY10.17', title: 'Intraocular Pressure (IOP) Dynamics', detail: 'Normal IOP 10–21 mmHg; inflow vs outflow resistance causing optic nerve head cupping.' },
-          { id: 'ph_glc', phase: 'para', subj: 'Pharmacology', code: 'PH1.13–1.14, PH1.58', title: 'Antiglaucoma & Uveitis Drugs', detail: 'PGF2α analogues (latanoprost 1st-line POAG), timolol, brimonidine, dorzolamide, pilocarpine, IV mannitol/acetazolamide & cycloplegics.' },
+          { id: 'ph_glc', phase: 'para', subj: 'Pharmacology', code: 'PH2.1–2.2, PH9.7', title: 'Antiglaucoma & Uveitis Drugs', detail: 'PGF2α analogues (latanoprost 1st-line POAG), timolol, brimonidine, dorzolamide, pilocarpine, IV mannitol/acetazolamide & cycloplegics.' },
           { id: 'op_uv', phase: 'clin', subj: 'Ophthalmology', code: 'OP6.1–6.3, OP6.8', title: 'Anterior Uveitis (Iridocyclitis)', detail: 'Granulomatous (mutton-fat KPs) vs non-granulomatous, aqueous flare/cells, festooned pupil & HLA-B27/TB/sarcoid workup.' },
           { id: 'op_ac', phase: 'clin', subj: 'Ophthalmology', code: 'OP6.4–6.6', title: 'Anterior Chamber Angle & Hyphema/Hypopyon', detail: 'Van Herick grading, gonioscopy, shallow vs deep AC signs & traumatic hyphema.' },
-          { id: 'op_glc', phase: 'clin', subj: 'Ophthalmology', code: 'OP6.7, OP6.9–6.10', title: 'POAG vs Acute Angle-Closure Glaucoma', detail: 'Painless cupping & arcuate scotoma (POAG) vs stony-hard red eye/colored halos/mid-dilated pupil (PACG) + YAG laser PI.' },
+          { id: 'op_glc', phase: 'clin', subj: 'Ophthalmology', code: 'OP7.2, OP6.9–6.10', title: 'POAG vs Acute Angle-Closure Glaucoma', detail: 'Painless cupping & arcuate scotoma (POAG) vs stony-hard red eye/colored halos/mid-dilated pupil (PACG) + YAG laser PI.' },
           { id: 'ep_glc', phase: 'end', subj: 'Endpoint', code: 'EP-E4', title: 'Acute Glaucoma Rescue & IOP Preservation', detail: 'Emergency IOP lowering in PACG, differentiating uveitis vs glaucoma & preventing irreversible optic atrophy.' }
         ],
         edges: [
@@ -300,10 +300,10 @@
         nodes: [
           { id: 'an_lens', phase: 'pre', subj: 'Anatomy', code: 'AN41.1', title: 'Lens Capsule, Cortex, Nucleus & Zonules', detail: 'Avascular biconvex crystallin lens suspended by ciliary zonules (ectopia lentis in Marfan/homocystinuria).' },
           { id: 'bi_cat', phase: 'pre', subj: 'Biochemistry', code: 'BI6.5', title: 'Lens Metabolism & Polyol Pathway', detail: 'Anaerobic glycolysis; aldose reductase sorbitol accumulation causing osmotic diabetic/galactosemic cataract.' },
-          { id: 'cm_npcb', phase: 'para', subj: 'Community Med', code: 'CM8.3', title: 'NPCB & Vision 2020 Program', detail: 'National Programme for Control of Blindness & Visual Impairment; cataract as #1 cause of avoidable blindness in India.' },
-          { id: 'op_cat', phase: 'clin', subj: 'Ophthalmology', code: 'OP7.1–7.3', title: 'Cataract Etiology, Maturation & Exam', detail: 'Nuclear vs cortical vs PSC, iris shadow test, white pupillary reflex (leukocoria) & biometry (A-scan/keratometry).' },
-          { id: 'op_surg', phase: 'clin', subj: 'Ophthalmology', code: 'OP7.4–7.6', title: 'SICS, Phacoemulsification & IOL Complications', detail: 'Surgical steps, informed consent, posterior capsular opacification (Nd:YAG laser) & endophthalmitis.' },
-          { id: 'op_blnd', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.4', title: 'Avoidable Blindness & School Eye Screening', detail: 'WHO blindness definitions (<3/60), cataract surgical rate & refractive screening.' },
+          { id: 'cm_npcb', phase: 'para', subj: 'Community Med', code: 'CM8.3, OP10.7', title: 'NPCB & Vision 2020 Program', detail: 'National Programme for Control of Blindness & Visual Impairment; cataract as #1 cause of avoidable blindness in India.' },
+          { id: 'op_cat', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.1–8.3', title: 'Cataract Etiology, Maturation & Exam', detail: 'Nuclear vs cortical vs PSC, iris shadow test, white pupillary reflex (leukocoria) & biometry (A-scan/keratometry).' },
+          { id: 'op_surg', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.4–8.6', title: 'SICS, Phacoemulsification & IOL Complications', detail: 'Surgical steps, informed consent, posterior capsular opacification (Nd:YAG laser) & endophthalmitis.' },
+          { id: 'op_blnd', phase: 'clin', subj: 'Ophthalmology', code: 'OP10.7', title: 'Avoidable Blindness & School Eye Screening', detail: 'WHO blindness definitions (<3/60), cataract surgical rate & refractive screening.' },
           { id: 'ep_cat', phase: 'end', subj: 'Endpoint', code: 'EP-E5', title: 'Cataract Surgical Readiness & NPCB Impact', detail: 'Recognizing mature/complicated cataract, pre-op biometry/consent & managing post-op complications.' }
         ],
         edges: [
@@ -323,10 +323,10 @@
           { id: 'an_ret', phase: 'pre', subj: 'Anatomy', code: 'AN41.2–41.3', title: 'Retina 10 Layers & Central Retinal Artery', detail: 'Central retinal artery (anatomical end-artery → CRAO cherry-red spot) & optic disc/macula.' },
           { id: 'py_ret', phase: 'pre', subj: 'Physiology', code: 'PY10.17–10.18', title: 'Photoreceptors & Optic Nerve Conduction', detail: 'Macular high acuity, optic disc blind spot & afferent pupillary pathway.' },
           { id: 'pa_rb', phase: 'para', subj: 'Pathology', code: 'PA36.1', title: 'Retinoblastoma (RB1 Two-Hit)', detail: '13q14 tumor suppressor loss, Flexner-Wintersteiner rosettes, leukocoria & osteosarcoma risk.' },
-          { id: 'fm_eye', phase: 'para', subj: 'Forensic Med', code: 'FM3.11', title: 'Ocular Trauma & Grievous Hurt', detail: 'Permanent privation of sight of either eye (grievous hurt); blunt vs penetrating globe injuries.' },
-          { id: 'op_vasc', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.1–8.2', title: 'Retinal Vascular Occlusions, DR, HTN & Laser', detail: 'CRAO (cherry-red spot), CRVO (blood-and-thunder), diabetic/hypertensive retinopathy, RD & panretinal photocoagulation/anti-VEGF.' },
-          { id: 'op_fund', phase: 'clin', subj: 'Ophthalmology', code: 'OP8.3–8.5', title: 'Fundoscopy, Papilledema & Optic Neuritis', detail: 'Direct ophthalmoscopy, papilledema (preserved early VA) vs papillitis (RAPD + color loss) & optic atrophy.' },
-          { id: 'op_trm', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.3, OP9.5', title: 'Ocular Trauma, Alkali Burns & Systemic Eye Signs', detail: 'Immediate copious saline irrigation in alkali/acid burns, blowout fracture & open-globe shield/referral.' },
+          { id: 'fm_eye', phase: 'para', subj: 'Forensic Med', code: 'FM5.3', title: 'Ocular Trauma & Grievous Hurt', detail: 'Permanent privation of sight of either eye (grievous hurt); blunt vs penetrating globe injuries.' },
+          { id: 'op_vasc', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.2–9.4', title: 'Retinal Vascular Occlusions, DR, HTN & Laser', detail: 'CRAO (cherry-red spot), CRVO (blood-and-thunder), diabetic/hypertensive retinopathy, RD & panretinal photocoagulation/anti-VEGF.' },
+          { id: 'op_fund', phase: 'clin', subj: 'Ophthalmology', code: 'OP9.1, OP9.5', title: 'Fundoscopy, Papilledema & Optic Neuritis', detail: 'Direct ophthalmoscopy, papilledema (preserved early VA) vs papillitis (RAPD + color loss) & optic atrophy.' },
+          { id: 'op_trm', phase: 'clin', subj: 'Ophthalmology', code: 'OP10.6–10.7', title: 'Ocular Trauma, Alkali Burns & Systemic Eye Signs', detail: 'Immediate copious saline irrigation in alkali/acid burns, blowout fracture & open-globe shield/referral.' },
           { id: 'ep_ret', phase: 'end', subj: 'Endpoint', code: 'EP-E6', title: 'Sight-Threatening Retinal & Burn Rescue', detail: 'Immediate alkali wash, CRAO/RD/papilledema recognition & urgent leukocoria (RB) referral.' }
         ],
         edges: [
@@ -339,7 +339,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'mbbs_2023_eye_web_completed_v1';
+    const STORAGE_KEY = 'mbbs_2024_eye_web_completed_v1';
     const state = { activeTrackId: 'optics', hoveredNodeId: null, pinnedNodeId: null, directionMode: 'both', completedIds: new Set() };
     try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (Array.isArray(s)) s.forEach(id => state.completedIds.add(id)); } catch (e) {}
     function saveCompleted() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.completedIds])); } catch (e) {} }
@@ -506,6 +506,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -516,6 +517,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -589,6 +600,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

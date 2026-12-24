@@ -34,14 +34,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 9: Renal & Urinary System Competency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">No Reproductive Tract · NMC CBME 2019/2023 (PA28 · IM10 · SU29)</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">No Reproductive Tract · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code (e.g. PY7, PA28, IM10, SU29)..."
+            <input id="search-input" type="text" placeholder="Search code (e.g. PY7, PA28, GM10, SU29)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -133,7 +133,7 @@
                 <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
                 <div class="text-sm font-bold text-slate-900">Clinical</div>
               </div>
-              <span class="text-[11px] text-slate-500 font-medium">IM · PE · SU · RD</span>
+              <span class="text-[11px] text-slate-500 font-medium">GM · PE · SU · RD</span>
             </div>
             <div id="col-clin" class="flex flex-col gap-2.5"></div>
           </div>
@@ -201,8 +201,8 @@
 
   <script>
     const SUBUNITS = [];
-    const TRACKS = [{"id": "renal_aki_ckd", "shortLabel": "1. AKI, CKD & Dialysis", "title": "Track 1: Renal Clearance, Acid-Base, AKI, CKD & Dialysis", "desc": "Kidney anatomy, GFR & RFTs → PA28.1–28.4, 28.9 & diuretics (PH1.24) → IM10, PE21.6 & ABG.", "nodes": [{"id": "r1_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.5, AN47.12–13, AN52.2", "title": "Kidney, Retroperitoneum & Histology", "detail": "Renal fasciae, vascular segments, juxtaglomerular apparatus & nephron histology."}, {"id": "r1_py", "phase": "pre", "subj": "Physiology", "code": "PY7.1–7.5, PY7.7–7.8", "title": "GFR, Clearance, Acid-Base & Dialysis", "detail": "Starling forces, tubular reabsorption, eGFR/creatinine clearance & RFTs."}, {"id": "r1_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI6.7–6.8, BI6.13–6.14, BI11.17", "title": "Acid-Base Buffers & Renal Failure Labs", "detail": "Anion gap metabolic acidosis, hyperkalemia & uremia biochemical profile."}, {"id": "r1_pa", "phase": "para", "subj": "Pathology", "code": "PA28.1–28.4, PA28.9", "title": "AKI, CKD & Acute Tubular Necrosis", "detail": "Ischemic vs nephrotoxic ATN, muddy brown casts & ESRD contracted kidney."}, {"id": "r1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.24", "title": "Diuretics (Loop, Thiazide, K+-Sparing)", "detail": "Nephron site of action, hyperkalemia/hyponatremia & ototoxicity."}, {"id": "r1_im", "phase": "clin", "subj": "Medicine", "code": "IM10.1–10.3, IM10.10, IM10.20, IM10.25", "title": "Pre/Intra/Post-Renal AKI, CKD & ABG", "detail": "AEIOU dialysis indications, KDIGO staging & CKD-CV risk."}, {"id": "r1_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE21.6", "title": "Pediatric Chronic Renal Failure", "detail": "Growth retardation, renal osteodystrophy & anemia of CKD."}, {"id": "r1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-REN1", "title": "AKI Pre/Intrinsic/Post & ABG Triage", "detail": "Differentiate pre-renal vs ATN, manage hyperkalemia & flag urgent dialysis."}], "edges": [["r1_an", "r1_pa"], ["r1_py", "r1_pa"], ["r1_py", "r1_im"], ["r1_bi", "r1_im"], ["r1_pa", "r1_im"], ["r1_pa", "r1_pe"], ["r1_ph", "r1_im"], ["r1_im", "r1_ep"], ["r1_pe", "r1_ep"]]}, {"id": "renal_gn", "shortLabel": "2. Glomerular & Nephrotic", "title": "Track 2: Glomerulonephritis, Nephrotic Syndrome & Urine Analysis", "desc": "Podocyte/GBM physiology & proteinuria labs → PA28.5–28.7, 28.11, 28.15 → IM10.8 & PE21.3–21.4/21.11.", "nodes": [{"id": "r2_py", "phase": "pre", "subj": "Physiology", "code": "PY7.3, PY7.8", "title": "Glomerular Filtration Barrier & RFT", "detail": "Negative charge barrier (loss → albuminuria) & selectivity index."}, {"id": "r2_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI11.17", "title": "Proteinuria, Edema & Nephrotic Labs", "detail": "Heavy proteinuria (>3.5 g/d), hypoalbuminemia & hyperlipidemia."}, {"id": "r2_pa", "phase": "para", "subj": "Pathology", "code": "PA28.5–28.7, PA28.11, PA28.15", "title": "Nephritic vs Nephrotic & TMA", "detail": "PSGN, RPGN, IgA, MCD, FSGS, membranous & thrombotic microangiopathies."}, {"id": "r2_im", "phase": "clin", "subj": "Medicine", "code": "IM10.8, IM10.15", "title": "Proteinuria Classification & Workup", "detail": "Spot UPCR, complement (C3/C4), ANA/ANCA & biopsy indications."}, {"id": "r2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE21.3–21.4, PE21.11", "title": "Pediatric Hematuria, Proteinuria & Urine", "detail": "Approach/referral criteria + perform & interpret common urine analytes."}, {"id": "r2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-REN2", "title": "Urinalysis & Dipstick Interpretation", "detail": "Differentiate RBC casts (nephritic) vs oval fat bodies (nephrotic) & WBC casts."}], "edges": [["r2_py", "r2_pa"], ["r2_bi", "r2_im"], ["r2_pa", "r2_im"], ["r2_pa", "r2_pe"], ["r2_im", "r2_ep"], ["r2_pe", "r2_ep"]]}, {"id": "renal_urology", "shortLabel": "3. UTI, Stones, Tumors & BPH", "title": "Track 3: UTI, Urolithiasis, Obstructive Uropathy & Renal Tumors", "desc": "Ureter/bladder/pelvic floor & cystometry → PA28.10, 28.12–14 & MI7.3 UTI → SU29 urology & DRE.", "nodes": [{"id": "r3_an", "phase": "pre", "subj": "Anatomy", "code": "AN48.1, AN52.2", "title": "Ureter, Bladder, Urethra & Pelvic Floor", "detail": "Three ureteric constrictions (stone lodgement), trigone & sphincter anatomy."}, {"id": "r3_py", "phase": "pre", "subj": "Physiology", "code": "PY7.9", "title": "Micturition & Cystometrogram", "detail": "Detrusor reflex, sympathetic/parasympathetic control & neurogenic bladder."}, {"id": "r3_pa", "phase": "para", "subj": "Pathology", "code": "PA28.10, PA28.12–28.14", "title": "Pyelonephritis, PKD, Stones & RCC", "detail": "Reflux nephropathy, ADPKD, calcium oxalate/struvite stones & clear-cell RCC."}, {"id": "r3_mi", "phase": "para", "subj": "Microbiology", "code": "MI7.3", "title": "UTI Pathogens & Culture", "detail": "UPEC, Klebsiella, Proteus (alkaline urine), Kass significant bacteriuria (>=10^5 CFU/mL)."}, {"id": "r3_su", "phase": "clin", "subj": "Surgery", "code": "SU29.1–29.7, SU29.9–29.10", "title": "Hematuria, Stones, Hydronephrosis & Retention", "detail": "Urolithiasis, renal tumors, acute retention, BPH DRE on mannequin & imaging (RD1.3–1.5)."}, {"id": "r3_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE21.1", "title": "Pediatric UTI & VUR Workup", "detail": "USG/MCU indications in febrile childhood UTI to prevent renal scarring."}, {"id": "r3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-REN3", "title": "Prostate DRE & Stone/UTI Triage", "detail": "Mannequin DRE for BPH vs CA, acute urinary retention catheterization & stone emergency."}], "edges": [["r3_an", "r3_su"], ["r3_py", "r3_su"], ["r3_pa", "r3_su"], ["r3_mi", "r3_su"], ["r3_mi", "r3_pe"], ["r3_su", "r3_ep"]]}];
-    const STORAGE_KEY = 'mbbs_2023_renal_web_completed_v1';
+    const TRACKS = [{"id": "renal_aki_ckd", "shortLabel": "1. AKI, CKD & Dialysis", "title": "Track 1: Renal Clearance, Acid-Base, AKI, CKD & Dialysis", "desc": "Kidney anatomy, GFR & RFTs → PA28.1–28.4, 28.9 & diuretics (PH4.5) → GM10, PE20.5–20.6 & ABG.", "nodes": [{"id": "r1_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.5, AN47.12–13, AN52.2", "title": "Kidney, Retroperitoneum & Histology", "detail": "Renal fasciae, vascular segments, juxtaglomerular apparatus & nephron histology."}, {"id": "r1_py", "phase": "pre", "subj": "Physiology", "code": "PY7.1–7.5, PY7.7–7.8", "title": "GFR, Clearance, Acid-Base & Dialysis", "detail": "Starling forces, tubular reabsorption, eGFR/creatinine clearance & RFTs."}, {"id": "r1_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI6.7–6.8, BI6.13–6.14, BI11.17", "title": "Acid-Base Buffers & Renal Failure Labs", "detail": "Anion gap metabolic acidosis, hyperkalemia & uremia biochemical profile."}, {"id": "r1_pa", "phase": "para", "subj": "Pathology", "code": "PA28.1–28.4, PA28.9", "title": "AKI, CKD & Acute Tubular Necrosis", "detail": "Ischemic vs nephrotoxic ATN, muddy brown casts & ESRD contracted kidney."}, {"id": "r1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH4.5", "title": "Diuretics (Loop, Thiazide, K+-Sparing)", "detail": "Nephron site of action, hyperkalemia/hyponatremia & ototoxicity."}, {"id": "r1_im", "phase": "clin", "subj": "Medicine", "code": "GM10.1–10.3, GM10.10, GM10.20, GM10.25", "title": "Pre/Intra/Post-Renal AKI, CKD & ABG", "detail": "AEIOU dialysis indications, KDIGO staging & CKD-CV risk."}, {"id": "r1_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE20.5–20.6", "title": "Pediatric Chronic Renal Failure", "detail": "Growth retardation, renal osteodystrophy & anemia of CKD."}, {"id": "r1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-REN1", "title": "AKI Pre/Intrinsic/Post & ABG Triage", "detail": "Differentiate pre-renal vs ATN, manage hyperkalemia & flag urgent dialysis."}], "edges": [["r1_an", "r1_pa"], ["r1_py", "r1_pa"], ["r1_py", "r1_im"], ["r1_bi", "r1_im"], ["r1_pa", "r1_im"], ["r1_pa", "r1_pe"], ["r1_ph", "r1_im"], ["r1_im", "r1_ep"], ["r1_pe", "r1_ep"]]}, {"id": "renal_gn", "shortLabel": "2. Glomerular & Nephrotic", "title": "Track 2: Glomerulonephritis, Nephrotic Syndrome & Urine Analysis", "desc": "Podocyte/GBM physiology & proteinuria labs → PA28.5–28.7, 28.11, 28.15 → GM10.8 & PE21.3–21.4/21.11.", "nodes": [{"id": "r2_py", "phase": "pre", "subj": "Physiology", "code": "PY7.3, PY7.8", "title": "Glomerular Filtration Barrier & RFT", "detail": "Negative charge barrier (loss → albuminuria) & selectivity index."}, {"id": "r2_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI11.17", "title": "Proteinuria, Edema & Nephrotic Labs", "detail": "Heavy proteinuria (>3.5 g/d), hypoalbuminemia & hyperlipidemia."}, {"id": "r2_pa", "phase": "para", "subj": "Pathology", "code": "PA28.5–28.7, PA28.11, PA28.15", "title": "Nephritic vs Nephrotic & TMA", "detail": "PSGN, RPGN, IgA, MCD, FSGS, membranous & thrombotic microangiopathies."}, {"id": "r2_im", "phase": "clin", "subj": "Medicine", "code": "GM10.8, GM10.15", "title": "Proteinuria Classification & Workup", "detail": "Spot UPCR, complement (C3/C4), ANA/ANCA & biopsy indications."}, {"id": "r2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE20.2–20.4, PE20.8", "title": "Pediatric Hematuria, Proteinuria & Urine", "detail": "Approach/referral criteria + perform & interpret common urine analytes."}, {"id": "r2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-REN2", "title": "Urinalysis & Dipstick Interpretation", "detail": "Differentiate RBC casts (nephritic) vs oval fat bodies (nephrotic) & WBC casts."}], "edges": [["r2_py", "r2_pa"], ["r2_bi", "r2_im"], ["r2_pa", "r2_im"], ["r2_pa", "r2_pe"], ["r2_im", "r2_ep"], ["r2_pe", "r2_ep"]]}, {"id": "renal_urology", "shortLabel": "3. UTI, Stones, Tumors & BPH", "title": "Track 3: UTI, Urolithiasis, Obstructive Uropathy & Renal Tumors", "desc": "Ureter/bladder/pelvic floor & cystometry → PA28.10, 28.12–14 & MI7.3 UTI → SU29 urology & DRE.", "nodes": [{"id": "r3_an", "phase": "pre", "subj": "Anatomy", "code": "AN48.1, AN52.2", "title": "Ureter, Bladder, Urethra & Pelvic Floor", "detail": "Three ureteric constrictions (stone lodgement), trigone & sphincter anatomy."}, {"id": "r3_py", "phase": "pre", "subj": "Physiology", "code": "PY7.9", "title": "Micturition & Cystometrogram", "detail": "Detrusor reflex, sympathetic/parasympathetic control & neurogenic bladder."}, {"id": "r3_pa", "phase": "para", "subj": "Pathology", "code": "PA28.10, PA28.12–28.14", "title": "Pyelonephritis, PKD, Stones & RCC", "detail": "Reflux nephropathy, ADPKD, calcium oxalate/struvite stones & clear-cell RCC."}, {"id": "r3_mi", "phase": "para", "subj": "Microbiology", "code": "MI7.3", "title": "UTI Pathogens & Culture", "detail": "UPEC, Klebsiella, Proteus (alkaline urine), Kass significant bacteriuria (>=10^5 CFU/mL)."}, {"id": "r3_su", "phase": "clin", "subj": "Surgery", "code": "SU29.1–29.7, SU29.9–29.10", "title": "Hematuria, Stones, Hydronephrosis & Retention", "detail": "Urolithiasis, renal tumors, acute retention, BPH DRE on mannequin & imaging (RD1.3–1.5)."}, {"id": "r3_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE20.1", "title": "Pediatric UTI & VUR Workup", "detail": "USG/MCU indications in febrile childhood UTI to prevent renal scarring."}, {"id": "r3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-REN3", "title": "Prostate DRE & Stone/UTI Triage", "detail": "Mannequin DRE for BPH vs CA, acute urinary retention catheterization & stone emergency."}], "edges": [["r3_an", "r3_su"], ["r3_py", "r3_su"], ["r3_pa", "r3_su"], ["r3_mi", "r3_su"], ["r3_mi", "r3_pe"], ["r3_su", "r3_ep"]]}];
+    const STORAGE_KEY = 'mbbs_2024_renal_web_completed_v1';
     const UNIT_SHORT = 'Renal & Urinary';
 
     const state = {
@@ -579,6 +579,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -589,6 +590,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -662,6 +673,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

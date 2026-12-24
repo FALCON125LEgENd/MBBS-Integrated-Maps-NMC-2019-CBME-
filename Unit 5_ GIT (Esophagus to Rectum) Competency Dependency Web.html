@@ -34,14 +34,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 5: GIT (Esophagus to Rectum Only) Competency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">No Oral/Salivary · No Liver/Biliary/Pancreas · NMC CBME 2019/2023</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">No Oral/Salivary · No Liver/Biliary/Pancreas · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code (e.g. PA24, PH1.34, MI3, IM15)..."
+            <input id="search-input" type="text" placeholder="Search code (e.g. PA24, PH6.1–6.4, MI3, GM15)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -133,7 +133,7 @@
                 <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
                 <div class="text-sm font-bold text-slate-900">Clinical</div>
               </div>
-              <span class="text-[11px] text-slate-500 font-medium">IM · SU · PE</span>
+              <span class="text-[11px] text-slate-500 font-medium">GM · SU · PE</span>
             </div>
             <div id="col-clin" class="flex flex-col gap-2.5"></div>
           </div>
@@ -201,8 +201,8 @@
 
   <script>
     const SUBUNITS = [];
-    const TRACKS = [{"id": "git_upper", "shortLabel": "1. Esophagus, Stomach & PUD", "title": "Track 1: Esophagus, GERD, Peptic Ulcer Disease & Upper GI Bleed", "desc": "Esophagus/stomach anatomy & acid secretion → PA24.2–24.4, H. pylori (MI3.6) & PPIs (PH1.34) → IM15 GI bleed & SU28 surgery.", "nodes": [{"id": "g1_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.1, AN47.5, AN52.1", "title": "Esophagus, Stomach & Lesser Sac", "detail": "GE junction, gastric arterial supply (left gastric/gastroduodenal) & histology of gastric glands."}, {"id": "g1_py", "phase": "pre", "subj": "Physiology", "code": "PY4.2, PY4.5", "title": "Gastric Acid Secretion & GI Hormones", "detail": "Parietal cell H+/K+-ATPase, gastrin/somatostatin/histamine phases & mucosal barrier."}, {"id": "g1_pa", "phase": "para", "subj": "Pathology", "code": "PA24.2–24.4", "title": "Peptic Ulcer & Gastric Carcinoma", "detail": "2019 Vol II PA24 (excl. PA24.1 oral): benign vs malignant ulcer, Lauren intestinal vs diffuse type."}, {"id": "g1_mi", "phase": "para", "subj": "Microbiology", "code": "MI3.6", "title": "Helicobacter pylori & APD", "detail": "Urease breath test, biopsy RUT, stool antigen & CagA/VacA virulence."}, {"id": "g1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.34", "title": "PPIs, H2 Blockers & Antiemetics", "detail": "Items 1–2 of PH1.34: GERD/APD regimens, triple/quadruple therapy & prokinetics."}, {"id": "g1_im", "phase": "clin", "subj": "Medicine", "code": "IM15.1–15.15", "title": "Upper GI Bleed & H. pylori Rx", "detail": "Resuscitation, Blatchford/Rockall triage, UGI endoscopy & eradication regimen."}, {"id": "g1_su", "phase": "clin", "subj": "Surgery", "code": "SU28.1–28.3", "title": "Esophagus, Perforation & Gastric Surgery", "detail": "Achalasia, esophageal CA, perforated PUD air-under-diaphragm & gastric outlet obstruction."}, {"id": "g1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-GIT1", "title": "Upper GI Bleed Stabilization", "detail": "ABC/IV resuscitation, urgent endoscopy trigger & eradication confirmation."}], "edges": [["g1_an", "g1_su"], ["g1_an", "g1_im"], ["g1_py", "g1_pa"], ["g1_py", "g1_ph"], ["g1_pa", "g1_im"], ["g1_pa", "g1_su"], ["g1_mi", "g1_im"], ["g1_ph", "g1_im"], ["g1_im", "g1_ep"], ["g1_su", "g1_ep"]]}, {"id": "git_diarrhea", "shortLabel": "2. Diarrhea, Typhoid & IBD", "title": "Track 2: Diarrheal Infections, Enteric Fever, Intestinal TB & IBD", "desc": "Digestion/absorption & motility → PA10.4/24.5–24.6, MI3.1–3.5 & ORS → IM16 & pediatric diarrhea.", "nodes": [{"id": "g2_py", "phase": "pre", "subj": "Physiology", "code": "PY4.3–4.4", "title": "GI Motility, Digestion & Absorption", "detail": "MMC, peristalsis, SGLT1 Na+-glucose cotransport (basis of ORS) & malabsorption."}, {"id": "g2_pa", "phase": "para", "subj": "Pathology", "code": "PA10.4, PA24.5–24.6", "title": "Typhoid Ulcer, Intestinal TB & IBD", "detail": "Longitudinal Peyer patch ulcers vs transverse TB ulcers; Crohn's skip/transmural vs UC continuous."}, {"id": "g2_mi", "phase": "para", "subj": "Microbiology", "code": "MI3.1–3.5, MI8.5", "title": "Diarrhea, Enteric Fever & C. difficile", "detail": "Hanging drop (V. cholerae), stool microscopy, Widal/blood culture & antibiotic-associated diarrhea."}, {"id": "g2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.34, PH1.47, PH2.2", "title": "Antidiarrheals, Antiamoebics & ORS", "detail": "WHO low-osmolarity ORS preparation, zinc, metronidazole & 5-ASA/steroids for IBD."}, {"id": "g2_im", "phase": "clin", "subj": "Medicine", "code": "IM16.1–16.17", "title": "Acute/Chronic Diarrhea & IBD", "detail": "Diarrhea vs dysentery, stool workup & Crohn's vs UC medical management."}, {"id": "g2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE24.1–24.10", "title": "Pediatric Diarrhea & Dehydration Plans", "detail": "Plans A/B/C dehydration assessment, ORS/zinc & persistent diarrhea nutrition."}, {"id": "g2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-GIT2", "title": "ORS Dehydration Plan & Stool Exam", "detail": "Classify none/some/severe dehydration accurately and interpret stool hanging drop/microscopy."}], "edges": [["g2_py", "g2_ph"], ["g2_py", "g2_pe"], ["g2_pa", "g2_im"], ["g2_mi", "g2_im"], ["g2_mi", "g2_pe"], ["g2_ph", "g2_im"], ["g2_ph", "g2_pe"], ["g2_im", "g2_ep"], ["g2_pe", "g2_ep"]]}, {"id": "git_lower", "shortLabel": "3. Bowel, Colon CA & Anorectal", "title": "Track 3: Small/Large Bowel Obstruction, Appendix, Colorectal CA & Anorectal", "desc": "Peritoneum, intestines & anal canal → PA24.7 colorectal CA → SU28 bowel obstruction, appendix, hernia & DRE.", "nodes": [{"id": "g3_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.2, AN47.5", "title": "Peritoneal Folds, Appendix & Anal Canal", "detail": "Dentate line (lymphatic/nerve split), watershed splenic flexure & McBurney point."}, {"id": "g3_py", "phase": "pre", "subj": "Physiology", "code": "PY4.3, PY4.10", "title": "Defecation Reflex & Abdominal Exam", "detail": "Internal/external anal sphincters & baseline clinical inspection/auscultation."}, {"id": "g3_pa", "phase": "para", "subj": "Pathology", "code": "PA24.7", "title": "Colorectal Carcinoma", "detail": "Adenoma-carcinoma sequence (APC→KRAS→p53), right (anemia) vs left (obstruction) colon CA."}, {"id": "g3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.34", "title": "Laxatives & Bowel Prep", "detail": "Osmotic/stimulant/bulk laxatives & colonoscopy preparation."}, {"id": "g3_im", "phase": "clin", "subj": "Medicine", "code": "IM15.7, IM15.10", "title": "Lower GI Bleed, DRE & Colonoscopy", "detail": "DRE on mannequin, occult blood testing & colonoscopy screening indications."}, {"id": "g3_su", "phase": "clin", "subj": "Surgery", "code": "SU28.4–28.9, SU28.15", "title": "Appendix, Bowel Obstruction, Hernia & Anorectal", "detail": "Acute appendicitis, intestinal obstruction X-ray, inguinal hernia & hemorrhoids/fissure/fistula."}, {"id": "g3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-GIT3", "title": "DRE & Acute Abdomen Red-Flag Triage", "detail": "Safe mannequin DRE, strangulated hernia/peritonitis detection & left-vs-right colon CA workup."}], "edges": [["g3_an", "g3_su"], ["g3_an", "g3_im"], ["g3_py", "g3_im"], ["g3_pa", "g3_su"], ["g3_pa", "g3_im"], ["g3_ph", "g3_im"], ["g3_im", "g3_ep"], ["g3_su", "g3_ep"]]}];
-    const STORAGE_KEY = 'mbbs_2023_git_web_completed_v1';
+    const TRACKS = [{"id": "git_upper", "shortLabel": "1. Esophagus, Stomach & PUD", "title": "Track 1: Esophagus, GERD, Peptic Ulcer Disease & Upper GI Bleed", "desc": "Esophagus/stomach anatomy & acid secretion → PA24.2–24.4, H. pylori (MI3.6) & PPIs (PH6.1–6.4) → GM15 GI bleed & SU28 surgery.", "nodes": [{"id": "g1_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.1, AN47.5, AN52.1", "title": "Esophagus, Stomach & Lesser Sac", "detail": "GE junction, gastric arterial supply (left gastric/gastroduodenal) & histology of gastric glands."}, {"id": "g1_py", "phase": "pre", "subj": "Physiology", "code": "PY4.2, PY4.5", "title": "Gastric Acid Secretion & GI Hormones", "detail": "Parietal cell H+/K+-ATPase, gastrin/somatostatin/histamine phases & mucosal barrier."}, {"id": "g1_pa", "phase": "para", "subj": "Pathology", "code": "PA24.2–24.4", "title": "Peptic Ulcer & Gastric Carcinoma", "detail": "PA24 (excl. PA24.1 oral): benign vs malignant ulcer, Lauren intestinal vs diffuse type."}, {"id": "g1_mi", "phase": "para", "subj": "Microbiology", "code": "MI3.6", "title": "Helicobacter pylori & APD", "detail": "Urease breath test, biopsy RUT, stool antigen & CagA/VacA virulence."}, {"id": "g1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH6.1–6.4", "title": "PPIs, H2 Blockers & Antiemetics", "detail": "Items 1–2 of PH6.1–6.4: GERD/APD regimens, triple/quadruple therapy & prokinetics."}, {"id": "g1_im", "phase": "clin", "subj": "Medicine", "code": "GM15.1–15.15", "title": "Upper GI Bleed & H. pylori Rx", "detail": "Resuscitation, Blatchford/Rockall triage, UGI endoscopy & eradication regimen."}, {"id": "g1_su", "phase": "clin", "subj": "Surgery", "code": "SU28.1–28.3", "title": "Esophagus, Perforation & Gastric Surgery", "detail": "Achalasia, esophageal CA, perforated PUD air-under-diaphragm & gastric outlet obstruction."}, {"id": "g1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-GIT1", "title": "Upper GI Bleed Stabilization", "detail": "ABC/IV resuscitation, urgent endoscopy trigger & eradication confirmation."}], "edges": [["g1_an", "g1_su"], ["g1_an", "g1_im"], ["g1_py", "g1_pa"], ["g1_py", "g1_ph"], ["g1_pa", "g1_im"], ["g1_pa", "g1_su"], ["g1_mi", "g1_im"], ["g1_ph", "g1_im"], ["g1_im", "g1_ep"], ["g1_su", "g1_ep"]]}, {"id": "git_diarrhea", "shortLabel": "2. Diarrhea, Typhoid & IBD", "title": "Track 2: Diarrheal Infections, Enteric Fever, Intestinal TB & IBD", "desc": "Digestion/absorption & motility → PA10.4/24.5–24.6, MI3.1–3.5 & ORS → GM16 & pediatric diarrhea.", "nodes": [{"id": "g2_py", "phase": "pre", "subj": "Physiology", "code": "PY4.3–4.4", "title": "GI Motility, Digestion & Absorption", "detail": "MMC, peristalsis, SGLT1 Na+-glucose cotransport (basis of ORS) & malabsorption."}, {"id": "g2_pa", "phase": "para", "subj": "Pathology", "code": "PA10.4, PA24.5–24.6", "title": "Typhoid Ulcer, Intestinal TB & IBD", "detail": "Longitudinal Peyer patch ulcers vs transverse TB ulcers; Crohn's skip/transmural vs UC continuous."}, {"id": "g2_mi", "phase": "para", "subj": "Microbiology", "code": "MI3.1–3.5, MI8.5", "title": "Diarrhea, Enteric Fever & C. difficile", "detail": "Hanging drop (V. cholerae), stool microscopy, Widal/blood culture & antibiotic-associated diarrhea."}, {"id": "g2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH6.3, PH6.5, PH8.6", "title": "Antidiarrheals, Antiamoebics & ORS", "detail": "WHO low-osmolarity ORS preparation, zinc, metronidazole & 5-ASA/steroids for IBD."}, {"id": "g2_im", "phase": "clin", "subj": "Medicine", "code": "GM16.1–16.17", "title": "Acute/Chronic Diarrhea & IBD", "detail": "Diarrhea vs dysentery, stool workup & Crohn's vs UC medical management."}, {"id": "g2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE23.1, PE23.4, PE23.8", "title": "Pediatric Diarrhea & Dehydration Plans", "detail": "Plans A/B/C dehydration assessment, ORS/zinc & persistent diarrhea nutrition."}, {"id": "g2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-GIT2", "title": "ORS Dehydration Plan & Stool Exam", "detail": "Classify none/some/severe dehydration accurately and interpret stool hanging drop/microscopy."}], "edges": [["g2_py", "g2_ph"], ["g2_py", "g2_pe"], ["g2_pa", "g2_im"], ["g2_mi", "g2_im"], ["g2_mi", "g2_pe"], ["g2_ph", "g2_im"], ["g2_ph", "g2_pe"], ["g2_im", "g2_ep"], ["g2_pe", "g2_ep"]]}, {"id": "git_lower", "shortLabel": "3. Bowel, Colon CA & Anorectal", "title": "Track 3: Small/Large Bowel Obstruction, Appendix, Colorectal CA & Anorectal", "desc": "Peritoneum, intestines & anal canal → PA24.7 colorectal CA → SU28 bowel obstruction, appendix, hernia & DRE.", "nodes": [{"id": "g3_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.2, AN47.5", "title": "Peritoneal Folds, Appendix & Anal Canal", "detail": "Dentate line (lymphatic/nerve split), watershed splenic flexure & McBurney point."}, {"id": "g3_py", "phase": "pre", "subj": "Physiology", "code": "PY4.3, PY4.10", "title": "Defecation Reflex & Abdominal Exam", "detail": "Internal/external anal sphincters & baseline clinical inspection/auscultation."}, {"id": "g3_pa", "phase": "para", "subj": "Pathology", "code": "PA24.7", "title": "Colorectal Carcinoma", "detail": "Adenoma-carcinoma sequence (APC→KRAS→p53), right (anemia) vs left (obstruction) colon CA."}, {"id": "g3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH6.1–6.4", "title": "Laxatives & Bowel Prep", "detail": "Osmotic/stimulant/bulk laxatives & colonoscopy preparation."}, {"id": "g3_im", "phase": "clin", "subj": "Medicine", "code": "GM15.7, GM15.10", "title": "Lower GI Bleed, DRE & Colonoscopy", "detail": "DRE on mannequin, occult blood testing & colonoscopy screening indications."}, {"id": "g3_su", "phase": "clin", "subj": "Surgery", "code": "SU28.4–28.9, SU28.15", "title": "Appendix, Bowel Obstruction, Hernia & Anorectal", "detail": "Acute appendicitis, intestinal obstruction X-ray, inguinal hernia & hemorrhoids/fissure/fistula."}, {"id": "g3_ep", "phase": "end", "subj": "Endpoint", "code": "EP-GIT3", "title": "DRE & Acute Abdomen Red-Flag Triage", "detail": "Safe mannequin DRE, strangulated hernia/peritonitis detection & left-vs-right colon CA workup."}], "edges": [["g3_an", "g3_su"], ["g3_an", "g3_im"], ["g3_py", "g3_im"], ["g3_pa", "g3_su"], ["g3_pa", "g3_im"], ["g3_ph", "g3_im"], ["g3_im", "g3_ep"], ["g3_su", "g3_ep"]]}];
+    const STORAGE_KEY = 'mbbs_2024_git_web_completed_v1';
     const UNIT_SHORT = 'GIT';
 
     const state = {
@@ -579,6 +579,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -589,6 +590,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -662,6 +673,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

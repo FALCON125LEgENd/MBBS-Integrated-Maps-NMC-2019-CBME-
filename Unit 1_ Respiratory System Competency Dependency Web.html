@@ -76,14 +76,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 1: Respiratory System Competency Dependency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">MBBS 2023 · NMC CBME 2019/2023 · No AETCOM</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">MBBS 2023 · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code or topic (e.g. CT1.1, ABG, PEFR)..."
+            <input id="search-input" type="text" placeholder="Search code or topic (e.g. GM27.1, ABG, PEFR)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -259,10 +259,10 @@
           { id: 'pa_abs', phase: 'para', subj: 'Pathology', code: 'PA26.2', title: 'Lung Abscess & Bronchiectasis', detail: 'Aspiration abscess (posterior segment RUL/superior RLL), necrotizing inflammation & airway dilation.' },
           { id: 'ph_abx', phase: 'para', subj: 'Pharmacology', code: 'PH1.42–1.43', title: 'Antimicrobials for LRTI', detail: 'β-lactams (amoxicillin-clavulanate, ceftriaxone), macrolides (azithromycin), fluoroquinolones & anti-MRSA.' },
           { id: 'cm_ari', phase: 'para', subj: 'Community Med', code: 'CM8.1', title: 'ARI Control & Pneumococcal Vaccines', detail: 'Epidemiology of ARI, IMNCI fast-breathing thresholds, PCV & Hib immunization.' },
-          { id: 'im_cap', phase: 'clin', subj: 'Medicine', code: 'IM3.1–3.6', title: 'CAP, HAP, VAP & History/Exam', detail: 'Distinguishing CAP vs HAP/VAP; bronchial breath sounds, stony/woody dullness, whispering pectoriloquy.' },
-          { id: 'im_inv', phase: 'clin', subj: 'Medicine', code: 'IM3.7–3.11', title: 'CXR Consolidation, Sputum & CURB-65', detail: 'Air bronchograms, blood/sputum cultures, CURB-65/PSI severity triage & ICU admission.' },
-          { id: 'im_rx', phase: 'clin', subj: 'Medicine', code: 'IM3.12–3.16, IM3.19', title: 'Empiric Antibiotics & Complications', detail: 'Outpatient vs inpatient/ICU regimens, parapneumonic effusion/empyema, lung abscess & sepsis.' },
-          { id: 'pe_ari', phase: 'clin', subj: 'Pediatrics', code: 'PE28.1–28.10', title: 'Pediatric Pneumonia, Croup & Bronchiolitis', detail: 'IMNCI classification (fast breathing, chest indrawing), RSV bronchiolitis, viral croup & stridor.' },
+          { id: 'im_cap', phase: 'clin', subj: 'Medicine', code: 'GM3.1–3.6', title: 'CAP, HAP, VAP & History/Exam', detail: 'Distinguishing CAP vs HAP/VAP; bronchial breath sounds, stony/woody dullness, whispering pectoriloquy.' },
+          { id: 'im_inv', phase: 'clin', subj: 'Medicine', code: 'GM3.7–3.11', title: 'CXR Consolidation, Sputum & CURB-65', detail: 'Air bronchograms, blood/sputum cultures, CURB-65/PSI severity triage & ICU admission.' },
+          { id: 'im_rx', phase: 'clin', subj: 'Medicine', code: 'GM3.12–3.16, GM3.19', title: 'Empiric Antibiotics & Complications', detail: 'Outpatient vs inpatient/ICU regimens, parapneumonic effusion/empyema, lung abscess & sepsis.' },
+          { id: 'pe_ari', phase: 'clin', subj: 'Pediatrics', code: 'PE25.1–28.10', title: 'Pediatric Pneumonia, Croup & Bronchiolitis', detail: 'IMNCI classification (fast breathing, chest indrawing), RSV bronchiolitis, viral croup & stridor.' },
           { id: 'rd_pneu', phase: 'clin', subj: 'Radiodiagnosis', code: 'RD1.1', title: 'CXR Consolidation & Cavity', detail: 'Silhouette sign localizing RML/lingula consolidation vs air-fluid level in lung abscess.' },
           { id: 'ep_cap', phase: 'end', subj: 'Endpoint', code: 'EP-R1', title: 'CURB-65 Triage & Empiric LRTI Therapy', detail: 'Rapid severity scoring, targeted sputum/CXR confirmation & guideline-directed antibiotic escalation.' }
         ],
@@ -287,12 +287,12 @@
           { id: 'py_vq_tb', phase: 'pre', subj: 'Physiology', code: 'PY6.1, PY6.3', title: 'West Zone 1 Apical High V/Q', detail: 'High apical alveolar PO2 favoring obligate aerobic M. tuberculosis reactivation.' },
           { id: 'mi_tb', phase: 'para', subj: 'Microbiology', code: 'MI6.1, MI6.3', title: 'M. tuberculosis, ZN & CBNAAT', detail: 'Acid-fast bacilli (ZN & Auramine-Rhodamine), LJ/MGIT culture, CBNAAT/TrueNat rifampicin resistance.' },
           { id: 'pa_tb', phase: 'para', subj: 'Pathology', code: 'PA26.3', title: 'Primary, Secondary & Miliary TB', detail: 'Type IV hypersensitivity, Langhans giant cells, caseating granuloma, Ghon complex & cavitation.' },
-          { id: 'ph_att', phase: 'para', subj: 'Pharmacology', code: 'PH1.44', title: 'Antitubercular Drugs (ATT)', detail: 'HRZE (isoniazid neuropathy/B6, rifampicin enzyme induction, pyrazinamide hyperuricemia, ethambutol optic neuritis) & MDR drugs (bedaquiline, linezolid).' },
-          { id: 'cm_ntep', phase: 'para', subj: 'Community Med', code: 'CM8.1, CM8.3', title: 'NTEP, Nikshay & BCG', detail: 'National TB Elimination Programme, Nikshay notification, active case finding & TPT.' },
-          { id: 'ct_epi', phase: 'clin', subj: 'Resp Medicine', code: 'CT1.1–1.5', title: 'TB Epidemiology, HIV Co-infection & Exam', detail: 'Pulmonary vs extrapulmonary TB, HIV-TB interaction, apical crepitations & bronchial breathing.' },
-          { id: 'ct_dx', phase: 'clin', subj: 'Resp Medicine', code: 'CT1.6–1.11', title: 'Sputum Microscopy, CBNAAT & CXR', detail: 'NTEP diagnostic algorithm, Mantoux/IGRA limitations, upper-zone cavitation & miliary mottling.' },
-          { id: 'ct_rx', phase: 'clin', subj: 'Resp Medicine', code: 'CT1.12–1.19', title: 'DOTS, ATT Toxicity, MDR/XDR & Counseling', detail: '2HRZE + 4HRE weight-band regimens, drug-induced hepatotoxicity, MDR-TB regimens & adherence.' },
-          { id: 'pe_tb', phase: 'clin', subj: 'Pediatrics', code: 'PE34.1–34.12', title: 'Pediatric TB, Gastric Aspirate & TPT', detail: 'Paucibacillary pediatric TB diagnosis (gastric lavage/induced sputum), BCG, pediatric FDCs & chemoprophylaxis.' },
+          { id: 'ph_att', phase: 'para', subj: 'Pharmacology', code: 'PH8.5', title: 'Antitubercular Drugs (ATT)', detail: 'HRZE (isoniazid neuropathy/B6, rifampicin enzyme induction, pyrazinamide hyperuricemia, ethambutol optic neuritis) & MDR drugs (bedaquiline, linezolid).' },
+          { id: 'cm_ntep', phase: 'para', subj: 'Community Med', code: 'CM8.1, CM8.3 (NTEP)', title: 'NTEP, Nikshay & BCG', detail: 'National TB Elimination Programme, Nikshay notification, active case finding & TPT.' },
+          { id: 'ct_epi', phase: 'clin', subj: 'Resp Medicine', code: 'GM27.1–1.5', title: 'TB Epidemiology, HIV Co-infection & Exam', detail: 'Pulmonary vs extrapulmonary TB, HIV-TB interaction, apical crepitations & bronchial breathing.' },
+          { id: 'ct_dx', phase: 'clin', subj: 'Resp Medicine', code: 'GM27.6–1.11', title: 'Sputum Microscopy, CBNAAT & CXR', detail: 'NTEP diagnostic algorithm, Mantoux/IGRA limitations, upper-zone cavitation & miliary mottling.' },
+          { id: 'ct_rx', phase: 'clin', subj: 'Resp Medicine', code: 'GM27.12–1.19', title: 'DOTS, ATT Toxicity, MDR/XDR & Counseling', detail: '2HRZE + 4HRE weight-band regimens, drug-induced hepatotoxicity, MDR-TB regimens & adherence.' },
+          { id: 'pe_tb', phase: 'clin', subj: 'Pediatrics', code: 'PE31.1–34.12', title: 'Pediatric TB, Gastric Aspirate & TPT', detail: 'Paucibacillary pediatric TB diagnosis (gastric lavage/induced sputum), BCG, pediatric FDCs & chemoprophylaxis.' },
           { id: 'ep_tb', phase: 'end', subj: 'Endpoint', code: 'EP-R2', title: 'NTEP Diagnosis, ATT & MDR-TB Care', detail: 'Microbiologically confirmed TB diagnosis, weight-band ATT initiation, toxicity monitoring & notification.' }
         ],
         edges: [
@@ -314,12 +314,12 @@
           { id: 'py_mech', phase: 'pre', subj: 'Physiology', code: 'PY6.2', title: 'Lung Compliance, Surfactant & Resistance', detail: 'Elastic recoil (lost in emphysema), dynamic airway compression & airway resistance.' },
           { id: 'py_pft', phase: 'pre', subj: 'Physiology', code: 'PY6.8–6.10', title: 'Spirometry, Lung Volumes & PEFR', detail: 'Certifiable PEFR & spirometry: FEV1/FVC < 0.70 obstructive pattern, bronchodilator reversibility.' },
           { id: 'pa_oad', phase: 'para', subj: 'Pathology', code: 'PA26.4', title: 'COPD, Asthma & Bronchiectasis', detail: 'Centriacinar/panacinar emphysema (α1-AT), Reid index chronic bronchitis, Curschmann spirals & Charcot-Leyden crystals.' },
-          { id: 'ph_asth', phase: 'para', subj: 'Pharmacology', code: 'PH1.32–1.33', title: 'Bronchodilators, ICS & Antitussives', detail: 'SABA/LABA, SAMA/LAMA, inhaled corticosteroids (budesonide/fluticasone), montelukast, theophylline, mucolytics.' },
+          { id: 'ph_asth', phase: 'para', subj: 'Pharmacology', code: 'PH5.1–5.2', title: 'Bronchodilators, ICS & Antitussives', detail: 'SABA/LABA, SAMA/LAMA, inhaled corticosteroids (budesonide/fluticasone), montelukast, theophylline, mucolytics.' },
           { id: 'cm_copd', phase: 'para', subj: 'Community Med', code: 'CM8.2', title: 'Tobacco, Biomass & Air Pollution', detail: 'Smoking cessation & indoor biomass smoke prevention for chronic respiratory NCDs.' },
-          { id: 'ct_cls', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.1–2.9', title: 'OAD Classification, History & Exam', detail: 'Asthma vs COPD phenotypes, hyperinflated barrel chest, prolonged expiration & polyphonic wheeze.' },
-          { id: 'ct_pft', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.10–2.15', title: 'Spirometry, PEFR, CXR & ABG in OAD', detail: 'Reversibility testing (≥12% & 200 mL), tubular heart/flat diaphragm on CXR, Type II respiratory failure.' },
-          { id: 'ct_rx', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.16–2.27', title: 'Stepwise Inhalers, Spacer & Exacerbation', detail: 'MDI/DPI technique, GINA/GOLD controller steps, controlled O2 (88–92% in COPD), systemic steroids & NIV.' },
-          { id: 'pe_asth', phase: 'clin', subj: 'Pediatrics', code: 'PE28.18–28.20', title: 'Pediatric Asthma & Acute Wheeze', detail: 'Childhood asthma triggers, nebulized salbutamol/ipratropium, spacer counseling & status asthmaticus.' },
+          { id: 'ct_cls', phase: 'clin', subj: 'Resp Medicine', code: 'GM28.1–2.9', title: 'OAD Classification, History & Exam', detail: 'Asthma vs COPD phenotypes, hyperinflated barrel chest, prolonged expiration & polyphonic wheeze.' },
+          { id: 'ct_pft', phase: 'clin', subj: 'Resp Medicine', code: 'GM28.10–2.15', title: 'Spirometry, PEFR, CXR & ABG in OAD', detail: 'Reversibility testing (≥12% & 200 mL), tubular heart/flat diaphragm on CXR, Type II respiratory failure.' },
+          { id: 'ct_rx', phase: 'clin', subj: 'Resp Medicine', code: 'GM28.16–2.27', title: 'Stepwise Inhalers, Spacer & Exacerbation', detail: 'MDI/DPI technique, GINA/GOLD controller steps, controlled O2 (88–92% in COPD), systemic steroids & NIV.' },
+          { id: 'pe_asth', phase: 'clin', subj: 'Pediatrics', code: 'PE25.18–28.20', title: 'Pediatric Asthma & Acute Wheeze', detail: 'Childhood asthma triggers, nebulized salbutamol/ipratropium, spacer counseling & status asthmaticus.' },
           { id: 'ep_oad', phase: 'end', subj: 'Endpoint', code: 'EP-R3', title: 'Spirometry & Stepwise Inhaler Control', detail: 'Confirming obstruction, mastering inhaler/spacer delivery & rescuing acute severe asthma/COPD.' }
         ],
         edges: [
@@ -343,7 +343,7 @@
           { id: 'py_pl', phase: 'pre', subj: 'Physiology', code: 'PY6.2', title: 'Intrapleural Negative Pressure', detail: 'Transpulmonary pressure keeping alveoli open; collapse mechanics in pneumothorax.' },
           { id: 'pa_pl', phase: 'para', subj: 'Pathology', code: 'PA26.7', title: 'Pleural Effusion, Empyema & Mesothelioma', detail: 'Transudative vs exudative effusion (Light criteria), hemothorax, chylothorax & asbestos mesothelioma.' },
           { id: 'fm_ch', phase: 'para', subj: 'Forensic Med', code: 'FM3.11', title: 'Blunt & Penetrating Chest Injuries', detail: 'Rib fractures, flail chest, pulmonary contusion & medicolegal thoracic trauma.' },
-          { id: 'im_eff', phase: 'clin', subj: 'Medicine', code: 'IM3.14', title: 'Pleural Effusion Workup & Tap', detail: 'Stony dullness, tracheal shift away, Light criteria (protein/LDH), ADA for TB effusion & thoracocentesis.' },
+          { id: 'im_eff', phase: 'clin', subj: 'Medicine', code: 'GM3.14', title: 'Pleural Effusion Workup & Tap', detail: 'Stony dullness, tracheal shift away, Light criteria (protein/LDH), ADA for TB effusion & thoracocentesis.' },
           { id: 'su_trm', phase: 'clin', subj: 'Surgery', code: 'SU17.8–17.10', title: 'Tension Pneumothorax, Hemothorax & Flail Chest', detail: 'Immediate needle decompression, intercostal chest tube (ICD) underwater seal & paradoxical breathing.' },
           { id: 'su_thx', phase: 'clin', subj: 'Surgery', code: 'SU26.2–26.3', title: 'Thoracic & Diaphragmatic Surgery', detail: 'Empyema decortication, VATS, diaphragmatic hernia & thoracic surgical principles.' },
           { id: 'ep_pl', phase: 'end', subj: 'Endpoint', code: 'EP-R4', title: 'Safe Thoracocentesis & ICD Rescue', detail: 'Anatomically safe pleural drainage, Light criteria differentiation & tension pneumothorax decompression.' }
@@ -368,7 +368,7 @@
           { id: 'pa_occ', phase: 'para', subj: 'Pathology', code: 'PA26.5', title: 'Occupational & Interstitial Lung Disease', detail: 'Silicosis (eggshell calcification, TB risk), asbestosis (ferruginous bodies), coal worker pneumoconiosis, IPF.' },
           { id: 'pa_ca', phase: 'para', subj: 'Pathology', code: 'PA26.6–26.7', title: 'Lung Carcinoma & Pleural Tumors', detail: 'Adenocarcinoma (non-smokers, peripheral), squamous cell (central, PTHrP), small cell (SIADH/ACTH, Lambert-Eaton), mesothelioma.' },
           { id: 'cm_occ', phase: 'para', subj: 'Community Med', code: 'CM11.1–11.5', title: 'Occupational Health & ESI/Factories Act', detail: 'Dust control engineering, periodic CXR/PFT surveillance & notifiable pneumoconioses.' },
-          { id: 'ct_ild', phase: 'clin', subj: 'Resp Medicine', code: 'CT2.10, IM', title: 'Restrictive PFT & HRCT Patterns', detail: 'Normal/high FEV1/FVC with low FVC, honeycombing on HRCT & Velcro inspiratory crackles.' },
+          { id: 'ct_ild', phase: 'clin', subj: 'Resp Medicine', code: 'GM28.10, IM', title: 'Restrictive PFT & HRCT Patterns', detail: 'Normal/high FEV1/FVC with low FVC, honeycombing on HRCT & Velcro inspiratory crackles.' },
           { id: 'su_ca', phase: 'clin', subj: 'Surgery', code: 'SU26.4', title: 'Lung Cancer Staging & Resection', detail: 'TNM staging, Pancoast/Horner/SVC obstruction syndromes, lobectomy vs chemo-radiation.' },
           { id: 'rd_ca', phase: 'clin', subj: 'Radiodiagnosis', code: 'RD1.1', title: 'Solitary Pulmonary Nodule & Mass', detail: 'CXR/CT spiculated mass, hilar lymphadenopathy & pleural plaques.' },
           { id: 'ep_ca', phase: 'end', subj: 'Endpoint', code: 'EP-R5', title: 'Lung Cancer Workup & Occupational Screening', detail: 'Recognizing red-flag hemoptysis/paraneoplastic syndromes, HRCT/biopsy triage & workplace dust prevention.' }
@@ -395,7 +395,7 @@
           { id: 'fm_asph', phase: 'para', subj: 'Forensic Med', code: 'FM2.20–2.23', title: 'Mechanical Asphyxia & Drowning', detail: 'Hanging vs strangulation, throttling, suffocation, wet/dry drowning & Gettler chloride test.' },
           { id: 'as_icu', phase: 'clin', subj: 'Anaesthesia', code: 'AS7.1–7.5', title: 'ICU, Oxygen Delivery & Mechanical Ventilation', detail: 'Nasal cannula/Venturi/NRBM FiO2, NIV vs invasive intubation, PEEP, ARDS lung-protective ventilation.' },
           { id: 'pe_bmv', phase: 'clin', subj: 'Pediatrics', code: 'PE27.17–27.18', title: 'Pediatric O2 Therapy & Bag-Mask Ventilation', detail: 'Certifiable pediatric airway assessment, O2 flow rates & assisted bag-and-mask ventilation.' },
-          { id: 'im_rf', phase: 'clin', subj: 'Medicine', code: 'IM3.17', title: 'Type I vs Type II Respiratory Failure', detail: 'PaO2 < 60 mmHg (hypoxemic) vs PaCO2 > 45–50 mmHg (hypercapnic) & ARDS Berlin criteria.' },
+          { id: 'im_rf', phase: 'clin', subj: 'Medicine', code: 'GM3.17', title: 'Type I vs Type II Respiratory Failure', detail: 'PaO2 < 60 mmHg (hypoxemic) vs PaCO2 > 45–50 mmHg (hypercapnic) & ARDS Berlin criteria.' },
           { id: 'ep_vent', phase: 'end', subj: 'Endpoint', code: 'EP-R6', title: 'ABG-Guided Oxygen & Ventilator Rescue', detail: 'Matching Type I/II respiratory failure & ABG derangements to the exact O2 device or ventilator mode.' }
         ],
         edges: [
@@ -409,7 +409,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'mbbs_2023_resp_web_completed_v1';
+    const STORAGE_KEY = 'mbbs_2024_resp_web_completed_v1';
     const state = {
       activeTrackId: 'pneu',
       hoveredNodeId: null,
@@ -729,6 +729,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -739,6 +740,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -812,6 +823,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>

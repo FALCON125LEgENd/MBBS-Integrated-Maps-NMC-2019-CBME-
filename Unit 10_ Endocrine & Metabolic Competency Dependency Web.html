@@ -34,14 +34,14 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Unit 10: Endocrine & Metabolic Competency Web</h1>
-            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">No Gonads / Repro · NMC CBME 2019/2023 (PA32 · IM11–12 · SU22–23)</span>
+            <span class="text-xs font-mono-code px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">No Gonads / Repro · NMC CBME 2024</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hover any competency to trace its <span class="font-semibold text-amber-700">Previous Steps</span> and <span class="font-semibold text-blue-700">Next Steps</span>. Click to pin and track progress.</p>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
           <div class="relative">
-            <input id="search-input" type="text" placeholder="Search code (e.g. IM11, PA32, SU22, BI3)..."
+            <input id="search-input" type="text" placeholder="Search code (e.g. GM11, PA32, SU22, BI3)..."
               class="w-60 sm:w-64 text-xs sm:text-sm pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
             <button id="search-clear" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" aria-label="Clear search">&times;</button>
             <div id="search-results" class="hidden absolute right-0 mt-1 w-80 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
@@ -133,7 +133,7 @@
                 <div class="text-[11px] font-mono-code font-semibold text-blue-700 uppercase tracking-wider">Step 3 · Last</div>
                 <div class="text-sm font-bold text-slate-900">Clinical</div>
               </div>
-              <span class="text-[11px] text-slate-500 font-medium">IM · SU · PE · DR</span>
+              <span class="text-[11px] text-slate-500 font-medium">GM · SU · PE · DR</span>
             </div>
             <div id="col-clin" class="flex flex-col gap-2.5"></div>
           </div>
@@ -201,8 +201,8 @@
 
   <script>
     const SUBUNITS = [];
-    const TRACKS = [{"id": "endo_dm", "shortLabel": "1. Diabetes, DKA & Lipids", "title": "Track 1: Diabetes Mellitus, DKA/HHS, Hypoglycemia & Dyslipidemia", "desc": "Glycemic/lipid biochemistry → PA32.4 & PH1.36 insulin/OHA → IM11, PE33.4 & DR18.1 cutaneous signs.", "nodes": [{"id": "en1_bi_cho", "phase": "pre", "subj": "Biochemistry", "code": "BI3.1–3.10", "title": "Carbohydrate Metabolism & Glucose Labs", "detail": "Glycolysis, gluconeogenesis, OGTT, HbA1c & fasting/PP plasma glucose cutoffs."}, {"id": "en1_bi_lip", "phase": "pre", "subj": "Biochemistry", "code": "BI4.2–4.7, BI8.4", "title": "Lipoproteins, Dyslipidemia & Obesity", "detail": "LDL/HDL/triglyceride panels, metabolic syndrome & insulin resistance."}, {"id": "en1_py", "phase": "pre", "subj": "Physiology", "code": "PY8.4", "title": "Pancreatic Endocrine Function Tests", "detail": "Insulin vs glucagon ratio, C-peptide & ketone body physiology."}, {"id": "en1_pa", "phase": "para", "subj": "Pathology", "code": "PA32.4", "title": "Diabetes Mellitus Pathology", "detail": "T1DM autoimmune insulitis vs T2DM amyloid; microvascular & macrovascular damage."}, {"id": "en1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.36", "title": "Insulins & Oral Hypoglycemics", "detail": "Rapid/basal insulins, metformin, SGLT2i, GLP-1RA & sulfonylurea hypoglycemia."}, {"id": "en1_im", "phase": "clin", "subj": "Medicine", "code": "IM11.1–11.2, IM11.18, IM11.22–24", "title": "Diabetes, DKA/HHS & Hypoglycemia", "detail": "ADA diagnosis, microvascular complications, DKA fluid/insulin/K+ rescue."}, {"id": "en1_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE33.4–33.5, DR18.1", "title": "Pediatric T1DM & Skin Markers", "detail": "DKA presentation in children, acanthosis nigricans & diabetic dermopathy."}, {"id": "en1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-END1", "title": "Glycemic/Lipid Panel & DKA Rescue", "detail": "Interpret OGTT/HbA1c/lipid panels (BI3.10/BI4.7) and stabilize DKA/hypoglycemia."}], "edges": [["en1_bi_cho", "en1_pa"], ["en1_bi_cho", "en1_im"], ["en1_bi_lip", "en1_im"], ["en1_py", "en1_im"], ["en1_pa", "en1_im"], ["en1_ph", "en1_im"], ["en1_ph", "en1_pe"], ["en1_im", "en1_ep"], ["en1_pe", "en1_ep"]]}, {"id": "endo_thyroid", "shortLabel": "2. Thyroid & Parathyroid", "title": "Track 2: Thyroid Swellings, Hyper/Hypothyroidism & Calcium/Bone", "desc": "Neck fascia/thyroid anatomy & Ca2+ physiology → PA32.1–32.5 & PH1.36–1.37 → IM12, SU22 & PE33.1–33.2.", "nodes": [{"id": "en2_an", "phase": "pre", "subj": "Anatomy", "code": "AN35.1–35.2", "title": "Deep Cervical Fascia & Thyroid", "detail": "Pretracheal fascia, RLN & parathyroid gland blood supply relations."}, {"id": "en2_py", "phase": "pre", "subj": "Physiology", "code": "PY8.1, PY8.4", "title": "Calcium/Bone & Thyroid Tests", "detail": "PTH/calcitonin/Vit D axis, TSH-T3-T4 feedback & thyroid function tests."}, {"id": "en2_pa", "phase": "para", "subj": "Pathology", "code": "PA32.1–32.3, PA32.5", "title": "Goiter, Thyroiditis, CA & Parathyroid", "detail": "2019 Vol I PA32: Graves, Hashimoto, papillary/follicular CA & hyperparathyroidism."}, {"id": "en2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.36–1.37", "title": "Thyroid, Antithyroid & Bone Drugs", "detail": "Levothyroxine, methimazole/PTU, bisphosphonates & calcium/Vit D."}, {"id": "en2_im", "phase": "clin", "subj": "Medicine", "code": "IM12.1, IM12.5, IM12.10, IM12.12", "title": "Hypo/Hyperthyroidism & ECG Signs", "detail": "AF, pericardial effusion & bradycardia on ECG; national iodisation program."}, {"id": "en2_su", "phase": "clin", "subj": "Surgery", "code": "SU22.1–22.6", "title": "Solitary Thyroid Nodule & Parathyroid", "detail": "Bethesda FNAC workup, thyroidectomy complications (RLN, hypocalcemia)."}, {"id": "en2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE33.1–33.2", "title": "Congenital/Pediatric Hypothyroidism", "detail": "Early signs (prolonged jaundice, umbilical hernia, hypotonia) & newborn screening."}, {"id": "en2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-END2", "title": "Thyroid ECG & Nodule Triage", "detail": "Spot AF/bradycardia/effusion on ECG (IM12.10) & early pediatric cretinism signs."}], "edges": [["en2_an", "en2_su"], ["en2_py", "en2_im"], ["en2_py", "en2_su"], ["en2_pa", "en2_im"], ["en2_pa", "en2_su"], ["en2_ph", "en2_im"], ["en2_im", "en2_ep"], ["en2_pe", "en2_ep"], ["en2_su", "en2_ep"]]}, {"id": "endo_adrenal_nut", "shortLabel": "3. Adrenal, Pituitary & Nutrition", "title": "Track 3: Adrenal Disorders, Pituitary & Nutritional/Vitamin Metabolism", "desc": "Suprarenal relations & hormone tests → PA32.7–32.9 & corticosteroids (PH1.38) → SU23 & IM23 nutrition.", "nodes": [{"id": "en3_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.5", "title": "Suprarenal (Adrenal) Relations", "detail": "Retroperitoneal cortex vs medulla, renal vein drainage (left vs right)."}, {"id": "en3_py", "phase": "pre", "subj": "Physiology", "code": "PY8.3–8.4", "title": "Adrenal Cortex/Medulla & Pineal Tests", "detail": "HPA axis, cortisol/aldosterone/catecholamines & dexamethasone suppression."}, {"id": "en3_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI6.13–6.14", "title": "Adrenal & Pituitary Function Tests", "detail": "ACTH, cortisol, urinary VMA/metanephrines & electrolytes."}, {"id": "en3_pa", "phase": "para", "subj": "Pathology", "code": "PA32.7–32.9", "title": "Cushing, Addison & Adrenal/Pituitary Tumors", "detail": "Pheochromocytoma rule of 10s, Waterhouse-Friderichsen & pituitary adenoma."}, {"id": "en3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH1.38", "title": "Corticosteroids (Uses & Adverse Effects)", "detail": "Hydrocortisone/prednisolone/dexamethasone, HPA suppression & tapering rules."}, {"id": "en3_su", "phase": "clin", "subj": "Surgery", "code": "SU23.1–23.3", "title": "Adrenal Surgery & Incidentaloma", "detail": "Alpha-blockade BEFORE beta-blockade in pheochromocytoma prep."}, {"id": "en3_im", "phase": "clin", "subj": "Medicine", "code": "IM23.1–23.3", "title": "Nutritional, PEM & Vitamin Deficiencies", "detail": "Nutritional assessment, marasmus/kwashiorkor & Vit A/B/C/D/E/K syndromes."}], "edges": [["en3_an", "en3_su"], ["en3_py", "en3_pa"], ["en3_bi", "en3_pa"], ["en3_pa", "en3_su"], ["en3_ph", "en3_su"], ["en3_bi", "en3_im"]]}];
-    const STORAGE_KEY = 'mbbs_2023_endo_web_completed_v1';
+    const TRACKS = [{"id": "endo_dm", "shortLabel": "1. Diabetes, DKA & Lipids", "title": "Track 1: Diabetes Mellitus, DKA/HHS, Hypoglycemia & Dyslipidemia", "desc": "Glycemic/lipid biochemistry → PA32.4 & PH7.1 insulin/OHA → GM11, PE33.4.", "nodes": [{"id": "en1_bi_cho", "phase": "pre", "subj": "Biochemistry", "code": "BI3.1–3.10", "title": "Carbohydrate Metabolism & Glucose Labs", "detail": "Glycolysis, gluconeogenesis, OGTT, HbA1c & fasting/PP plasma glucose cutoffs."}, {"id": "en1_bi_lip", "phase": "pre", "subj": "Biochemistry", "code": "BI4.2–4.7, BI8.4", "title": "Lipoproteins, Dyslipidemia & Obesity", "detail": "LDL/HDL/triglyceride panels, metabolic syndrome & insulin resistance."}, {"id": "en1_py", "phase": "pre", "subj": "Physiology", "code": "PY8.4", "title": "Pancreatic Endocrine Function Tests", "detail": "Insulin vs glucagon ratio, C-peptide & ketone body physiology."}, {"id": "en1_pa", "phase": "para", "subj": "Pathology", "code": "PA32.4", "title": "Diabetes Mellitus Pathology", "detail": "T1DM autoimmune insulitis vs T2DM amyloid; microvascular & macrovascular damage."}, {"id": "en1_ph", "phase": "para", "subj": "Pharmacology", "code": "PH7.1", "title": "Insulins & Oral Hypoglycemics", "detail": "Rapid/basal insulins, metformin, SGLT2i, GLP-1RA & sulfonylurea hypoglycemia."}, {"id": "en1_im", "phase": "clin", "subj": "Medicine", "code": "GM11.1–11.2, GM11.18, GM11.22–24", "title": "Diabetes, DKA/HHS & Hypoglycemia", "detail": "ADA diagnosis, microvascular complications, DKA fluid/insulin/K+ rescue."}, {"id": "en1_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE30", "title": "Pediatric T1DM & Skin Markers", "detail": "DKA presentation in children, acanthosis nigricans & diabetic dermopathy."}, {"id": "en1_ep", "phase": "end", "subj": "Endpoint", "code": "EP-END1", "title": "Glycemic/Lipid Panel & DKA Rescue", "detail": "Interpret OGTT/HbA1c/lipid panels (BI3.10/BI4.7) and stabilize DKA/hypoglycemia."}], "edges": [["en1_bi_cho", "en1_pa"], ["en1_bi_cho", "en1_im"], ["en1_bi_lip", "en1_im"], ["en1_py", "en1_im"], ["en1_pa", "en1_im"], ["en1_ph", "en1_im"], ["en1_ph", "en1_pe"], ["en1_im", "en1_ep"], ["en1_pe", "en1_ep"]]}, {"id": "endo_thyroid", "shortLabel": "2. Thyroid & Parathyroid", "title": "Track 2: Thyroid Swellings, Hyper/Hypothyroidism & Calcium/Bone", "desc": "Neck fascia/thyroid anatomy & Ca2+ physiology → PA32.1–32.5 & PH7.2–7.3 → GM12, SU22 & PE30.1–30.2.", "nodes": [{"id": "en2_an", "phase": "pre", "subj": "Anatomy", "code": "AN35.1–35.2", "title": "Deep Cervical Fascia & Thyroid", "detail": "Pretracheal fascia, RLN & parathyroid gland blood supply relations."}, {"id": "en2_py", "phase": "pre", "subj": "Physiology", "code": "PY8.1, PY8.4", "title": "Calcium/Bone & Thyroid Tests", "detail": "PTH/calcitonin/Vit D axis, TSH-T3-T4 feedback & thyroid function tests."}, {"id": "en2_pa", "phase": "para", "subj": "Pathology", "code": "PA32.1–32.3, PA32.5", "title": "Goiter, Thyroiditis, CA & Parathyroid", "detail": "PA32: Graves, Hashimoto, papillary/follicular CA & hyperparathyroidism."}, {"id": "en2_ph", "phase": "para", "subj": "Pharmacology", "code": "PH7.2–7.3", "title": "Thyroid, Antithyroid & Bone Drugs", "detail": "Levothyroxine, methimazole/PTU, bisphosphonates & calcium/Vit D."}, {"id": "en2_im", "phase": "clin", "subj": "Medicine", "code": "GM12.1, GM12.5, GM12.1, GM12.12", "title": "Hypo/Hyperthyroidism & ECG Signs", "detail": "AF, pericardial effusion & bradycardia on ECG; national iodisation program."}, {"id": "en2_su", "phase": "clin", "subj": "Surgery", "code": "SU22.1–22.6", "title": "Solitary Thyroid Nodule & Parathyroid", "detail": "Bethesda FNAC workup, thyroidectomy complications (RLN, hypocalcemia)."}, {"id": "en2_pe", "phase": "clin", "subj": "Pediatrics", "code": "PE30.1–30.2", "title": "Congenital/Pediatric Hypothyroidism", "detail": "Early signs (prolonged jaundice, umbilical hernia, hypotonia) & newborn screening."}, {"id": "en2_ep", "phase": "end", "subj": "Endpoint", "code": "EP-END2", "title": "Thyroid ECG & Nodule Triage", "detail": "Spot AF/bradycardia/effusion on ECG (GM12.1) & early pediatric cretinism signs."}], "edges": [["en2_an", "en2_su"], ["en2_py", "en2_im"], ["en2_py", "en2_su"], ["en2_pa", "en2_im"], ["en2_pa", "en2_su"], ["en2_ph", "en2_im"], ["en2_im", "en2_ep"], ["en2_pe", "en2_ep"], ["en2_su", "en2_ep"]]}, {"id": "endo_adrenal_nut", "shortLabel": "3. Adrenal, Pituitary & Nutrition", "title": "Track 3: Adrenal Disorders, Pituitary & Nutritional/Vitamin Metabolism", "desc": "Suprarenal relations & hormone tests → PA32.7–32.9 & corticosteroids (PH7.5) → SU23 & GM23 nutrition.", "nodes": [{"id": "en3_an", "phase": "pre", "subj": "Anatomy", "code": "AN47.5", "title": "Suprarenal (Adrenal) Relations", "detail": "Retroperitoneal cortex vs medulla, renal vein drainage (left vs right)."}, {"id": "en3_py", "phase": "pre", "subj": "Physiology", "code": "PY8.3–8.4", "title": "Adrenal Cortex/Medulla & Pineal Tests", "detail": "HPA axis, cortisol/aldosterone/catecholamines & dexamethasone suppression."}, {"id": "en3_bi", "phase": "pre", "subj": "Biochemistry", "code": "BI6.13–6.14", "title": "Adrenal & Pituitary Function Tests", "detail": "ACTH, cortisol, urinary VMA/metanephrines & electrolytes."}, {"id": "en3_pa", "phase": "para", "subj": "Pathology", "code": "PA32.7–32.9", "title": "Cushing, Addison & Adrenal/Pituitary Tumors", "detail": "Pheochromocytoma rule of 10s, Waterhouse-Friderichsen & pituitary adenoma."}, {"id": "en3_ph", "phase": "para", "subj": "Pharmacology", "code": "PH7.5", "title": "Corticosteroids (Uses & Adverse Effects)", "detail": "Hydrocortisone/prednisolone/dexamethasone, HPA suppression & tapering rules."}, {"id": "en3_su", "phase": "clin", "subj": "Surgery", "code": "SU23.1–23.3", "title": "Adrenal Surgery & Incidentaloma", "detail": "Alpha-blockade BEFORE beta-blockade in pheochromocytoma prep."}, {"id": "en3_im", "phase": "clin", "subj": "Medicine", "code": "GM23.1–23.3", "title": "Nutritional, PEM & Vitamin Deficiencies", "detail": "Nutritional assessment, marasmus/kwashiorkor & Vit A/B/C/D/E/K syndromes."}], "edges": [["en3_an", "en3_su"], ["en3_py", "en3_pa"], ["en3_bi", "en3_pa"], ["en3_pa", "en3_su"], ["en3_ph", "en3_su"], ["en3_bi", "en3_im"]]}];
+    const STORAGE_KEY = 'mbbs_2024_endo_web_completed_v1';
     const UNIT_SHORT = 'Endocrine & Metabolic';
 
     const state = {
@@ -579,6 +579,7 @@
   html.dark .bg-white,
   html.dark .node-card,
   html.dark #search-results,
+  html.dark #unit-search-results,
   html.dark #reset-modal > div {
     background-color: #111827 !important;
     color: #e2e8f0 !important;
@@ -589,6 +590,16 @@
     background-color: #1e293b !important;
     color: #cbd5e1 !important;
     border-color: #334155 !important;
+  }
+  html.dark #search-results button:hover,
+  html.dark #unit-search-results a:hover,
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover,
+  html.dark .hover\:bg-slate-200:hover {
+    background-color: #1e293b !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #263244 !important;
   }
   html.dark .text-slate-900 { color: #f8fafc !important; }
   html.dark .text-slate-700,
@@ -662,6 +673,35 @@
     });
     sync();
     document.body.appendChild(btn);
+  })();
+</script>
+
+<script id="mbbs-deeplink-js">
+  (function () {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      if (!q || typeof TRACKS === 'undefined' || typeof state === 'undefined') return;
+      let hit = null;
+      for (const t of TRACKS) {
+        for (const n of t.nodes) {
+          if (`${n.id} ${n.code} ${n.title} ${n.subj} ${n.detail}`.toLowerCase().includes(q)) {
+            hit = { t, n };
+            break;
+          }
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        if (hit.t.subunit && 'activeSubunitId' in state) state.activeSubunitId = hit.t.subunit;
+        state.activeTrackId = hit.t.id;
+        state.pinnedNodeId = hit.n.id;
+        state.hoveredNodeId = null;
+        const inp = document.getElementById('search-input');
+        if (inp) inp.value = params.get('q');
+        if (typeof renderAll === 'function') renderAll();
+      }
+    } catch (e) {}
   })();
 </script>
 </body>
